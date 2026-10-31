@@ -1,0 +1,459 @@
+@import 'frappe-ui/style.css';
+@import 'frappe-ui/list-style.css';
+@import './styles/blockEditor.css';
+
+/* This build makes --surface-sidebar transparent in dark mode; point it at
+   gray-1 so the sidebar keeps a visible surface. */
+[data-theme='dark'] {
+	--surface-sidebar: var(--surface-gray-1);
+}
+
+/* frappe-ui beta.7 FormLabel differs from InputLabel; match standalone labels
+   (and stray inline <label>s) to the field-label style. */
+label.block:not([data-slot='label']) {
+	@apply text-p-sm-medium text-ink-gray-7;
+}
+
+/* frappe-ui beta.7 Switch leaves a loose label/description gap; tighten it so
+   they read as one group (scoped to our lms-switch wrapper). */
+.lms-switch [data-slot='label'] {
+	@apply leading-tight;
+}
+.lms-switch > div:has(> [data-slot='description']) {
+	@apply mt-0.5;
+}
+
+/* Pin a Combobox/MultiSelect dropdown footer so its actions stay reachable while
+   options scroll. Unscoped since frappe-ui popovers portal to <body>. */
+[data-slot='content-body']
+	[data-slot='footer']:has(> [data-popover-footer-sticky]) {
+	position: sticky;
+	bottom: -0.25rem;
+	z-index: 1;
+}
+
+/* frappe-ui's --ink-gray-2 bullets are near-invisible; use --ink-gray-4 (as the
+   ordered-list counters do) so markers stay legible. */
+.prose {
+	--tw-prose-bullets: var(--ink-gray-4);
+}
+
+/* TRAMAVERSE visual system, adapted from the companion LMS application. */
+[data-theme='light'] {
+	--surface-sidebar: #ffffff;
+	--surface-gray-1: #f7f9ff;
+	--surface-gray-2: #eef3ff;
+	--surface-gray-3: #dfe8ff;
+	--surface-blue-1: #eaf1ff;
+	--surface-blue-2: #3157dc;
+	--outline-gray-1: #e8edfa;
+	--outline-gray-2: #d5def3;
+	--outline-gray-3: #b8c8ec;
+	--outline-gray-4: #7895d4;
+	--outline-blue-1: #b8ceff;
+	--outline-blue-2: #3157dc;
+	--ink-gray-5: #7180a4;
+	--ink-gray-7: #4b587c;
+	--ink-gray-8: #24345f;
+	--ink-gray-9: #07164d;
+	--ink-blue-6: #3157dc;
+}
+
+.techverse-shell {
+	color: #07164d;
+	font-family:
+		Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+		'Segoe UI', sans-serif;
+}
+
+.techverse-main {
+	position: relative;
+	background:
+		radial-gradient(circle at 8% 6%, rgba(47, 123, 255, 0.09), transparent 24rem),
+		radial-gradient(circle at 95% 12%, rgba(0, 212, 255, 0.1), transparent 28rem),
+		linear-gradient(180deg, #ffffff 0%, #f7f9ff 52%, #ffffff 100%);
+}
+
+.techverse-sidebar-frame {
+	position: relative;
+	z-index: 20;
+	border-color: rgba(47, 123, 255, 0.14);
+	box-shadow: 10px 0 32px rgba(16, 85, 245, 0.06);
+}
+
+.techverse-sidebar {
+	border-color: transparent;
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 250, 255, 0.98));
+}
+
+.techverse-brand-icon {
+	border: 1px solid rgba(47, 123, 255, 0.16);
+	background: #ffffff;
+	object-fit: cover;
+	object-position: 20% center;
+	box-shadow: 0 6px 16px rgba(16, 85, 245, 0.12);
+}
+
+.techverse-sidebar-link {
+	min-height: 38px;
+	border: 1px solid transparent;
+	border-radius: 9px;
+	font-weight: 600;
+}
+
+.techverse-sidebar-link:hover {
+	border-color: rgba(47, 123, 255, 0.14);
+	background: rgba(47, 123, 255, 0.07);
+	color: #3157dc;
+}
+
+.techverse-sidebar-link.bg-surface-elevation-3 {
+	border-color: rgba(47, 123, 255, 0.22);
+	background: linear-gradient(100deg, #3157dc, #2f7bff);
+	box-shadow: 0 10px 22px rgba(49, 87, 220, 0.2);
+}
+
+.techverse-sidebar-link.bg-surface-elevation-3 * {
+	color: #ffffff !important;
+}
+
+.techverse-header {
+	min-height: 68px;
+	border-color: rgba(47, 123, 255, 0.12);
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow: 0 8px 26px rgba(16, 85, 245, 0.05);
+	backdrop-filter: blur(16px);
+}
+
+.techverse-page {
+	width: min(100%, 1480px);
+	margin-inline: auto;
+}
+
+.techverse-course-hero {
+	position: relative;
+	display: grid;
+	flex-shrink: 0;
+	grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+	gap: 28px;
+	align-items: center;
+	min-height: 280px;
+	margin-bottom: 30px;
+	padding: clamp(28px, 4vw, 48px);
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.26);
+	border-radius: 22px;
+	color: #ffffff;
+	background-position: center;
+	background-size: cover;
+	box-shadow: 0 20px 44px rgba(16, 85, 245, 0.2);
+}
+
+.is-public-landing {
+	width: min(1240px, calc(100% - 32px));
+	padding-top: 28px;
+}
+
+.is-public-landing .techverse-course-hero {
+	min-height: 480px;
+	grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+	padding: clamp(34px, 5vw, 66px);
+	border-radius: 26px;
+	background-position: center;
+}
+
+.is-public-landing .techverse-hero-copy h1 {
+	max-width: 760px;
+	font-size: clamp(42px, 5vw, 70px);
+	line-height: 1.03;
+}
+
+.is-public-landing .techverse-hero-copy h1 span {
+	display: block;
+	color: #74dcff;
+}
+
+.is-public-landing .techverse-hero-copy p {
+	max-width: 660px;
+	font-size: 17px;
+}
+
+.techverse-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 24px;
+}
+
+.techverse-hero-button {
+	display: inline-flex;
+	min-height: 48px;
+	align-items: center;
+	justify-content: center;
+	padding: 11px 20px;
+	border: 1px solid rgba(255, 255, 255, 0.58);
+	border-radius: 10px;
+	color: #ffffff;
+	background: rgba(255, 255, 255, 0.1);
+	font-size: 14px;
+	font-weight: 850;
+	backdrop-filter: blur(8px);
+	transition:
+		transform 160ms ease,
+		background 160ms ease,
+		box-shadow 160ms ease;
+}
+
+.techverse-hero-button:hover {
+	transform: translateY(-2px);
+	background: rgba(255, 255, 255, 0.18);
+}
+
+.techverse-hero-button.is-primary {
+	border-color: #ffffff;
+	color: #2147bf;
+	background: #ffffff;
+	box-shadow: 0 14px 30px rgba(7, 22, 77, 0.24);
+}
+
+.techverse-hero-highlights {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	max-width: 620px;
+	margin-top: 28px;
+	border: 1px solid rgba(255, 255, 255, 0.23);
+	border-radius: 14px;
+	background: rgba(7, 22, 77, 0.18);
+	backdrop-filter: blur(10px);
+}
+
+.techverse-hero-highlights > div {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	gap: 3px;
+	padding: 13px 16px;
+}
+
+.techverse-hero-highlights > div + div {
+	border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.techverse-hero-highlights strong {
+	color: #ffffff;
+	font-size: 20px;
+	font-weight: 900;
+}
+
+.techverse-hero-highlights span {
+	overflow: hidden;
+	color: rgba(255, 255, 255, 0.78);
+	font-size: 11px;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.techverse-course-hero::after {
+	position: absolute;
+	inset: auto 0 0;
+	height: 5px;
+	content: '';
+	background: linear-gradient(90deg, #ffb800, #ff6b35, #00d4ff);
+}
+
+.techverse-hero-copy {
+	position: relative;
+	z-index: 1;
+}
+
+.techverse-eyebrow {
+	color: #ffd44d;
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+.techverse-hero-copy h1 {
+	margin: 8px 0 14px;
+	font-size: clamp(32px, 4vw, 54px);
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: -0.035em;
+}
+
+.techverse-hero-copy p {
+	max-width: 700px;
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 15px;
+	line-height: 1.7;
+}
+
+.techverse-hero-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+.techverse-hero-chips span {
+	padding: 7px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.1);
+	font-size: 12px;
+	font-weight: 700;
+	backdrop-filter: blur(8px);
+}
+
+.techverse-hero-logo {
+	position: relative;
+	z-index: 1;
+	padding: 18px;
+	border: 1px solid rgba(255, 255, 255, 0.36);
+	border-radius: 18px;
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow: 0 16px 34px rgba(7, 22, 77, 0.2);
+}
+
+.techverse-hero-logo img {
+	display: block;
+	width: 100%;
+	max-height: 130px;
+	border-radius: 10px;
+	object-fit: contain;
+}
+
+.techverse-course-toolbar {
+	flex-shrink: 0;
+	padding: 18px 20px;
+	border: 1px solid rgba(47, 123, 255, 0.14);
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: 0 12px 30px rgba(16, 85, 245, 0.07);
+}
+
+.techverse-course-card {
+	overflow: hidden;
+	border: 1px solid rgba(47, 123, 255, 0.16);
+	border-radius: 18px;
+	background: #ffffff;
+	box-shadow: 0 14px 34px rgba(16, 85, 245, 0.1);
+	transition:
+		transform 180ms ease,
+		box-shadow 180ms ease,
+		border-color 180ms ease;
+}
+
+.techverse-course-card:hover {
+	transform: translateY(-5px);
+	border-color: rgba(47, 123, 255, 0.34);
+	box-shadow: 0 22px 46px rgba(16, 85, 245, 0.16);
+}
+
+.techverse-course-cover {
+	height: 190px;
+	border: 0;
+	border-radius: 0;
+}
+
+.techverse-course-body {
+	border: 0;
+	border-top: 4px solid #3157dc;
+	border-radius: 0;
+}
+
+.techverse-main input,
+.techverse-main [role='combobox'] {
+	border-radius: 9px;
+}
+
+.techverse-main button.bg-surface-gray-10 {
+	border-color: #3157dc;
+	border-radius: 8px;
+	background: linear-gradient(100deg, #3157dc, #2f7bff);
+	box-shadow: 0 10px 22px rgba(49, 87, 220, 0.2);
+}
+
+@media (max-width: 900px) {
+	.techverse-course-hero {
+		grid-template-columns: 1fr;
+		min-height: auto;
+		margin-bottom: 20px;
+		padding: 26px 20px 30px;
+		border-radius: 18px;
+	}
+
+	.techverse-hero-logo {
+		display: none;
+	}
+
+	.is-public-landing {
+		width: min(100%, calc(100% - 24px));
+		padding-inline: 0;
+	}
+
+	.is-public-landing .techverse-course-hero {
+		min-height: 440px;
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 640px) {
+	.techverse-hero-copy {
+		width: calc(100vw - 80px);
+		max-width: 100%;
+		min-width: 0;
+		overflow: hidden;
+	}
+
+	.techverse-hero-copy h1 {
+		font-size: 31px;
+	}
+
+	.techverse-hero-chips {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		width: 100%;
+	}
+
+	.techverse-hero-chips span {
+		min-width: 0;
+		text-align: center;
+	}
+
+	.is-public-landing {
+		width: calc(100% - 20px);
+		padding-top: 14px;
+	}
+
+	.is-public-landing .techverse-course-hero {
+		min-height: 500px;
+		padding: 32px 20px;
+		border-radius: 20px;
+	}
+
+	.is-public-landing .techverse-hero-copy h1 {
+		font-size: 38px;
+	}
+
+	.techverse-hero-actions {
+		display: grid;
+		grid-template-columns: 1fr;
+	}
+
+	.techverse-hero-highlights {
+		grid-template-columns: 1fr;
+	}
+
+	.techverse-hero-highlights > div + div {
+		border-top: 1px solid rgba(255, 255, 255, 0.2);
+		border-left: 0;
+	}
+
+	.techverse-hero-highlights span {
+		white-space: normal;
+	}
+}

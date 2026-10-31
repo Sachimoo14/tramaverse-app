@@ -1,0 +1,37 @@
+{
+  "name": "tramaverse-lms",
+  "version": "1.0.0",
+  "description": "TRAMAVERSE learning management system built on Frappe Learning",
+  "type": "module",
+  "scripts": {
+    "test-local": "cypress open --e2e --browser chrome",
+    "postinstall": "cd frontend && yarn install --check-files",
+    "dev": "cd frontend && yarn dev",
+    "build": "cd frontend && yarn build"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aldoy01/tramaverse-lms.git"
+  },
+  "author": "TRAMAVERSE",
+  "license": "AGPL-3.0-or-later",
+  "bugs": {
+    "url": "https://github.com/Aldoy01/tramaverse-lms/issues"
+  },
+  "homepage": "https://tramaverse-lms-production.up.railway.app/",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/git": "^10.0.1",
+    "cypress": "^14.5.4",
+    "cypress-file-upload": "^5.0.8",
+    "cypress-real-events": "^1.14.0",
+    "cypress-split": "^1.24.28"
+  },
+  "dependencies": {
+    "pre-commit": "^1.2.2"
+  }
+}
