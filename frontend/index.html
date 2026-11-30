@@ -205,6 +205,8 @@
 		<meta name="title" content="{{ meta.title | e }}" />
 		<meta name="image" content="{{ meta.image | e }}" />
 		<meta name="description" content="{{ meta.description | e }}" />
+		<meta name="robots" content="{{ 'noindex, nofollow' if meta.noindex else 'index, follow' }}" />
+		{% if meta.link %}<link rel="canonical" href="{{ meta.link | e }}" />{% endif %}
 		<meta name="keywords" content="{{ meta.keywords | e }}" />
 		<meta property="og:title" content="{{ meta.title | e }}" />
 		<meta property="og:image" content="{{ meta.image | e }}" />

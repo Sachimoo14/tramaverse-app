@@ -112,6 +112,13 @@ onBeforeUnmount(() => {
 })
 
 defineExpose({
+	insertBlock: async (type, data = {}) => {
+		if (!editor) return
+		await editor.isReady
+		const count=editor.blocks.getBlocksCount()
+		editor.blocks.insert(type,data,{},Math.max(0,count-1),true)
+		emit('change')
+	},
 	// All editor-instance access below is null-guarded: a debounced parent
 	// autosave can call these after onBeforeUnmount has nulled `editor`.
 	isReady: () => editor?.isReady ?? Promise.resolve(),

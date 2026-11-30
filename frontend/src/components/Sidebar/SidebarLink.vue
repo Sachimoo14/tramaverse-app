@@ -13,7 +13,7 @@
 			:class="isCollapsed ? 'p-1 relative' : 'px-2 py-1'"
 		>
 			<Tooltip
-				:text="__(link.label)"
+				:text="link.label === 'Dashboard' ? 'Dashboard' : __(link.label)"
 				placement="right"
 				:disabled="!isCollapsed"
 			>
@@ -27,7 +27,7 @@
 				</slot>
 			</Tooltip>
 			<Tooltip
-				:text="__(link.label)"
+				:text="link.label === 'Dashboard' ? 'Dashboard' : __(link.label)"
 				placement="right"
 				:disabled="isCollapsed"
 				:hoverDelay="1.5"
@@ -40,7 +40,7 @@
 							: 'ms-2 w-auto opacity-100'
 					"
 				>
-					{{ __(link.label) }}
+					{{ link.label === 'Dashboard' ? 'Dashboard' : __(link.label) }}
 				</span>
 			</Tooltip>
 			<KeyboardShortcut
@@ -121,7 +121,7 @@ function handleClick(): void {
 		return
 	}
 	if (props.link.to && router.hasRoute(props.link.to)) {
-		router.push({ name: props.link.to })
+		router.push({ name: props.link.to, query: props.link.query || {} })
 	} else if (props.link.to?.includes('@')) {
 		showContactForm.value = true
 	} else if (props.link.to) {

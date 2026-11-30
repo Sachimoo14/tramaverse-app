@@ -2,6 +2,14 @@
 @import 'frappe-ui/list-style.css';
 @import './styles/blockEditor.css';
 
+/* Semantic font choices survive the server's HTML/CSS sanitizer. */
+[data-lms-font='Arial'] { font-family: Arial, sans-serif !important; }
+[data-lms-font='Georgia'] { font-family: Georgia, serif !important; }
+[data-lms-font='Verdana'] { font-family: Verdana, sans-serif !important; }
+[data-lms-font='Tahoma'] { font-family: Tahoma, sans-serif !important; }
+[data-lms-font='Times New Roman'] { font-family: 'Times New Roman', serif !important; }
+[data-lms-font='monospace'] { font-family: monospace !important; }
+
 /* This build makes --surface-sidebar transparent in dark mode; point it at
    gray-1 so the sidebar keeps a visible surface. */
 [data-theme='dark'] {
@@ -457,3 +465,6 @@ label.block:not([data-slot='label']) {
 		white-space: normal;
 	}
 }
+/* Reference catalog banner; the existing toolbar/card/FAQ/footer styling remains shared. */
+@font-face{font-family:CatalogHeaderPoppins;src:url('/assets/lms/course-card/fonts/Poppins-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:CatalogHeaderPoppins;src:url('/assets/lms/course-card/fonts/Poppins-Bold.ttf') format('truetype');font-weight:700;font-display:swap}

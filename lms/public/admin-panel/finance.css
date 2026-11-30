@@ -1,0 +1,134 @@
+/* Laporan Keuangan (admin) — builds on sales.css tokens (.sl) */
+.wrap:has(>.fn-host){max-width:1370px}
+.fn .red{color:var(--sl-red)}
+.fn .green{color:var(--sl-green)}
+.fn .amber{color:var(--sl-amber)}
+.fn .muted{color:var(--sl-muted)}
+.fn h2{font-size:17px;font-weight:600}
+.fn .sl-card>.sl-muted{margin-top:4px}
+
+/* header */
+.fn-head{align-items:center}
+.fn-head p b{color:#3a4150}
+.fn-tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;background:#fff4d6;color:#8a5a00;white-space:nowrap}
+.fn-tag.green{background:#e4f4eb;color:#14834c}
+.fn-period{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fn-period label{font-size:14px;color:var(--sl-muted)}
+.fn-period select{font:inherit;font-size:15px;border:1px solid #cfd5e2;border-radius:8px;padding:11px 14px;background:#fff;color:var(--sl-ink);min-width:230px}
+.fn-export{display:inline-flex;align-items:center;gap:8px}
+
+/* KPI */
+.fn-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.fn-kpi{background:#fff;border:1px solid var(--sl-line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;border-top:3px solid #edf0f4}
+.fn-kpi.blue{border-top-color:var(--sl-blue)}
+.fn-kpi.green{border-top-color:#1a9a5c}
+.fn-kpi.orange{border-top-color:#e27a1b}
+.fn-kpi>span{font-size:13px;color:var(--sl-muted)}
+.fn-kpi>strong{font-size:22px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.fn-kpi>small{font-size:12.5px;color:var(--sl-muted)}
+
+/* rows */
+.fn-row{display:grid;gap:18px;align-items:stretch}
+.fn-row-a{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.fn-row-b{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.fn-row-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fn-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.fn-card-head .sl-link{white-space:nowrap;font-size:13.5px}
+
+/* waterfall */
+.fn-wf-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px;border-bottom:1px solid #d7dbe4;padding-bottom:0}
+.fn-wf-col{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.fn-wf-plot{position:relative}
+.fn-wf-bar{position:absolute;left:0;right:0;border-radius:3px 3px 0 0}
+.fn-wf-bar.blue{background:#3155d4}
+.fn-wf-bar.red{background:#d9534a;border-radius:3px}
+.fn-wf-bar.green{background:#1a9a5c}
+.fn-wf-bar em{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-style:normal;font-size:12.5px;font-weight:700;padding-bottom:5px;color:var(--sl-ink);white-space:nowrap}
+.fn-wf-bar em.red{color:var(--sl-red)}
+.fn-wf-col>span{text-align:center;font-size:13px;color:var(--sl-muted);padding:10px 0 0;position:relative;top:0}
+.fn-wf-chart{border-bottom:0}
+.fn-wf-plot{border-bottom:1px solid #d7dbe4}
+
+/* close books */
+.fn-close{display:flex;flex-direction:column}
+.fn-check{list-style:none;padding:0;margin:14px 0 14px;display:flex;flex-direction:column;gap:13px}
+.fn-check li{display:flex;gap:12px;align-items:flex-start}
+.fn-check i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:#fdecea;color:var(--sl-red)}
+.fn-check li.ok i{background:#e4f4eb;color:#14834c}
+.fn-check li.wait i{background:#fff4d6;color:#8a5a00}
+.fn-check b{display:block;font-weight:500;font-size:14px}
+.fn-check small{font-size:12.5px;color:var(--sl-muted)}
+.fn-close .sl-block{margin-top:auto}
+.fn-locked{background:#eef0f4!important;color:#5b6170!important;border-color:#dde1e8!important;opacity:1!important}
+.fn-foot{text-align:center;font-size:12.5px;color:var(--sl-muted);margin-top:10px!important}
+
+/* tables */
+.fn-table{overflow:auto;margin-top:12px}
+.fn-table table{width:100%;border-collapse:collapse}
+.fn-table th{font-size:12.5px;font-weight:600;color:#3a4150;text-align:right;padding:11px 9px;border-bottom:1px solid var(--sl-line);white-space:nowrap;vertical-align:bottom;background:#fff;position:sticky;top:0}
+.fn-table th:first-child,.fn-table th.fn-left{text-align:left}
+.fn-table td{text-align:right;padding:12px 9px;border-bottom:1px solid #eef0f4;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fn-table td:first-child{text-align:left;white-space:normal}
+.fn-table td b{font-weight:700}
+.fn-table td small{display:block;font-size:12.5px;color:var(--sl-muted);font-weight:400}
+.fn-table tfoot td{border-bottom:0;border-top:1px solid #d7dbe4;background:#fafbfc}
+.fn-monthly table{min-width:960px}
+.fn-monthly tbody tr{cursor:pointer}
+.fn-monthly tbody tr:hover td{background:#f8f9fc}
+.fn-monthly tbody tr.on td{background:#eef2ff}
+.fn-monthly td:last-child{text-align:left}
+.fn-month-name{font-weight:600;color:var(--sl-ink)}
+.fn-monthly tr:nth-child(-n+3) .fn-month-name{color:var(--sl-blue)}
+.fn-scroll{max-height:380px}
+.fn-products table{min-width:640px}
+.fn-products td:first-child{max-width:190px}
+.fn-share{width:70px;margin:0}
+.fn-methods td:first-child b{display:block;font-weight:600}
+.fn-note{font-size:13px;color:var(--sl-muted);margin-top:14px!important}
+
+/* reconciliation, payouts, receivables */
+.fn-panel{display:flex;flex-direction:column}
+.fn-recon{border:1px solid var(--sl-line);border-radius:10px;padding:14px 14px 12px;margin-top:12px}
+.fn-recon.bad{border-color:#f0b4ad}
+.fn-recon-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.fn-recon-top b{font-weight:600}
+.fn-recon-top span{font-weight:600;font-size:14px}
+.fn-recon dl{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.fn-recon dl div{display:flex;justify-content:space-between;gap:10px;color:#3a4150}
+.fn-recon-diff{font-weight:700;color:var(--sl-ink)!important}
+.fn-recon-note{font-size:12.5px;color:var(--sl-red);margin-top:6px!important;line-height:1.45}
+.fn-arrow{color:var(--sl-blue);font-weight:600;font-size:14px;text-decoration:none;margin-top:16px}
+.fn-payout{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eef0f4}
+.fn-payout b{display:block;font-weight:500}
+.fn-payout small{font-size:12.5px;color:var(--sl-muted)}
+.fn-payout strong{font-weight:700;white-space:nowrap}
+.fn-recv{text-decoration:none;cursor:default}
+a.fn-recv{cursor:pointer}
+.fn-amber{color:var(--sl-amber)!important;font-weight:600}
+
+/* tax / recognition / export */
+.fn-taxbox{border:1.5px dashed #c9ced8;border-radius:10px;padding:14px;color:#3a4150;font-size:14px;line-height:1.55;margin-top:12px;background:#fcfcfd}
+.fn-taxlines{display:flex;flex-direction:column;gap:12px;margin-top:16px!important;font-size:14px}
+.fn-taxlines div{display:flex;justify-content:space-between;gap:12px}
+.fn-taxlines dt{color:var(--sl-muted)}
+.fn-taxlines dd{text-align:right}
+.fn-ph{color:#3a4150}
+.fn-text{font-size:14px;line-height:1.6;color:#3a4150;margin-top:12px!important}
+.fn-exp{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eef0f4}
+.fn-exp b{display:block;font-weight:600;font-size:14px}
+.fn-exp small{font-size:12.5px;color:var(--sl-muted);line-height:1.4;display:block}
+.fn-file{font:inherit;font-size:13px;font-weight:600;color:var(--sl-blue);background:#f5f7ff;border:1px solid #c9d2ff;border-radius:8px;padding:9px 12px;cursor:pointer;flex:none}
+.fn-file:hover:not(:disabled){background:var(--sl-blue);color:#fff}
+.fn-file:disabled{opacity:.5;cursor:default}
+.fn-check-label{justify-content:flex-end}
+
+/* responsive */
+@media (max-width:1280px){.fn-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1100px){.fn-row-a,.fn-row-b,.fn-row-c{grid-template-columns:minmax(0,1fr)}.fn-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+ .fn-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .fn-kpi{padding:14px}.fn-kpi>strong{font-size:18px}
+ .fn-period{width:100%}.fn-period select{flex:1;min-width:0}
+ .fn-wf-chart{gap:6px}.fn-wf-bar em{font-size:10.5px}.fn-wf-col>span{font-size:11px}
+}
+.fn-exp-msg{margin-top:10px!important;font-size:13px;min-height:0}

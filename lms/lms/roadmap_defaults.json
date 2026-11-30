@@ -1,0 +1,167 @@
+{
+  "hero_title": "Roadmap Cyber Security, Mulai dari Nol hingga Jadi Ahli!",
+  "hero_description": "Jelajahi Roadmap Cyber Security TramaVerse dengan jalur belajar yang terstruktur, mulai dari Fundamentals hingga berbagai bidang spesialisasi. Pelajari setiap tahap sesuai kemampuanmu dan bangun skill keamanan siber yang relevan dengan kebutuhan dunia kerja.",
+  "hero_image": "/assets/lms/roadmap/mascot-hero-map.png",
+  "intro_title": "Cybersecurity Learning Roadmap",
+  "intro_description": "Dari dasar sampai spesialisasi. Ikuti jalur belajar ini untuk membangun karier di dunia cyber security.",
+  "foundation_title": "Fondasi",
+  "foundation_description": "Mulai dari pemahaman awal, lanjut ke fundamental, lalu perkuat skill teknis dasar. Wajib diselesaikan sebelum memilih spesialisasi.",
+  "specializations_title": "Spesialisasi",
+  "specializations_description": "Pilih jalur belajar sesuai peran dan minat karier kamu.",
+  "cta_title": "Belum tahu mulai dari mana?",
+  "cta_description": "Mulai dari Cyber Security Starter Pack, lalu lanjutkan sesuai roadmap.",
+  "cta_image": "/assets/lms/roadmap/mascot-map.png",
+  "cta_course": "",
+  "foundations": [
+    {
+      "title": "Cyber Security Starter Pack",
+      "description": "Pengenalan cyber security, career path, etika, legalitas, scope testing, dan responsible disclosure.",
+      "id": "foundation-0",
+      "course": ""
+    },
+    {
+      "title": "Cyber Security Fundamental",
+      "description": "Dasar IT dan cyber security: network, web, Linux, Windows, IAM, phishing, malware, dan SOC introduction.",
+      "id": "foundation-1",
+      "course": ""
+    },
+    {
+      "title": "Cyber Security Essentials",
+      "description": "Penguatan teknis dasar: command line, AD basic, networking tools, cryptography, security tools, dan report writing.",
+      "id": "foundation-2",
+      "course": ""
+    }
+  ],
+  "paths": [
+    {
+      "title": "Blue Team / SOC",
+      "icon": "shield",
+      "color": "#4bd2f2",
+      "description": "Fokus pada monitoring, deteksi, investigasi, dan respons insiden.",
+      "steps": [
+        {
+          "title": "SOC Analyst Foundation",
+          "level": "Menengah",
+          "id": "path-0-step-0",
+          "course": ""
+        },
+        {
+          "title": "Incident Response & DFIR",
+          "level": "Lanjut",
+          "id": "path-0-step-1",
+          "course": ""
+        },
+        {
+          "title": "Threat Hunting & Detection Engineering",
+          "level": "Lanjut",
+          "id": "path-0-step-2",
+          "course": ""
+        }
+      ],
+      "id": "path-0"
+    },
+    {
+      "title": "Pentester / Web Security",
+      "icon": "code",
+      "color": "#f36cef",
+      "description": "Fokus pada security testing aplikasi, web, dan API secara legal dan terarah.",
+      "steps": [
+        {
+          "title": "Penetration Testing Foundation",
+          "level": "Menengah",
+          "id": "path-1-step-0",
+          "course": ""
+        },
+        {
+          "title": "Web & API Security Professional",
+          "level": "Lanjut",
+          "id": "path-1-step-1",
+          "course": ""
+        },
+        {
+          "title": "Advanced Web Application Security",
+          "level": "Lanjut",
+          "id": "path-1-step-2",
+          "course": ""
+        }
+      ],
+      "id": "path-1"
+    },
+    {
+      "title": "Security Engineer",
+      "icon": "sun",
+      "color": "#ff8a19",
+      "description": "Fokus pada hardening, proteksi infrastruktur, dan vulnerability management.",
+      "steps": [
+        {
+          "title": "Security Engineering Foundation",
+          "level": "Menengah",
+          "id": "path-2-step-0",
+          "course": ""
+        },
+        {
+          "title": "Vulnerability Management",
+          "level": "Menengah",
+          "id": "path-2-step-1",
+          "course": ""
+        },
+        {
+          "title": "Cloud & Container Security",
+          "level": "Lanjut",
+          "id": "path-2-step-2",
+          "course": ""
+        }
+      ],
+      "id": "path-2"
+    },
+    {
+      "title": "DevSecOps / AppSec",
+      "icon": "infinity",
+      "color": "#ff343b",
+      "description": "Fokus pada secure development, application security, dan keamanan modern.",
+      "steps": [
+        {
+          "title": "DevSecOps Security",
+          "level": "Menengah",
+          "id": "path-3-step-0",
+          "course": ""
+        },
+        {
+          "title": "Application Security Engineering",
+          "level": "Lanjut",
+          "id": "path-3-step-1",
+          "course": ""
+        },
+        {
+          "title": "AI Security Essentials",
+          "level": "Menengah",
+          "id": "path-3-step-2",
+          "course": ""
+        }
+      ],
+      "id": "path-3"
+    },
+    {
+      "title": "Red Team / Purple Team",
+      "icon": "target",
+      "color": "#6848fa",
+      "description": "Fokus pada adversary emulation, validasi kontrol, dan kolaborasi deteksi.",
+      "steps": [
+        {
+          "title": "Red Team Readiness",
+          "level": "Lanjut",
+          "id": "path-4-step-0",
+          "course": ""
+        },
+        {
+          "title": "Purple Team Operations",
+          "level": "Lanjut",
+          "id": "path-4-step-1",
+          "course": ""
+        }
+      ],
+      "id": "path-4"
+    }
+  ],
+  "hero_chip": "Cyber Security"
+}

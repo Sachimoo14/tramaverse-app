@@ -32,6 +32,12 @@
 				@input="onTitleInput"
 			/>
 
+			<section class="space-y-3 rounded-lg border border-outline-gray-2 p-4">
+				<label class="block text-sm font-medium">Link Video YouTube<input v-model="lesson.youtube" type="text" placeholder="https://www.youtube.com/watch?v=… atau https://youtu.be/…" class="mt-2 w-full rounded-md border border-outline-gray-2 px-3 py-2 text-sm" @input="markDirty" /></label>
+				<p class="text-sm text-ink-gray-6">Video diputar langsung di materi. Pemutaran, kualitas, kecepatan, subtitle, dan layar penuh mengikuti pengaturan YouTube.</p>
+				<label class="block text-sm font-medium">Keterangan di bawah video<textarea v-model="lesson.youtube_caption" rows="3" class="mt-2 w-full rounded-md border border-outline-gray-2 px-3 py-2 text-sm" placeholder="Tuliskan keterangan video…" @input="markDirty" /></label>
+				<LessonYouTubeVideo :url="lesson.youtube" :caption="lesson.youtube_caption" />
+			</section>
 			<details
 				class="instructor-notes rounded-lg border border-outline-gray-2"
 				@toggle="onInstructorNotesToggle"
@@ -61,6 +67,7 @@
 				/>
 			</details>
 
+			<section class="lesson-content-toolbar" aria-label="Tambah isi lesson"><h3>Isi Materi Lesson</h3><p>Klik untuk menambah isi. Tugas yang sudah terpasang dapat dibuka melalui Edit Tugas. Gunakan menu blok untuk memindahkan atau menghapus isi.</p><div><button v-for="item in contentButtons" :key="item.label" type="button" @click="editor?.insertBlock(item.type,item.data || {})">{{ item.label }}</button></div></section>
 			<BlockEditor
 				ref="editor"
 				:uploadContext="contentUploadContext"
@@ -92,6 +99,7 @@ import { useDebounceFn } from '@vueuse/core'
 import { enablePlyr, sanitizeEditorJs } from '@/utils'
 import { hasEditorContent, shouldSkipLessonSave } from '@/utils/lessonForm'
 import { hasVideoContent } from '@/utils/video'
+import LessonYouTubeVideo from '@/components/LessonYouTubeVideo.vue'
 import BlockEditor from '@/components/BlockEditor.vue'
 import { useOnboarding, useTelemetry } from 'frappe-ui/frappe'
 import {
@@ -122,7 +130,16 @@ function autoGrowTitle() {
 }
 
 // reactive so the upload block picks up `docname` once the lesson is saved.
-const contentUploadContext = reactive({ docname: null, fieldname: 'content' })
+const contentUploadContext = reactive({ docname: null, fieldname: 'content', course:'' })
+const contentButtons = [
+	{label:'Teks',type:'paragraph'}, {label:'Judul / Submateri',type:'header',data:{level:2}},
+	{label:'Gambar / File',type:'upload'}, {label:'Tabel',type:'table'},
+	{label:'Mini Task',type:'assignment',data:{task_type:'Mini Task'}},
+	{label:'Lab Task',type:'assignment',data:{task_type:'Lab Task'}},
+	{label:'Pilih Tugas Lama',type:'assignment',data:{select_existing:true}},
+	{label:'Notebook / Catatan',type:'notebook'}, {label:'Kuis',type:'quiz'},
+	{label:'Latihan Kode',type:'program'}, {label:'Blok Kode',type:'codeBox'},
+]
 const instructorUploadContext = reactive({
 	docname: null,
 	fieldname: 'instructor_content',
@@ -150,6 +167,7 @@ const props = defineProps({
 	},
 })
 
+contentUploadContext.course = props.courseName
 const isDirty = ref(false)
 let isUnmounting = false
 let lessonDeleted = false
@@ -202,6 +220,8 @@ useKeyboardShortcuts({
 })
 
 const lesson = reactive({
+	youtube: '',
+	youtube_caption: '',
 	title: '',
 	include_in_preview: false,
 	body: '',
@@ -349,10 +369,6 @@ const convertToJSON = (lessonData) => {
 			type: 'embed',
 			data: { service: 'youtube', embed: embedUrl },
 		})
-	}
-	if (lessonData.youtube) {
-		let youtubeID = lessonData.youtube.split('/').pop()
-		pushYoutube(`https://www.youtube.com/embed/${youtubeID}`)
 	}
 	lessonData.body.split('\n').forEach((block) => {
 		if (block.includes('{{ YouTubeVideo')) {
@@ -612,4 +628,7 @@ const validateLesson = () => {
 .instructor-notes-editor .codex-editor {
 	z-index: 2;
 }
+</style>
+<style>
+.lesson-content-toolbar{padding:16px;border:1px solid #dfe5f3;border-radius:12px;background:#f8faff}.lesson-content-toolbar h3{font-size:16px;font-weight:700;margin-bottom:8px}.lesson-content-toolbar p{font-size:12px;line-height:1.7;color:#63718b;margin-bottom:12px}.lesson-content-toolbar>div{display:flex;flex-wrap:wrap;gap:8px}.lesson-content-toolbar button{font-size:12px;padding:9px 12px;border:1px solid #d5dded;border-radius:8px;background:white;color:#243251}.lesson-content-toolbar button:hover{border-color:#355bfb;color:#355bfb}
 </style>

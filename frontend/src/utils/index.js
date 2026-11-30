@@ -2,6 +2,7 @@ import { call, toast } from 'frappe-ui'
 import { Quiz } from '@/utils/quiz'
 import { Program } from '@/utils/program'
 import { Assignment } from '@/utils/assignment'
+import { Notebook } from '@/utils/notebook'
 import { Upload } from '@/utils/upload'
 import { Markdown } from '@/utils/markdownParser'
 import { useSettings } from '@/stores/settings'
@@ -161,7 +162,8 @@ export function getEditorTools(isInstructorEditor = false, uploadContext = {}) {
 			inlineToolbar: INLINE_TOOLBAR_ORDER,
 		},
 		quiz: Quiz,
-		assignment: Assignment,
+		assignment: {class:Assignment,config:uploadContext},
+		notebook: {class:Notebook,config:uploadContext},
 		program: Program,
 		markdown: {
 			class: Markdown,
@@ -466,6 +468,25 @@ export function getSidebarLinks(forMobile = false) {
 const getSidebarItems = (forMobile = false) => {
 	const { userResource } = usersStore()
 	const { settings } = useSettings()
+	const preview=new URLSearchParams(window.location.search).get('studentPreview')==='1'
+	if(userResource.data||preview){
+		const group=(label,items)=>({label,hideLabel:false,items:items.map(([to,label,icon,query,also])=>({label,icon,to,activeFor:[to,...(also||[])],...(query?{query}:{})}))})
+		return [
+			group('UTAMA',[['Dashboard','Dashboard','LayoutDashboard'],['LearningSpace','Ruang Belajar','BookOpen',null,['LabRoom']],['Courses','Other Course','Search',{catalog:'1',learner:'1'}],['Roadmap','Roadmap Belajar','Route',{learner:'1'}],...(userResource.data?.has_active_batches?[['Batches','Angkatan Belajar','Users']]:[])]),
+			group('AKTIVITAS BELAJAR',[['ParticipantProgress','Progres Belajar','BarChart3'],['ParticipantRank','Rank Dashboard','Trophy'],['ParticipantCertificates','Sertifikat Saya','GraduationCap'],['Discussions','Diskusi Kelas','MessageCircle']]),
+			group('INFORMASI',[['NewsEvents','Blog & Update','Newspaper',{learner:'1'}],['PurchaseHistory','Riwayat Pembelian','ShoppingCart',null,['OrderDetail','GDCPayCheckout']]]),
+			group('AKUN',[...(!preview?[['lms/user/'+(userResource.data?.username||''),'Profil & Pengaturan','User']]:[])]),
+		]
+	}
+	if(userResource.data?.is_system_manager && !preview){
+		const group=(label,items)=>({label,hideLabel:!label,items:items.map(([section,title,icon])=>({label:title,icon,to:`AdminStudio-${section}`,activeFor:[`AdminStudio-${section}`]}))})
+		return [
+			group('',[['dashboard','Dashboard','LayoutDashboard'],['dashboard-peserta','Dashboard peserta','Users']]),
+			group('Konten',[['kursus','Kursus','BookOpen'],['editor','Editor kursus','Pencil'],['kuis','Kuis','CircleHelp'],['konten','Blog','Newspaper'],['roadmap','Roadmap','Route'],['home-content','Konten Home','House']]),
+			group('Peserta & penjualan',[['peserta','Peserta','Users'],['sertifikat','Sertifikat','Trophy'],['penjualan','Penjualan','ShoppingCart'],['diskusi','Diskusi','MessageCircle'],['penilaian','Penilaian','ClipboardCheck']]),
+			group('Sistem',[['notifikasi','Notifikasi','Bell'],['pengaturan','Pengaturan','Settings'],['profil','Profil saya','User'],['belajar','Pratinjau siswa','Play']]),
+		]
+	}
 
 	return [
 		{
@@ -480,6 +501,34 @@ const getSidebarItems = (forMobile = false) => {
 					condition: () => {
 						return userResource?.data
 					},
+				},
+				{
+					label: 'Dashboard',
+					icon: 'LayoutDashboard',
+					to: 'Dashboard',
+					activeFor: ['Dashboard'],
+					condition: () => Boolean(userResource?.data),
+				},
+				{
+					label: 'Ruang Belajar',
+					icon: 'BookOpen',
+					to: 'LearningSpace',
+					activeFor: ['LearningSpace', 'Lesson', 'SCORMChapter'],
+					condition: () => Boolean(userResource?.data),
+				},
+				{
+					label: 'Sertifikat',
+					icon: 'Trophy',
+					to: 'ParticipantCertificates',
+					activeFor: ['ParticipantCertificates'],
+					condition: () => Boolean(userResource?.data),
+				},
+				{
+					label: 'Blog',
+					icon: 'Newspaper',
+					to: 'NewsEvents',
+					activeFor: ['NewsEvents', 'NewsEventDetail', 'BlogCategory'],
+					condition: () => Boolean(userResource?.data),
 				},
 				{
 					label: 'Search',
@@ -505,10 +554,16 @@ const getSidebarItems = (forMobile = false) => {
 			hideLabel: true,
 			items: [
 				{
-					label: 'Courses',
+					label: 'Other Course',
 					icon: 'BookOpen',
 					to: 'Courses',
-					activeFor: ['Courses', 'CourseDetail', 'Lesson'],
+					activeFor: ['Courses', 'CourseDetail'],
+				},
+				{
+					label: 'Roadmap',
+					icon: 'Route',
+					to: 'Roadmap',
+					activeFor: ['Roadmap'],
 				},
 				{
 					label: 'Programs',
@@ -798,6 +853,7 @@ export const sanitizeHTML = (text) => {
 export { sanitizeRichHTML } from './sanitizeRichHTML'
 
 export const canCreateCourse = () => {
+	if(new URLSearchParams(window.location.search).get('studentPreview')==='1')return false
 	const { userResource } = usersStore()
 	return (
 		!readOnlyMode &&

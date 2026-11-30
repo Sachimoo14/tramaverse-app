@@ -108,6 +108,7 @@ has_permission = {
 
 override_doctype_class = {
 	"Web Template": "lms.overrides.web_template.CustomWebTemplate",
+	"Discussion Reply": "lms.overrides.discussion_reply.PrivateSupportReply",
 }
 
 # Document Events
@@ -120,6 +121,7 @@ doc_events = {
 			"lms.lms.doctype.lms_badge.lms_badge.process_badges",
 		]
 	},
+	"Discussion Topic": {"validate": "lms.lms.participant_discussions.validate_topic"},
 	"Discussion Reply": {
 		"after_insert": "lms.lms.utils.handle_notifications",
 		"validate": "lms.lms.utils.validate_discussion_reply",
@@ -179,6 +181,8 @@ override_whitelisted_methods = {
 
 # Add all simple route rules here
 website_route_rules = [
+	{"from_route": "/lms/user/administrator", "to_route": "admin-studio"},
+	{"from_route": "/cms/<path:cms_path>", "to_route": "cms"},
 	{"from_route": f"/{get_lms_path()}/<path:app_path>", "to_route": "_lms"},
 	{"from_route": f"/{get_lms_path()}", "to_route": "_lms"},
 	{
@@ -216,6 +220,7 @@ update_website_context = [
 
 jinja = {
 	"methods": [
+		"lms.lms.admin_certificates.certificate_data",
 		"lms.lms.utils.get_lesson_count",
 		"lms.lms.utils.get_instructors",
 		"lms.lms.utils.get_lesson_index",
@@ -286,3 +291,21 @@ add_to_apps_screen = [
 sqlite_search = ["lms.sqlite.LearningSearch"]
 auth_hooks = ["lms.auth.authenticate"]
 require_type_annotated_api_methods = True
+
+# Granular access reuses native DocTypes; learner media checks remain unchanged.
+from lms.lms.access import NATIVE_MODULES
+for _doctype in NATIVE_MODULES:
+	has_permission[_doctype] = "lms.lms.access.native_has_permission"
+doc_events["*"]["on_change"].append("lms.lms.access.native_audit")
+after_migrate.append("lms.lms.access.ensure_roles")
+
+for _doctype in NATIVE_MODULES:
+	permission_query_conditions[_doctype] = "lms.lms.access.query_" + frappe.scrub(_doctype)
+
+doc_events["*"]["before_validate"] = "lms.lms.access.validate_sensitive_changes"
+before_request = ["lms.lms.access.reject_preview_mutations", "lms.lms.admin_roles.enforce_idle_timeout"]
+
+after_migrate.append("lms.lms.cms.bootstrap")
+
+scheduler_events.setdefault("cron", {}).setdefault("*/5 * * * *", []).append("lms.lms.admin_management.deliver_scheduled")
+scheduler_events["hourly"].append("lms.lms.participant_dashboard.send_study_reminders")

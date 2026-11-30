@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { createResource } from 'frappe-ui'
 import { usersStore } from './user'
 import { computed, reactive, ref } from 'vue'
+import { getLmsRoute } from '@/utils/basePath'
 
 export const sessionStore = defineStore('lms-session', () => {
 	let { userResource } = usersStore()
@@ -26,7 +27,7 @@ export const sessionStore = defineStore('lms-session', () => {
 		onSuccess() {
 			userResource.reset()
 			user.value = null
-			window.location.reload()
+			window.location.replace(getLmsRoute('courses'))
 		},
 	})
 

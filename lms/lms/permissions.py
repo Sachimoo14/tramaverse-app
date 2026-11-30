@@ -49,7 +49,8 @@ def resolve_lesson_access(lesson: str, *, user: str | None = None) -> tuple[bool
 		if can_modify_course(lesson_row.course):
 			return True, True
 		if get_membership(lesson_row.course, user):
-			return False, True
+			from lms.lms.learning_path import lesson_allowed
+			return False, lesson_allowed(lesson, lesson_row.course)
 		# Preview is for prospective students of a LIVE course. Require the course to be
 		# published so draft lessons don't leak via this gate (matches get_course_details,
 		# which already hides unpublished courses from non-authors). Instructors/members
@@ -115,8 +116,10 @@ def can_access_quiz(quiz: str, *, user: str | None = None) -> bool:
 			courses.add(quiz_row.course)
 		courses.update(frappe.get_all("Course Lesson", filters={"quiz_id": quiz}, pluck="course"))
 		for course in courses:
-			if course and (can_modify_course(course) or get_membership(course, user)):
-				return True
+			if course and can_modify_course(course):return True
+			if course and get_membership(course, user):
+				from lms.lms.learning_path import reference_allowed
+				return reference_allowed('quiz',quiz,user)
 
 		assessment_batches = frappe.get_all(
 			"LMS Assessment",
@@ -150,6 +153,9 @@ def file_has_permission(doc, ptype="read", user=None):
 	orphaned instructor file.
 	"""
 	user = user or frappe.session.user
+	if doc.attached_to_doctype == "Discussion Topic":
+		from lms.lms.participant_discussions import permitted
+		return bool(doc.is_private and doc.attached_to_name and permitted(frappe.get_doc("Discussion Topic", doc.attached_to_name), user=user))
 
 	if doc.attached_to_doctype != "Course Lesson":
 		return True

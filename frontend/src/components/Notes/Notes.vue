@@ -6,12 +6,13 @@
 		:content="note"
 		:placeholder="__('Make notes for quick revision. Press / for menu.')"
 		@change="(val: string) => updateNoteText(val)"
-		:editable="true"
+		:editable="!readOnly"
 		:uploadArgs="{
 			private: true,
 		}"
 		editorClass="prose prose-sm min-h-[200px] max-w-none"
 	/>
+	<div class="note-actions"><button type="button" :disabled="saving || !dirty || readOnly" @click="saveNotes">{{ saving ? 'Menyimpan…' : 'Save' }}</button><span v-if="saveError" role="alert">{{ saveError }}</span><span v-else-if="saved && !dirty" role="status">Catatan tersimpan.</span></div>
 </template>
 <script setup lang="ts">
 import { useDebounceFn } from '@vueuse/core'
@@ -21,6 +22,8 @@ import { blockQuotesClick } from '@/utils/'
 import RichTextEditor from '@/components/RichTextEditor.vue'
 
 const note = ref<string | null>(null)
+const saving=ref(false),dirty=ref(false),saved=ref(false),saveError=ref('')
+const readOnly=Boolean(window.read_only_mode)||new URLSearchParams(location.search).get('studentPreview')==='1'
 const currentNoteName = ref<string | null>(null)
 const user = inject<any>('$user')
 const notes = defineModel<Notes>('notes')
@@ -45,6 +48,7 @@ watch(
 )
 
 const updateCurrentNote = () => {
+	if(dirty.value || saving.value)return
 	const currentNote = notes.value?.data?.filter((row: Note) => {
 		return !row.highlighted_text && row.note !== ''
 	})
@@ -60,6 +64,7 @@ const updateCurrentNote = () => {
 
 const updateNoteText = (val: string) => {
 	note.value = val
+	dirty.value=true
 	debouncedSave()
 }
 
@@ -68,6 +73,9 @@ const debouncedSave = useDebounceFn(() => {
 }, 2000)
 
 const saveNotes = () => {
+	if(saving.value || !dirty.value || readOnly)return
+	if(!currentNoteName.value && !note.value?.replace(/<[^>]+>/g,'').trim())return
+	saving.value=true;saveError.value=''
 	if (currentNoteName.value) {
 		updateNote()
 	} else {
@@ -76,6 +84,7 @@ const saveNotes = () => {
 }
 
 const createNote = () => {
+	const submitted=note.value
 	notes.value?.insert.submit(
 		{
 			lesson: props.lesson,
@@ -87,9 +96,12 @@ const createNote = () => {
 		{
 			onSuccess(data: Note) {
 				currentNoteName.value = data.name || null
+				saving.value=false;saved.value=true;dirty.value=note.value!==submitted
+				if(dirty.value)debouncedSave()
 				emit('updateNotes')
 			},
 			onError(err: any) {
+				saving.value=false;saveError.value='Catatan belum tersimpan. Coba Save kembali.'
 				console.error('Error creating note:', err)
 			},
 		}
@@ -98,6 +110,7 @@ const createNote = () => {
 
 const updateNote = () => {
 	if (!currentNoteName.value) return
+	const submitted=note.value
 	notes.value?.setValue.submit(
 		{
 			name: currentNoteName.value,
@@ -107,12 +120,16 @@ const updateNote = () => {
 		},
 		{
 			onSuccess(data: Note) {
+				saving.value=false;saved.value=true;dirty.value=note.value!==submitted
+				if(dirty.value)debouncedSave()
 				emit('updateNotes')
 			},
 			onError(err: any) {
+				saving.value=false;saveError.value='Catatan belum tersimpan. Coba Save kembali.'
 				console.error('Error updating note:', err)
 			},
 		}
 	)
 }
 </script>
+<style scoped>.note-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px;font-size:13px}.note-actions button{background:#355bfb;color:white;border-radius:9px;padding:10px 22px;min-height:42px}.note-actions button:disabled{opacity:.5}.note-actions [role=alert]{color:#ab243b}.note-actions [role=status]{color:#23764f}</style>

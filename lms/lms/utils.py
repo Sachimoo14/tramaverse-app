@@ -1,4 +1,5 @@
 import hashlib
+import ipaddress
 import json
 import re
 from urllib.parse import quote
@@ -141,6 +142,9 @@ def get_membership(course: str, member: str = None):
 		member = frappe.session.user
 
 	filters = {"member": member, "course": course}
+	access = frappe.db.get_value("LMS Enrollment", filters, ["access_status", "access_until"], as_dict=True)
+	if access and (access.access_status == "Revoked" or access.access_until and frappe.utils.getdate(access.access_until) < frappe.utils.getdate()):
+		return None
 
 	if frappe.db.exists("LMS Enrollment", filters):
 		membership = frappe.db.get_value(
@@ -437,6 +441,10 @@ def validate_image(path: str) -> str:
 
 
 def handle_notifications(doc: Document, method: str):
+	from lms.lms.participant_discussions import private_topic, notify
+	if private_topic(frappe.get_doc("Discussion Topic", doc.topic)):
+		notify(doc)
+		return
 	topic = frappe.db.get_value(
 		"Discussion Topic",
 		doc.topic,
@@ -833,12 +841,16 @@ def get_course_categories() -> list:
 def get_course_card_details(courses: list) -> list:
 	for course in courses:
 		course.instructors = get_instructors("LMS Course", course.name)
+		course.update(get_course_content_stats(course.name))
 
 		if course.paid_course and course.published == 1:
 			course.amount, course.currency = check_multicurrency(
 				course.course_price, course.currency, None, course.amount_usd
 			)
 			course.price = fmt_money(course.amount, 0, course.currency)
+			if flt(course.get("original_price")) > flt(course.course_price) > 0:
+				# Apply the same currency ratio as the selling price, including explicit USD pricing.
+				course.original_price_label = fmt_money(flt(course.original_price) * course.amount / course.course_price, 0, course.currency)
 
 	return courses
 
@@ -855,6 +867,9 @@ def get_course_or_filters(filters: dict) -> dict:
 def update_course_filters(filters: dict) -> tuple:
 	or_filters = {}
 	show_featured = False
+	price_type = filters.pop("price_type", None)
+	if price_type not in (None, "all", "free", "paid"):
+		frappe.throw(_("Jenis harga tidak valid."))
 
 	if filters.get("title"):
 		or_filters = get_course_or_filters(filters)
@@ -881,6 +896,21 @@ def update_course_filters(filters: dict) -> tuple:
 		or_filters.update({"enable_certification": 1})
 		or_filters.update({"paid_certificate": 1})
 		del filters["certification"]
+
+	if price_type in ("free", "paid"):
+		# Match the card's price semantics, including a paid flag with a zero price.
+		# Resolve eligible names before pagination, retaining category/search/enrollment filters.
+		price_filters = filters.copy()
+		if show_featured:
+			price_filters.pop("featured", None)
+		candidates = frappe.get_all(
+			"LMS Course", filters=price_filters, or_filters=or_filters,
+			fields=["name", "paid_course", "course_price"], limit_page_length=0,
+		)
+		filters["name"] = ["in", [
+			row.name for row in candidates
+			if (bool(row.paid_course) and flt(row.course_price) > 0) == (price_type == "paid")
+		]]
 
 	return filters, or_filters, show_featured
 
@@ -916,18 +946,38 @@ def get_featured_courses(filters: dict, or_filters: dict, fields: list) -> list:
 
 
 def get_course_content_stats(course: str) -> dict:
-	"""Counts quiz blocks across a course's lessons."""
-	quiz_count = 0
+	"""Count actual referenced content; practice consists of assignment/program blocks."""
+	quiz_count = practice_count = lesson_count = video_count = 0
+	chapters = get_chapters(course)
 
-	for chapter in get_chapters(course):
+	for chapter in chapters:
 		lesson_rows = frappe.get_all("Lesson Reference", {"parent": chapter.name}, ["lesson"])
+		lesson_count += len(lesson_rows)
 		for row in lesson_rows:
-			content = frappe.db.get_value("Course Lesson", row.lesson, "content")
+			lesson = frappe.db.get_value("Course Lesson", row.lesson, ["content", "body", "youtube"], as_dict=True)
+			if not lesson:
+				continue
+			content = lesson.content
+			if lesson.youtube or get_lesson_icon(lesson.body or "", content) == "icon-youtube":
+				video_count += 1
 			for block in get_editorjs_blocks(content):
 				if block.get("type") == "quiz":
 					quiz_count += 1
+				elif block.get("type") in ("assignment", "program"):
+					practice_count += 1
 
-	return {"quiz_count": quiz_count}
+	return {"quiz_count": quiz_count, "practice_count": practice_count, "chapter_count": len(chapters), "lesson_count": lesson_count, "video_count": video_count}
+
+
+@frappe.whitelist(allow_guest=True)
+@rate_limit(limit=500, seconds=60 * 60)
+def get_overview_recommendations(course: str) -> list:
+	if not guest_access_allowed() or not get_course_details(course):
+		return []
+	category = frappe.db.get_value("LMS Course", course, "category")
+	courses = get_courses({"published": 1, "upcoming": 0, "name": ["!=", course]})
+	courses.sort(key=lambda row: row.category != category)
+	return courses[:3]
 
 
 def get_course_fields():
@@ -937,6 +987,8 @@ def get_course_fields():
 		"tags",
 		"image",
 		"video_link",
+		"duration_minutes",
+		"lesson_font_size",
 		"card_gradient",
 		"short_introduction",
 		"description",
@@ -950,6 +1002,7 @@ def get_course_fields():
 		"paid_course",
 		"paid_certificate",
 		"course_price",
+		"original_price",
 		"currency",
 		"amount_usd",
 		"enable_certification",
@@ -984,6 +1037,10 @@ def get_course_details(course: str):
 
 	course_details.instructors = get_instructors("LMS Course", course_details.name)
 	course_details.membership = membership
+	if membership:
+		course_details.quizzes_taken = frappe.db.count(
+			"LMS Quiz Submission", {"course": course, "member": frappe.session.user}
+		)
 	course_details.rating_count = frappe.db.count("LMS Course Review", {"course": course})
 	course_details.update(get_course_content_stats(course))
 	# course_details.is_instructor = is_instructor(course_details.name)
@@ -1052,7 +1109,35 @@ def get_course_outline(course: str, progress: bool = False) -> list:
 	files_by_name = get_scorm_files(chapters)
 	completed = get_completed_lessons(course, lesson_rows) if progress else set()
 
-	return build_outline(chapters, lesson_rows, files_by_name, completed, progress)
+	outline = build_outline(chapters, lesson_rows, files_by_name, completed, progress)
+	if frappe.session.user != "Guest" and lesson_rows:
+		keys = ["lms_read_lesson:" + row.name for row in lesson_rows]
+		read_keys = set(frappe.get_all("DefaultValue", filters={
+			"parent": frappe.session.user, "defkey": ["in", keys], "defvalue": "1",
+		}, pluck="defkey"))
+		for chapter in outline:
+			for item in chapter.lessons:
+				item.is_read = "lms_read_lesson:" + item.name in read_keys
+		# Only navigation/status metadata for the current learner; never quiz answers.
+		activities = [a for c in outline for item in c.lessons for a in item.activities]
+		quiz_ids = list({a.get('reference') for a in activities if a['kind']=='quiz' and a.get('reference')})
+		task_ids = list({a.get('reference') for a in activities if a['kind']!='quiz' and a.get('reference')})
+		quizzes = {q.name:q for q in frappe.get_all('LMS Quiz',{'name':['in',quiz_ids or ['']]},['name','title','passing_percentage'])}
+		attempts = frappe.get_all('LMS Quiz Submission',{'member':frappe.session.user,'quiz':['in',quiz_ids or ['']]},['quiz','percentage'])
+		tasks = {a.name:a for a in frappe.get_all('LMS Assignment',{'name':['in',task_ids or ['']]},['name','title'])}
+		submissions = {a.assignment:a for a in frappe.get_all('LMS Assignment Submission',{'member':frappe.session.user,'assignment':['in',task_ids or ['']]},['assignment','status'])}
+		for activity in activities:
+			identifier=activity.get('reference')
+			if activity['kind']=='quiz':
+				quiz=quizzes.get(identifier)
+				activity['title']=quiz.title if quiz else activity['label']
+				activity['is_complete']=bool(quiz and any(a.quiz==identifier and a.percentage>=quiz.passing_percentage for a in attempts))
+			else:
+				activity['title']=tasks[identifier].title if identifier in tasks else activity['label']
+				activity['is_complete']=identifier in submissions and submissions[identifier].status=='Pass'
+				activity['status']=submissions[identifier].status if identifier in submissions else None
+	from lms.lms.learning_path import annotate_outline
+	return annotate_outline(course,outline)
 
 
 def get_outline_chapter(course: str) -> list:
@@ -1150,6 +1235,17 @@ def build_outline(
 			chapter=lr.chapter,
 			number=f"{chapter_idx_by_name[lr.chapter_name]}-{lr.lesson_idx}",
 		)
+		# Navigation metadata only: never return task instructions or quiz answers.
+		lesson.activities = []
+		for block in get_editorjs_blocks(lr.content):
+			data = block.get('data') or {}
+			if block.get('type') == 'quiz':
+				lesson.activities.append({'kind':'quiz','label':'Quiz','reference':data.get('quiz'),'block_id':block.get('id')})
+			elif block.get('type') == 'assignment':
+				lab = data.get('task_type') == 'Lab Task'
+				lesson.activities.append({'kind':'lab' if lab else 'task','label':'Lab Task' if lab else 'Mini Task','reference':data.get('assignment'),'block_id':block.get('id')})
+		if lr.quiz_id and not any(item['kind']=='quiz' for item in lesson.activities):
+			lesson.activities.append({'kind':'quiz','label':'Quiz','reference':lr.quiz_id})
 		if progress:
 			lesson.is_complete = lr.name in completed
 		lessons_by_chapter.setdefault(lr.chapter_name, []).append(lesson)
@@ -1214,6 +1310,7 @@ def get_lesson(course: str, chapter: int, lesson: int) -> dict:
 			"question",
 			"file_type",
 			"instructor_notes",
+			"youtube_caption",
 			"course",
 			"content",
 			"instructor_content",
@@ -1248,6 +1345,7 @@ def get_lesson(course: str, chapter: int, lesson: int) -> dict:
 	if not can_access:
 		return {
 			"no_preview": 1,
+			"sequence_locked": bool(membership),
 			"title": lesson_details.title,
 			"course_title": course_info.title,
 			"disable_self_learning": course_info.disable_self_learning,
@@ -1283,8 +1381,115 @@ def get_lesson(course: str, chapter: int, lesson: int) -> dict:
 	# through the access-gated serve_resource endpoint.
 	lesson_details.content = rewrite_private_media(lesson_details.content)
 	lesson_details.instructor_content = rewrite_private_media(lesson_details.instructor_content)
+	# Presentation data is derived only after the lesson access check above.
+	from lms.lms.learning_path import redact_locked_blocks
+	redact_locked_blocks(lesson_details)
+	lesson_details.learning_sections = get_learning_sections(lesson_details)
+	outline = get_course_outline(course, progress=bool(membership))
+	all_lessons = [item for section in outline for item in section.lessons]
+	lesson_details.is_complete = any(item.name == lesson_name and item.get('is_complete') for item in all_lessons)
+	chapter_lessons = next((section.lessons for section in outline if section.name == chapter_name), [])
+	lesson_details.learning_summary = {
+		"total_lessons": len(all_lessons),
+		"completed_lessons": sum(bool(item.get("is_complete")) for item in all_lessons),
+		"chapter_lessons": len(chapter_lessons),
+		"completed_chapter_lessons": sum(bool(item.get("is_complete")) for item in chapter_lessons),
+		"chapter_number": chapter,
+		"lesson_number": lesson,
+		"progress": max(0, min(100, flt(membership.progress))) if membership else 0,
+	}
 
 	return lesson_details
+
+
+def get_learning_sections(lesson: dict) -> list:
+	"""Expose Markdown headings as sections without changing stored lesson content.
+
+	Mixed EditorJS lessons continue using the existing interactive block renderer.
+	"""
+	if lesson.get("quiz_id"):
+		return []
+	content = lesson.get("content")
+	if content:
+		try:
+			blocks = json.loads(content).get("blocks", [])
+		except (ValueError, TypeError, AttributeError):
+			return []
+		if not blocks or any(block.get("type") != "markdown" for block in blocks):
+			return []
+		text = "\n\n".join(str(block.get("data", {}).get("text", "")) for block in blocks)
+	else:
+		text = lesson.get("body") or ""
+	# Preserve legacy embeds in the established renderer.
+	if "{{" in text or not text.strip():
+		return []
+	sections = []
+	title, lines = "Materi Pembelajaran", []
+	fenced = False
+	for line in text.splitlines():
+		if re.match(r"^\s*(```|~~~)", line):
+			fenced = not fenced
+		heading = re.match(r"^#{1,3}\s+(.+?)\s*#*\s*$", line) if not fenced else None
+		if heading:
+			if "\n".join(lines).strip():
+				sections.append({"title": title, "body": "\n".join(lines).strip()})
+			title, lines = heading.group(1), []
+		else:
+			lines.append(line)
+	if "\n".join(lines).strip():
+		sections.append({"title": title, "body": "\n".join(lines).strip()})
+	return sections
+
+
+@frappe.whitelist()
+def mark_lesson_read(lesson: str) -> dict:
+	from lms.lms.permissions import resolve_lesson_access
+	if frappe.session.user == "Guest":
+		frappe.throw("Silakan login terlebih dahulu.", frappe.PermissionError)
+	_, can_access = resolve_lesson_access(lesson)
+	if not can_access:
+		frappe.throw("Anda belum memiliki akses materi ini.", frappe.PermissionError)
+	# Reading is separate from graded completion: quizzes and video completion
+	# continue using the existing LMS Course Progress checks.
+	frappe.defaults.set_user_default("lms_read_lesson:" + lesson, "1")
+	# Finishing a lesson ("Selanjutnya" / "Selesai") also records course progress.
+	# save_progress still requires a passed quiz and a submitted task when the
+	# lesson contains them, so only genuinely finished lessons count.
+	progress = None
+	course = frappe.db.get_value("Course Lesson", lesson, "course")
+	if course:
+		from lms.lms.doctype.course_lesson.course_lesson import save_progress
+		try:
+			progress = save_progress(lesson, course)
+		except frappe.ValidationError:
+			frappe.clear_last_message()
+	return {"lesson": lesson, "is_read": True, "progress": progress}
+
+
+@frappe.whitelist()
+@rate_limit(limit=30, seconds=60)
+def post_lesson_discussion(lesson: str, question: str) -> dict:
+	from frappe.utils import escape_html
+	from lms.lms.permissions import resolve_lesson_access
+
+	if frappe.session.user == "Guest":
+		frappe.throw("Silakan login untuk mengirim pertanyaan.", frappe.PermissionError)
+	question = question.strip()
+	if not question or len(question) > 3000:
+		frappe.throw("Pertanyaan wajib diisi dan maksimal 3000 karakter.")
+	_, can_access = resolve_lesson_access(lesson)
+	course = frappe.db.get_value("Course Lesson", lesson, "course")
+	if not can_access or not course or not (get_membership(course) or can_modify_course(course)):
+		frappe.throw("Anda belum memiliki akses diskusi kelas ini.", frappe.PermissionError)
+	topic = frappe.get_doc({
+		"doctype": "Discussion Topic", "reference_doctype": "Course Lesson",
+		"reference_docname": lesson, "title": question.splitlines()[0][:140],
+	}).insert()
+	frappe.get_doc({
+		"doctype": "Discussion Reply", "topic": topic.name,
+		"reply": "<p>" + escape_html(question).replace("\n", "<br>") + "</p>",
+	}).insert()
+	return {"name": topic.name}
 
 
 def get_video_details(lesson_name: str) -> list:
@@ -1438,13 +1643,14 @@ def categorize_batches(batches: list) -> dict:
 
 def get_country_code():
 	ip = frappe.local.request_ip
-	res = requests.get(f"http://ip-api.com/json/{ip}")
-
 	try:
+		if not ipaddress.ip_address(ip).is_global:
+			return
+		res = requests.get(f"http://ip-api.com/json/{ip}", timeout=3)
 		data = res.json()
 		if data.get("status") != "fail":
 			return frappe.db.get_value("Country", {"code": data.get("countryCode")}, "name")
-	except Exception:
+	except (ValueError, TypeError, requests.RequestException):
 		pass
 	return
 
@@ -1468,6 +1674,12 @@ def get_quiz_with_questions(quiz: str) -> dict:
 		frappe.throw(_("You are not authorized to view this quiz."), frappe.PermissionError)
 
 	quiz_doc = frappe.get_doc("LMS Quiz", quiz).as_dict()
+	if quiz_doc.get("max_attempts"):
+		from lms.lms.admin_grading import may_retry
+
+		# Ulang otomatis: no attempt limit until the learner has passed this quiz.
+		if may_retry(frappe.session.user, quiz):
+			quiz_doc["max_attempts"] = 0
 
 	question_names = [row.get("question") for row in quiz_doc.get("questions") or [] if row.get("question")]
 	questions_by_name = {}
@@ -1488,7 +1700,8 @@ def get_quiz_with_questions(quiz: str) -> dict:
 		)
 		questions_by_name = {row["name"]: row for row in rows}
 
-	return {"quiz": quiz_doc, "questions_by_name": questions_by_name}
+	from lms.lms.learning_experience import quiz_presentation
+	return {"quiz": quiz_doc, "questions_by_name": questions_by_name, "presentation": quiz_presentation(quiz)}
 
 
 @frappe.whitelist(allow_guest=True)
@@ -1878,6 +2091,15 @@ def can_access_topic(doctype: str, docname: str) -> bool:
 
 @frappe.whitelist()
 def get_discussion_topics(doctype: str, docname: str, single_thread: bool = False):
+	if doctype in ("Course Lesson", "User"):
+		from lms.lms.participant_discussions import permitted
+		from lms.lms.admin_panel import hidden_discussions
+		hidden_topics, hidden_replies = hidden_discussions()
+		topics = [t for t in frappe.get_all("Discussion Topic", {"reference_doctype": doctype, "reference_docname": docname}, ["name", "title", "owner", "creation", "modified", "reference_doctype", "reference_docname"]) if t.name not in hidden_topics and permitted(t)]
+		for topic in topics:
+			topic.user = frappe.db.get_value("User", topic.owner, ["full_name", "user_image"], as_dict=True)
+			topic.reply_count = max(0, len([r for r in frappe.get_all("Discussion Reply", {"topic": topic.name}, ["name"]) if r.name not in hidden_replies]) - 1)
+		return topics[0] if single_thread and topics else topics
 	if not can_access_topic(doctype, docname):
 		frappe.throw(_("You are not authorized to view the discussion topics for this item."))
 
@@ -1900,15 +2122,18 @@ def get_discussion_topics(doctype: str, docname: str, single_thread: bool = Fals
 		["name", "title", "owner", "creation", "modified"],
 		order_by="creation desc",
 	)
+	from lms.lms.admin_panel import hidden_discussions
+	hidden_topics,hidden_replies=hidden_discussions()
+	topics=[topic for topic in topics if topic.name not in hidden_topics]
 
 	reply_counts = {}
 	if topics:
-		for row in frappe.get_all(
-			"Discussion Reply",
-			filters={"topic": ["in", [topic.name for topic in topics]]},
-			fields=["topic", "count(name) as count"],
-			group_by="topic",
-		):
+		from frappe.query_builder.functions import Count
+		Reply = frappe.qb.DocType("Discussion Reply")
+		for row in (frappe.qb.from_(Reply).select(Reply.topic, Count(Reply.name).as_("count"))
+			.where(Reply.topic.isin([topic.name for topic in topics]))
+			.where(Reply.name.notin(list(hidden_replies) or [""]))
+			.groupby(Reply.topic).run(as_dict=True)):
 			reply_counts[row.topic] = row.count
 
 	for topic in topics:
@@ -1935,6 +2160,12 @@ def create_discussion_topic(doctype: str, docname: str) -> str:
 
 @frappe.whitelist()
 def get_discussion_replies(topic: str):
+	from lms.lms.participant_discussions import private_topic, checked
+	if private_topic(frappe.get_doc("Discussion Topic", topic)):
+		checked(topic)
+	from lms.lms.admin_panel import hidden_discussions
+	hidden_topics,hidden_replies=hidden_discussions()
+	if topic in hidden_topics: frappe.throw("Diskusi ini disembunyikan oleh admin.",frappe.PermissionError)
 	topic_details = frappe.db.get_value(
 		"Discussion Topic", topic, ["reference_doctype", "reference_docname"], as_dict=True
 	)
@@ -1953,7 +2184,7 @@ def get_discussion_replies(topic: str):
 	for reply in replies:
 		reply.user = frappe.db.get_value("User", reply.owner, ["full_name", "user_image"], as_dict=True)
 
-	return replies
+	return [reply for reply in replies if reply.name not in hidden_replies]
 
 
 @frappe.whitelist()
@@ -2110,6 +2341,7 @@ def get_lesson_creation_details(course: str, chapter: int, lesson: int) -> dict:
 				"instructor_notes",
 				"instructor_content",
 				"youtube",
+				"youtube_caption",
 				"quiz_id",
 			],
 			as_dict=1,
@@ -2530,6 +2762,10 @@ def persona_captured():
 
 
 def validate_discussion_reply(doc: Document, method: str):
+	from lms.lms.participant_discussions import validate_reply, private_topic
+	if private_topic(frappe.get_doc("Discussion Topic", doc.topic)):
+		validate_reply(doc)
+		return
 	topic = frappe.db.get_value(
 		"Discussion Topic", doc.topic, ["reference_doctype", "reference_docname"], as_dict=True
 	)
@@ -2653,7 +2889,9 @@ def sanitize_editorjs(raw):
 		data = json.loads(raw)
 	except (TypeError, ValueError):
 		return raw
-	return json.dumps(sanitize_json(data), separators=(",", ":"))
+	# Sanitize HTML values, then keep the JSON container opaque to Frappe's
+	# subsequent whole-field HTML filter (which otherwise corrupts quoted attrs).
+	return json.dumps(sanitize_json(data), separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e")
 
 
 def get_editorjs_blocks(content):

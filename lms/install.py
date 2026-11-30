@@ -7,6 +7,7 @@ import frappe
 from frappe.permissions import add_permission, update_permission_property
 
 from lms.lms.api import give_discussions_permission
+from lms.lms.news import seed_reference_news
 
 
 def after_install():
@@ -28,6 +29,7 @@ def after_sync():
 	configure_gdcpay_gateway()
 	publish_course_thumbnails()
 	seed_demo_content()
+	seed_reference_news()
 	complete_initial_setup()
 
 
@@ -246,6 +248,8 @@ def publish_course_thumbnails():
 
 def seed_demo_content():
 	"""Create a small, repeatable Indonesian catalog for public demonstrations."""
+	if frappe.db.count("LMS Course"):
+		return {"courses":0,"chapters":0,"lessons":0,"skipped":True,"reason":"Existing catalog and administrator settings preserved"}
 	demo_courses = [
 		{
 			"title": "Literasi Digital untuk Pemula",
@@ -256,7 +260,7 @@ def seed_demo_content():
 			),
 			"category": "Teknologi",
 			"tags": "Literasi Digital,Produktivitas,Pemula",
-			"image": "/assets/lms/images/desk.png",
+			"image": "/assets/lms/images/course-threat-detector.png",
 			"featured": 1,
 			"paid_course": 0,
 			"price": 0,
@@ -314,7 +318,7 @@ def seed_demo_content():
 			),
 			"category": "Pengembangan Diri",
 			"tags": "AI,Prompt,Produktivitas",
-			"image": "/assets/lms/images/instructor.png",
+			"image": "/assets/lms/images/course-threat-detector.png",
 			"featured": 1,
 			"paid_course": 1,
 			"price": 149000,
@@ -372,7 +376,7 @@ def seed_demo_content():
 			),
 			"category": "Teknologi",
 			"tags": "Keamanan Siber,Privasi,Phishing",
-			"image": "/assets/lms/images/course_card.jpeg",
+			"image": "/assets/lms/images/course-threat-detector.png",
 			"featured": 1,
 			"paid_course": 0,
 			"price": 0,
@@ -439,6 +443,7 @@ def seed_demo_content():
 		else:
 			course = frappe.new_doc("LMS Course")
 			course.title = course_data["title"]
+			course.original_price = 720000 if course_data["paid_course"] else 0
 			course.append("instructors", {"instructor": "Administrator"})
 			created["courses"] += 1
 
@@ -448,7 +453,15 @@ def seed_demo_content():
 				"description": course_data["description"],
 				"category": course_data["category"],
 				"tags": course_data["tags"],
-				"image": course_data["image"],
+				"image": (
+					course.image
+					if course.image and course.image not in (
+						"/assets/lms/images/desk.png",
+						"/assets/lms/images/instructor.png",
+						"/assets/lms/images/course_card.jpeg",
+					)
+					else course_data["image"]
+				),
 				"published": 1,
 				"featured": course_data["featured"],
 				"paid_course": course_data["paid_course"],

@@ -8,6 +8,9 @@ export default defineConfig(async ({ mode }) => {
 	const frappeui = await importFrappeUIPlugin(isDev)
 
 	const config = {
+		// Open tabs can still reference the preceding build's hashed page CSS.
+		// Keep those immutable assets available during local incremental updates.
+		build: { emptyOutDir: false },
 		define: {
 			__VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
 		},

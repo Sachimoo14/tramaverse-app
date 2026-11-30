@@ -13,6 +13,10 @@ from lms.lms.utils import PRIVILEGED_ROLES, get_lms_route
 class LMSAssignmentSubmission(Document):
 	def validate(self):
 		self.enforce_member_ownership()
+		from lms.lms.access import is_staff
+		if not is_staff():
+			from lms.lms.learning_path import require_reference
+			require_reference('task',self.assignment)
 		self.enforce_grading_permission()
 		self.validate_duplicates()
 		self.validate_url()
@@ -25,7 +29,8 @@ class LMSAssignmentSubmission(Document):
 		"Not Graded" to "Pass" via frappe.client.set_value). On create the grading fields
 		are reset to their defaults; on update they are reverted to the stored values.
 		"""
-		if PRIVILEGED_ROLES & set(frappe.get_roles()):
+		from lms.lms.access import is_staff, can
+		if is_staff() and can('grading','approve',self.name if not self.is_new() else None,course=self.course,member=self.member,owner=self.owner):
 			return
 
 		# Revert grading fields to their stored values on update, or to safe defaults on
@@ -36,7 +41,8 @@ class LMSAssignmentSubmission(Document):
 			setattr(self, field, previous.get(field) if previous else default)
 
 	def enforce_member_ownership(self):
-		if PRIVILEGED_ROLES & set(frappe.get_roles()):
+		from lms.lms.access import is_staff, can
+		if is_staff() and can('grading','edit',self.name if not self.is_new() else None,course=self.course,member=self.member,owner=self.owner):
 			return
 		if self.member and self.member != frappe.session.user:
 			frappe.throw(
@@ -47,6 +53,9 @@ class LMSAssignmentSubmission(Document):
 
 	def on_update(self):
 		self.validate_private_attachments()
+		if self.status == "Pass" and self.course and self.member:
+			from lms.lms.doctype.lms_certificate.lms_certificate import issue_completion_certificate
+			issue_completion_certificate(self.course, self.member)
 
 	def validate_duplicates(self):
 		if frappe.db.exists(

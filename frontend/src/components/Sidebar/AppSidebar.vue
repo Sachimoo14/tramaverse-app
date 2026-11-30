@@ -1,17 +1,22 @@
 <template>
 	<div
-		class="techverse-sidebar flex h-full flex-col justify-between transition-all duration-300 ease-in-out border-e bg-surface-sidebar overflow-x-hidden"
-		:class="sidebarStore.isSidebarCollapsed ? 'w-14' : 'w-56'"
+		class="techverse-sidebar flex h-full flex-col justify-start transition-all duration-300 ease-in-out border-e bg-surface-sidebar overflow-x-hidden"
+		:class="[sidebarStore.isSidebarCollapsed ? 'w-14' : 'w-56', 'participant-dashboard-sidebar']"
 	>
 		<div
 			class="flex flex-col overflow-y-auto flex-1 min-h-0"
 			:class="sidebarStore.isSidebarCollapsed ? 'items-center' : ''"
 		>
-			<UserDropdown :isCollapsed="sidebarStore.isSidebarCollapsed" />
+			<div class="sidebar-brand">
+ <router-link :to="{name:'Courses',query:{website:'1'}}" class="sidebar-brand-link" aria-label="Home TRAMAVERSE"><span class="sidebar-logo-frame"><img v-if="!sidebarStore.isSidebarCollapsed" :src="'/assets/lms/landing/catalog-header/logo.png'" alt="TRAMAVERSE" /><svg v-else viewBox="0 0 68 37" width="38" height="26" role="img" aria-label="Logo TRAMAVERSE"><defs><clipPath id="participant-brand-icon-only"><rect width="68" height="37" /></clipPath></defs><image :href="'/assets/lms/landing/catalog-header/logo.png'" width="132" height="37" clip-path="url(#participant-brand-icon-only)" /></svg></span></router-link>
+ <button class="sidebar-fold" @click="toggleSidebar" :aria-label="sidebarStore.isSidebarCollapsed?'Perluas sidebar':'Ringkas sidebar'"><span :class="sidebarStore.isSidebarCollapsed?'lucide-chevron-right':'lucide-chevron-left'" class="size-4" /></button>
+ </div>
+			<DashboardProfile v-if="!sidebarStore.isSidebarCollapsed" />
+ <button v-else class="collapsed-avatar" @click="toggleSidebar" aria-label="Buka sidebar peserta">{{ (userResource.data?.full_name||'Peserta').split(' ').slice(0,2).map(n=>n[0]).join('') }}</button>
 			<div class="flex flex-col" v-if="sidebarSettings.data">
-				<div v-for="link in sidebarLinks" class="mx-2 my-2.5">
+				<div v-for="link in dashboardSidebarLinks" :key="link.label" class="sidebar-menu-group mx-2 my-2.5">
 					<div
-						v-if="!link.hideLabel"
+						v-if="!link.hideLabel && !sidebarStore.isSidebarCollapsed"
 						class="mb-2 mt-3 flex cursor-pointer gap-1.5 px-1 text-base-medium text-ink-gray-5 transition-all duration-300 ease-in-out"
 					>
 						<span>{{ __(link.label) }}</span>
@@ -26,220 +31,15 @@
 					</nav>
 				</div>
 			</div>
-			<div
-				v-if="sidebarSettings.data?.web_pages?.length || isModerator"
-				class="mt-4"
-			>
-				<div
-					class="flex items-center justify-between pe-2 cursor-pointer"
-					:class="sidebarStore.isSidebarCollapsed ? 'ps-3' : 'ps-4'"
-					@click="toggleWebPages"
-				>
-					<div
-						v-if="!sidebarStore.isSidebarCollapsed"
-						class="flex items-center text-ink-gray-5 my-1"
-					>
-						<span class="grid h-5 w-6 flex-shrink-0 place-items-center">
-							<span
-								class="lucide-chevron-right h-4 w-4 text-ink-gray-9 transition-all duration-300 ease-in-out"
-								:class="{
-									'rotate-90': !sidebarStore.isWebpagesCollapsed,
-									'rtl:rotate-180': sidebarStore.isWebpagesCollapsed,
-								}"
-							/>
-						</span>
-						<span class="ms-2">
-							{{ __('More') }}
-						</span>
-					</div>
-					<Button
-						v-if="isModerator && !readOnlyMode"
-						variant="ghost"
-						@click="openPageModal()"
-					>
-						<template #icon>
-							<span class="lucide-plus h-4 w-4 text-ink-gray-7" />
-						</template>
-					</Button>
-				</div>
-				<div
-					v-if="sidebarSettings.data?.web_pages?.length"
-					class="flex flex-col transition-all duration-300 ease-in-out"
-					:class="!sidebarStore.isWebpagesCollapsed ? 'block' : 'hidden'"
-				>
-					<div
-						v-for="link in sidebarSettings.data.web_pages"
-						class="mx-2 my-0.5"
-					>
-						<SidebarLink
-							:link="link"
-							:isCollapsed="sidebarStore.isSidebarCollapsed"
-							:showControls="isModerator ? true : false"
-							@openModal="openPageModal"
-							@deletePage="deletePage"
-						/>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="m-2 flex flex-col gap-1">
-			<div
-				v-if="readOnlyMode && !sidebarStore.isSidebarCollapsed"
-				class="z-10 m-2 bg-surface-elevation-2 py-2.5 px-3 text-xs text-ink-gray-7 leading-5 rounded-md"
-			>
-				{{
-					__(
-						'This site is being updated. You will not be able to make any changes. Full access will be restored shortly.'
-					)
-				}}
-			</div>
-			<div
-				v-if="
-					isStudent && !profileIsComplete && !sidebarStore.isSidebarCollapsed
-				"
-				class="flex flex-col gap-3 text-ink-gray-9 py-2.5 px-3 bg-surface-base shadow-sm rounded-md"
-			>
-				<div class="flex flex-col text-p-sm gap-1">
-					<div class="inline-flex gap-1">
-						<span class="lucide-user h-4 my-0.5 shrink-0" />
-						<div class="font-medium">
-							{{ __('Complete your profile') }}
-						</div>
-					</div>
-					<div class="text-ink-gray-7 leading-5">
-						{{ __('Highlight what makes you unique and show your skills.') }}
-					</div>
-				</div>
-				<router-link
-					:to="{
-						name: 'Profile',
-						params: {
-							username: userResource.data?.username,
-						},
-					}"
-				>
-					<Button :label="__('My Profile')" class="w-full">
-						<template #prefix>
-							<span class="lucide-chevrons-right h-4 w-4 text-ink-gray-7" />
-						</template>
-					</Button>
-				</router-link>
-			</div>
-			<Tooltip
-				v-if="
-					isStudent && !profileIsComplete && sidebarStore.isSidebarCollapsed
-				"
-				:text="__('Complete your profile')"
-			>
-				<router-link
-					:to="{
-						name: 'Profile',
-						params: {
-							username: userResource.data?.username,
-						},
-					}"
-					class="flex items-center justify-center"
-				>
-					<span class="lucide-user size-4 text-ink-gray-7 cursor-pointer" />
-				</router-link>
-			</Tooltip>
-			<TrialBanner
-				v-if="
-					userResource.data?.is_system_manager && userResource.data?.is_fc_site
-				"
-				:isSidebarCollapsed="sidebarStore.isSidebarCollapsed"
-			/>
-			<GettingStartedBanner
-				v-if="showOnboarding && !isOnboardingStepsCompleted"
-				:isSidebarCollapsed="sidebarStore.isSidebarCollapsed"
-				appName="learning"
-			/>
-
-			<div
-				class="flex items-center mt-4"
-				:class="
-					sidebarStore.isSidebarCollapsed ? 'flex-col space-y-3' : 'flex-row'
-				"
-			>
-				<div
-					class="flex items-center flex-1 gap-3"
-					:class="sidebarStore.isSidebarCollapsed ? 'flex-col' : 'flex-row'"
-				>
-					<Tooltip v-if="readOnlyMode && sidebarStore.isSidebarCollapsed">
-						<span
-							class="lucide-circle-alert size-4 text-ink-gray-7 cursor-pointer"
-						/>
-						<template #body>
-							<div
-								class="max-w-[30ch] rounded bg-surface-gray-10 px-2 py-1 text-center text-p-xs text-ink-base shadow-xl"
-							>
-								{{
-									__(
-										'This site is being updated. You will not be able to make any changes. Full access will be restored shortly.'
-									)
-								}}
-							</div>
-						</template>
-					</Tooltip>
-					<Tooltip
-						v-if="showAppointmentIcon"
-						:text="__('Book a free onboarding session with the Frappe team')"
-					>
-						<span
-							class="lucide-phone size-4 text-ink-gray-7 cursor-pointer"
-							@click="redirectToAppointmentScreen()"
-						/>
-					</Tooltip>
-					<Tooltip v-if="showOnboarding" :text="__('Help')">
-						<span
-							class="lucide-circle-help size-4 text-ink-gray-7 cursor-pointer"
-							@click="
-								() => {
-									showHelpModal = minimize ? true : !showHelpModal
-									minimize = !showHelpModal
-								}
-							"
-						/>
-					</Tooltip>
-					<Tooltip :text="__('Powered by Frappe Learning')">
-						<span
-							class="lucide-zap size-4 text-ink-gray-7 cursor-pointer"
-							@click="redirectToWebsite()"
-						/>
-					</Tooltip>
-				</div>
-				<Tooltip
-					:text="
-						sidebarStore.isSidebarCollapsed ? __('Expand') : __('Collapse')
-					"
-				>
-					<CollapseSidebar
-						class="size-4 text-ink-gray-7 duration-300 stroke-1.5 ease-in-out cursor-pointer"
-						:style="{
-							transform:
-								isRtl !== sidebarStore.isSidebarCollapsed
-									? 'rotateY(180deg)'
-									: '',
-						}"
-						@click="toggleSidebar()"
-					/>
-				</Tooltip>
-			</div>
-		</div>
-		<HelpModal
-			data-testid="onboarding-help-modal"
-			v-if="showOnboarding && showHelpModal"
-			v-model="showHelpModal"
-			v-model:articles="articles"
-			appName="learning"
-			title="Frappe Learning"
-			:logo="LMSLogo"
-			:afterSkip="(step) => capture('onboarding_step_skipped_' + step)"
-			:afterSkipAll="() => capture('onboarding_steps_skipped')"
-			:afterReset="(step) => capture('onboarding_step_reset_' + step)"
-			:afterResetAll="() => capture('onboarding_steps_reset')"
-			docsLink="https://docs.frappe.io/learning"
-		/>
+ <div class="sidebar-support" aria-label="Bantuan">
+ <h2 v-if="!sidebarStore.isSidebarCollapsed">BANTUAN</h2>
+ <SidebarLink v-for="link in supportLinks" :key="link.label" :link="link" :isCollapsed="sidebarStore.isSidebarCollapsed" />
+ </div>
+ <div v-if="sidebarStore.isSidebarCollapsed" class="sidebar-compact-controls">
+ <button @click="toggleTheme" :aria-label="theme==='dark'?'Gunakan mode terang':'Gunakan mode gelap'"><span :class="theme==='dark'?'lucide-sun':'lucide-moon'" class="size-4" /></button>
+ <button :disabled="participantLogout.loading" @click="participantLogout.submit()" aria-label="Keluar"><span class="lucide-log-out size-4" /></button>
+ </div>
+ </div>
 		<IntermediateStepModal
 			v-model="showIntermediateModal"
 			:currentStep="currentStep"
@@ -285,21 +85,19 @@ import {
 } from 'lucide-vue-next'
 import {
 	TrialBanner,
-	HelpModal,
-	GettingStartedBanner,
-	useOnboarding,
 	showHelpModal,
 	minimize,
 	IntermediateStepModal,
 	useTelemetry,
 } from 'frappe-ui/frappe'
 import InviteIcon from '@/components/Icons/InviteIcon.vue'
-import UserDropdown from '@/components/Sidebar/UserDropdown.vue'
 import CollapseSidebar from '@/components/Icons/CollapseSidebar.vue'
 import SidebarLink from '@/components/Sidebar/SidebarLink.vue'
+import DashboardProfile from '@/components/Sidebar/DashboardProfile.vue'
+import {applyTheme,toggleTheme,theme} from '@/utils/theme'
 import CommandPalette from '@/components/CommandPalette/CommandPalette.vue'
 
-const { user } = sessionStore()
+const { user, logout: participantLogout } = sessionStore()
 const { userResource } = usersStore()
 let sidebarStore = useSidebar()
 const socket = inject('$socket')
@@ -316,8 +114,13 @@ const showOnboarding = ref(false)
 const showIntermediateModal = ref(false)
 const currentStep = ref({})
 const router = useRouter()
-let onboardingDetails
-let isOnboardingStepsCompleted = false
+// One menu model for every participant page. Profile actions live in the profile card.
+const dashboardSidebarLinks = computed(() => (sidebarLinks.value || []).filter(group => group.label !== 'AKUN'))
+const supportLinks = [
+ {label:'WhatsApp Admin',icon:'MessageCircle',to:'https://wa.me/6285188337500'},
+ {label:'Email Admin',icon:'Mail',to:'info@tramatek.id'},
+ {label:'Pusat Bantuan (FAQ)',icon:'CircleHelp',to:'#faq'},
+]
 const readOnlyMode = window.read_only_mode
 const isRtl = document.documentElement.dir === 'rtl'
 const iconProps = {
@@ -327,7 +130,7 @@ const iconProps = {
 }
 
 onMounted(() => {
-	setUpOnboarding()
+ if (['light','dark'].includes(theme.value)) applyTheme(theme.value)
 	addKeyboardShortcut()
 	updateSidebarLinks()
 	socket.on('publish_lms_notifications', (data) => {
@@ -640,22 +443,12 @@ const articles = ref([
 	},
 ])
 
-const setUpOnboarding = () => {
-	if (userResource.data?.is_system_manager) {
-		onboardingDetails = useOnboarding('learning')
-		onboardingDetails.setUp(steps)
-		isOnboardingStepsCompleted = onboardingDetails.isOnboardingStepsCompleted
-		showOnboarding.value = true
-	}
-}
-
 watch(userResource, async () => {
 	await userResource.promise
 	if (userResource.data) {
 		isModerator.value = userResource.data.is_moderator
 		isInstructor.value = userResource.data.is_instructor
 		await programs.reload()
-		setUpOnboarding()
 	}
 	updateSidebarLinks()
 })
@@ -720,3 +513,27 @@ onUnmounted(() => {
 	socket.off('publish_lms_notifications')
 })
 </script>
+<style scoped>
+.participant-dashboard-sidebar{background:linear-gradient(180deg,#fff,#edf4ff 35%,#d9e8ff);border-color:#d6e2fa}
+.participant-dashboard-sidebar:not(.w-14){width:247px}
+.sidebar-support{flex-shrink:0;margin:0 10px;padding:8px 2px 2px;border-top:1px solid #d9e2f4;background:#e7f0ff}
+.sidebar-support h2{font-size:10px;letter-spacing:.06em;font-weight:700;color:#5262ff;margin:0 8px 4px}
+.participant-dashboard-sidebar .sidebar-menu-group{margin-top:5px;margin-bottom:5px}
+.participant-dashboard-sidebar .sidebar-menu-group>div{margin-top:5px;margin-bottom:5px;font-size:10px;font-weight:700;color:#5262ff}
+.participant-dashboard-sidebar :deep(.techverse-sidebar-link){min-height:33px;height:33px;font-size:13px}
+.participant-dashboard-sidebar .sidebar-bottom{margin-top:0;margin-bottom:4px}
+.participant-dashboard-sidebar .sidebar-bottom>div:last-child{margin-top:4px}
+</style>
+<style scoped>
+.participant-dashboard-sidebar.w-14{width:72px}.collapsed-avatar{display:grid;place-items:center;width:42px;height:42px;border:3px solid white;outline:2px solid #c4cfff;border-radius:50%;background:linear-gradient(120deg,#86baff,#b298ff);color:white;font-weight:750;margin:0 auto 12px}.collapsed-theme{display:grid;place-items:center;width:34px;height:34px;border:1px solid #dce3fa;border-radius:10px;background:white;color:#535dff;margin:4px auto}.participant-dashboard-sidebar.w-14 .sidebar-menu-group{margin:5px auto}.participant-dashboard-sidebar.w-14 :deep(.techverse-sidebar-link){width:40px;height:40px;min-height:40px}.participant-dashboard-sidebar.w-14 .sidebar-support{margin:0 10px}
+</style>
+<style scoped>
+.sidebar-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;min-height:58px;box-sizing:border-box;width:100%;flex-shrink:0}.sidebar-brand-link{display:flex;align-items:center;gap:8px;min-width:0;color:#1d2342}.sidebar-brand-link img{width:32px;height:32px;object-fit:contain;flex:none}.sidebar-brand-link strong{font-size:13px;font-weight:750}.sidebar-fold,.sidebar-compact-controls button{display:grid;place-items:center;flex:none;width:31px;height:31px;border:1px solid #dce3fa;border-radius:8px;background:white;color:#535dff}.sidebar-compact-controls{display:flex;flex-direction:column;align-items:center;gap:7px;margin:10px 0 12px}.sidebar-compact-controls button[aria-label=Keluar]{color:#e95d66}.participant-dashboard-sidebar .sidebar-support{margin-top:5px;padding-top:4px;border:0;background:transparent}.participant-dashboard-sidebar.w-14 .sidebar-brand{justify-content:center;padding:12px 4px}.participant-dashboard-sidebar.w-14 .sidebar-support{margin-top:5px}.participant-dashboard-sidebar.w-14 .sidebar-menu-group{margin:3px auto}.participant-dashboard-sidebar.w-14 :deep(.techverse-sidebar-link){height:35px;min-height:35px}.sidebar-brand button:hover,.sidebar-compact-controls button:hover{background:#ecefff}
+:global(html[data-theme=dark] .sidebar-brand-link){color:#e1e7f5}:global(html[data-theme=dark] .sidebar-fold),:global(html[data-theme=dark] .sidebar-compact-controls button){background:#192138;border-color:#354165;color:#bac9ff}
+</style>
+<style scoped>
+.sidebar-logo-frame{display:block;width:150px;height:36px;overflow:hidden}.sidebar-brand-link .sidebar-logo-frame img{display:block;width:150px;height:36px;object-fit:contain;max-width:none}.participant-dashboard-sidebar.w-14 .sidebar-logo-frame{width:32px;height:32px}.participant-dashboard-sidebar.w-14 .sidebar-logo-frame img{width:96px;height:32px;object-fit:contain}
+</style>
+<style scoped>
+.sidebar-logo-frame{width:145px;height:38px;overflow:visible}.sidebar-brand-link .sidebar-logo-frame img{width:132px;height:38px;object-fit:contain}.participant-dashboard-sidebar.w-14 .sidebar-brand{flex-direction:column-reverse;gap:8px;padding:10px 4px}.participant-dashboard-sidebar.w-14 .sidebar-logo-frame{width:38px;height:26px;overflow:visible}.sidebar-logo-frame svg{display:block;width:38px;height:26px;overflow:hidden}
+</style>

@@ -53,12 +53,21 @@ export interface Membership {
 export interface CourseDetails
 	extends Omit<LMSCourse, 'instructors' | 'rating'> {
 	price?: string
+	original_price?: number
+	original_price_label?: string
 	current_lesson?: string
 	instructors: CourseInstructorInfo[]
 	membership?: Membership | null
 	rating?: string
 	rating_count?: number
 	quiz_count?: number
+	practice_count?: number
+	chapter_count?: number
+	lesson_count?: number
+	video_count?: number
+	duration_minutes?: number
+	lesson_font_size?: number
+	quizzes_taken?: number
 }
 
 export interface BatchDetails extends Omit<LMSBatch, 'instructors'> {

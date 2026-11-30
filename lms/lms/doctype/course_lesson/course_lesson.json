@@ -22,6 +22,7 @@
   "instructor_notes",
   "section_break_6",
   "youtube",
+  "youtube_caption",
   "column_break_9",
   "quiz_id",
   "section_break_16",
@@ -96,6 +97,12 @@
   {
    "fieldname": "section_break_11",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "youtube_caption",
+   "fieldtype": "Small Text",
+   "label": "Keterangan Video YouTube",
+   "description": "Teks yang tampil tepat di bawah video pada materi lesson."
   },
   {
    "description": "YouTube Video will appear at the top of the lesson.",

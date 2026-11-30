@@ -2,8 +2,9 @@
 # For license information, please see license.txt
 
 import inspect
+import re
 from functools import cache
-from urllib.parse import unquote
+from urllib.parse import unquote, urlparse, parse_qs
 
 import frappe
 from frappe import _
@@ -39,8 +40,31 @@ class CourseLesson(Document):
 		self.validate_progress_recalculation()
 
 	def validate(self):
+		if self.get("youtube"):
+			value = self.youtube.strip()
+			video_id = value
+			if "://" in value:
+				url = urlparse(value)
+				host = (url.hostname or "").lower()
+				if url.scheme not in ("https", "http") or host not in ("youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtube-nocookie.com"):
+					frappe.throw(_("Gunakan link video YouTube yang valid."))
+				video_id = (parse_qs(url.query).get("v") or [url.path.rstrip("/").split("/")[-1]])[0]
+			else:
+				video_id = value.split("?")[0]
+			if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+				frappe.throw(_("Gunakan link video YouTube yang valid."))
+			self.youtube = video_id
 		self.content = sanitize_editorjs(self.content)
 		self.instructor_content = sanitize_editorjs(self.instructor_content)
+		for block in get_editorjs_blocks(self.content):
+			data = block.get("data") or {}
+			if block.get("type") == "notebook" and data.get("url"):
+				url = urlparse(data["url"])
+				if url.scheme not in ("https", "http") or not url.hostname:
+					frappe.throw(_("Link notebook harus menggunakan http atau https."))
+			if block.get("type") == "assignment" and data.get("assignment"):
+				if not frappe.db.exists("LMS Assignment", data["assignment"]):
+					frappe.throw(_("Tugas yang dipilih tidak ditemukan."))
 
 	def on_update(self):
 		self.validate_quiz_id()
@@ -258,9 +282,14 @@ def save_progress(lesson: str, course: str, scorm_details: dict = None):
 
 
 def _save_progress(lesson: str, course: str, scorm_details: dict = None):
-	membership = frappe.db.exists("LMS Enrollment", {"course": course, "member": frappe.session.user})
+	from lms.lms.utils import get_membership
+	enrollment = get_membership(course)
+	membership = enrollment.name if enrollment else None
 	if not membership:
 		return 0
+	from lms.lms.learning_path import lesson_allowed
+	if not lesson_allowed(lesson,course):
+		frappe.throw('Materi terkunci. Selesaikan tahap sebelumnya terlebih dahulu.',frappe.PermissionError)
 
 	progress_already_exists = frappe.db.exists(
 		"LMS Course Progress", {"lesson": lesson, "member": frappe.session.user}

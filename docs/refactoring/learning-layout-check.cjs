@@ -1,0 +1,45 @@
+const {chromium}=require(process.env.TEMP+'/tramaverse-preview-tools/node_modules/playwright');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ const ctx=await browser.newContext({viewport:{width:1440,height:1000}}),page=await ctx.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ const login=await ctx.request.post('http://localhost:8000/api/method/login',{form:{usr:'peserta.demo@example.com',pwd:process.env.TV_LEARNER_PASSWORD}});if(!login.ok())throw Error('Login failed');
+ const feed=await ctx.request.get('http://localhost:8000/api/method/lms.lms.participant_dashboard.get_dashboard');
+ const course=(await feed.json()).message.courses[0];if(!course)throw Error('No enrolled course available for QA');
+ const outlineResponse=await ctx.request.get('http://localhost:8000/api/method/lms.lms.utils.get_course_outline?course='+encodeURIComponent(course.name)+'&progress=1');
+ const outline=(await outlineResponse.json()).message,first=outline[0].lessons[0];
+ // Fixture activities test navigation visibility, without creating tasks in a real course.
+ outline[0].lessons[0].activities=[{kind:'quiz',label:'Quiz'},{kind:'lab',label:'Lab Task'}];
+ await page.route('**/api/method/lms.lms.utils.get_course_outline*',r=>r.fulfill({json:{message:outline}}));
+ await page.goto('http://localhost:8000/lms/ruang-belajar');
+ await page.getByRole('button',{name:'Ruang Belajar',exact:true}).waitFor();
+ if(await page.locator('.learning-space>header').count())throw Error('Duplicate learning header');
+ await page.goto('http://localhost:8000/lms/courses/'+encodeURIComponent(course.name)+'/learn/'+first.number);
+ await page.locator('.outline-module').first().waitFor();
+ if(await page.locator('.outline-module').count()!==outline.length)throw Error('Missing modules');
+ if(!await page.locator('.learning-community').count())throw Error('Discussion groups missing');
+ const toggle=page.locator('.module-toggle').first();await toggle.click();
+ if(await toggle.getAttribute('aria-expanded')!=='false')throw Error('Module did not collapse');
+ await page.locator('.module-activities a').filter({hasText:'Quiz'}).first().waitFor();
+ await page.locator('.module-activities a').filter({hasText:'Lab Task'}).first().waitFor();
+ await toggle.click();
+ const area=page.locator('.lesson-discussion-area');console.log('discussion-area',await area.count(),await area.allTextContents());await page.screenshot({path:process.env.TEMP+'/learning-layout-check.png',fullPage:true});await area.getByText('Catatan Saya',{exact:true}).first().click();
+ await area.getByRole('button',{name:'Save',exact:true}).waitFor();
+ let noteWrite;
+ await page.route(/\/api\/method\/frappe\.client\.(insert|set_value)/,async r=>{
+  const body=r.request().postDataJSON(),doc=body.doc||{doctype:body.doctype,...body.fieldname};
+  if(doc.doctype!=='LMS Lesson Note')return r.continue();
+  noteWrite=doc;await r.fulfill({json:{message:{...doc,name:body.name||'qa-note'}}});
+ });
+ await area.locator('[contenteditable=true]').fill('Catatan pemeriksaan tombol Save');
+ await area.getByRole('button',{name:'Save',exact:true}).click();
+ await area.getByRole('status').filter({hasText:'Catatan tersimpan.'}).waitFor();
+ if(noteWrite?.lesson!==first.name||noteWrite?.member!=='peserta.demo@example.com')throw Error('Note owner/lesson mismatch');
+ if(await area.locator('.lesson-discussion-composer').count())throw Error('Discussion shown inside Notes tab');
+ await area.getByText('Diskusi',{exact:true}).first().click();
+ await area.getByRole('button',{name:'Kirim',exact:true}).waitFor();
+ if(await area.getByRole('button',{name:'Save',exact:true}).count())throw Error('Notes shown inside Discussion tab');
+ console.log('All modules, accordion, persistent quiz/lab navigation, Notes Save request and Discussion tabs OK');
+ await page.screenshot({path:process.env.TEMP+'/learning-layout-check.png',fullPage:true});
+ if(errors.length)throw Error(errors.join('\n'));await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

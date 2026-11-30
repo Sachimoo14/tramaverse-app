@@ -22,6 +22,9 @@ class LMSEnrollment(Document):
 
 	def on_update(self):
 		update_program_progress(self.member)
+		if self.progress and float(self.progress) >= 100:
+			from lms.lms.doctype.lms_certificate.lms_certificate import issue_completion_certificate
+			issue_completion_certificate(self.course, self.member)
 
 	def validate_duplicate_enrollment(self):
 		existing_enrollment = frappe.db.exists(
@@ -37,6 +40,9 @@ class LMSEnrollment(Document):
 			frappe.throw(_("Student is already enrolled in this course."))
 
 	def validate_course_enrollment_eligibility(self):
+		from lms.lms.access import can
+		if can("enrollment", "manage", course=self.course, member=self.member):
+			return  # Explicit staff enrollment; normal self-enrollment checks follow below.
 		course_details = frappe.db.get_value(
 			"LMS Course",
 			self.course,

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembayaran transfer bank · TRAMAVERSE</title>
+<style>
+:root{--ink:#161b26;--muted:#5b6170;--line:#e3e5ea;--brand:#2f4fd8;--brand-soft:#eef1ff;--green:#14834c;--green-soft:#e4f4eb;--amber:#8a5a00;--amber-soft:#fff4d6;--red:#b42318;--red-soft:#fdecea;--bg:#f2f4f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.top img{height:34px}
+.back{font-size:14px;text-decoration:none;font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:16px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:14px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+.badge.pending{background:var(--amber-soft);color:var(--amber)}
+.badge.review{background:var(--brand-soft);color:var(--brand)}
+.badge.paid{background:var(--green-soft);color:var(--green)}
+.badge.expired,.badge.failed,.badge.refund{background:var(--red-soft);color:var(--red)}
+.amount{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0}
+.amount strong{font-size:30px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.amount strong span{color:var(--brand)}
+button,.btn{font:inherit;font-weight:600;font-size:14px;border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid #cfd5e2;background:#fff;color:var(--ink);text-decoration:none;display:inline-block}
+.btn.primary,button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+.note{background:#f6f7fa;border-radius:10px;padding:12px 14px;font-size:14px;color:#3a4150}
+.bank{font-size:15px}
+.bank p{margin:.3em 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0 0;font-size:14px}
+dt{color:var(--muted)}dd{margin:0;font-weight:500}
+.steps{margin:8px 0 0;padding-left:20px;font-size:14px;color:#3a4150}
+.steps li{margin:4px 0}
+form{display:flex;flex-direction:column;gap:10px}
+input[type=file]{font:inherit;font-size:14px;padding:10px;border:1.5px dashed #c9ced8;border-radius:10px;background:#fcfcfd}
+.msg{font-size:14px;margin:0}
+.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+@media(max-width:520px){.amount strong{font-size:24px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a href="/lms/dashboard" aria-label="TRAMAVERSE"><img src="/assets/lms/landing/catalog-header/logo.png" alt="TRAMAVERSE"></a><a class="back" href="/lms/riwayat-pembelian">← Riwayat Pembelian</a></div>
+{% if error %}
+ <div class="card"><h1>Pesanan tidak dapat dibuka</h1><p class="muted">{{ error }}</p><a class="btn" href="/lms/riwayat-pembelian">Lihat riwayat pembelian</a></div>
+{% else %}
+ <div class="card">
+  {% set labels = {"pending":"Menunggu pembayaran","review":"Bukti terkirim · menunggu verifikasi","paid":"Pembayaran terverifikasi","expired":"Batas waktu terlewat","failed":"Pembayaran gagal / dibatalkan","refund":"Refund"} %}
+  <span class="badge {{ order.state }}">{{ labels[order.state] }}</span>
+  <h1 style="margin-top:12px">{{ order.title }}</h1>
+  <p class="muted">No. pesanan {{ order.name }}</p>
+  {% if order.state == "paid" %}
+   <p>Pembayaran Anda sudah diverifikasi admin dan akses kelas sudah aktif.</p>
+   <a class="btn primary" href="{{ course_url }}">Buka kelas</a>
+  {% elif order.state in ("failed", "refund") %}
+   <p>Pesanan ini tidak dapat dibayar lagi. Silakan buat pesanan baru dari halaman kelas, atau hubungi admin bila ada pertanyaan.</p>
+   <a class="btn" href="{{ course_url }}">Kembali ke halaman kelas</a>
+  {% else %}
+   <p class="muted" style="margin:14px 0 0">Transfer tepat sebesar</p>
+   <div class="amount"><strong>{{ transfer_text[:-3] }}<span>{{ transfer_text[-3:] }}</span></strong><button type="button" id="copy" data-value="{{ transfer_digits }}">Salin nominal</button></div>
+   <p class="muted">Harga {{ total_text }} + kode unik <b>{{ order.unique_code }}</b>. Tiga digit terakhir membantu admin mencocokkan transfer Anda.</p>
+   {% if expires_text and order.state == "pending" %}<p class="muted">Bayar sebelum <b>{{ expires_text }}</b>.</p>{% endif %}
+   {% if order.state == "expired" %}<p class="msg err">Batas waktu pembayaran sudah lewat. Jika Anda sudah transfer, tetap unggah buktinya di bawah agar diperiksa admin.</p>{% endif %}
+  {% endif %}
+ </div>
+
+ {% if order.state not in ("paid", "failed", "refund") %}
+ <div class="card">
+  <h2>Transfer ke rekening</h2>
+  <div class="bank">{{ order.bank_html or "<p>Informasi rekening belum diisi admin.</p>" }}</div>
+  {% if order.note_html %}<div class="note" style="margin-top:12px">{{ order.note_html }}</div>{% endif %}
+  <ol class="steps"><li>Transfer sesuai nominal di atas (termasuk kode unik).</li><li>Unggah foto atau PDF bukti transfer di bawah.</li><li>Admin memverifikasi, lalu kelas otomatis terbuka di Ruang Belajar.</li></ol>
+ </div>
+
+ <div class="card">
+  <h2>Bukti transfer</h2>
+  {% if order.proof %}<p class="muted">Terkirim: {{ order.proof.file_name }}. Admin akan memverifikasi pembayaran Anda. Anda bisa mengunggah ulang bila ada yang salah.</p>{% endif %}
+  <form id="proof" enctype="multipart/form-data">
+   <input type="file" name="file" accept="image/jpeg,image/png,image/webp,application/pdf" required aria-label="File bukti transfer">
+   <p class="muted" style="margin:0">JPG, PNG, WEBP, atau PDF · maksimal 5 MB</p>
+   <button class="primary" type="submit">{{ "Unggah ulang bukti" if order.proof else "Kirim bukti transfer" }}</button>
+   <p class="msg" id="msg" role="status"></p>
+  </form>
+ </div>
+ {% endif %}
+{% endif %}
+</div>
+{% if order and order.state not in ("paid", "failed", "refund") %}
+<script>
+(function(){
+ var copy=document.getElementById('copy');
+ if(copy)copy.onclick=function(){var v=copy.dataset.value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){copy.textContent='Tersalin'},function(){copy.textContent=v})};
+ var form=document.getElementById('proof'),msg=document.getElementById('msg');
+ form.onsubmit=function(e){
+  e.preventDefault();
+  var file=form.file.files[0];if(!file){msg.className='msg err';msg.textContent='Pilih file bukti transfer.';return}
+  if(file.size>5*1024*1024){msg.className='msg err';msg.textContent='Ukuran bukti transfer maksimal 5 MB.';return}
+  var data=new FormData();data.append('file',file);data.append('order',{{ order.name|tojson }});
+  var btn=form.querySelector('button');btn.disabled=true;msg.className='msg';msg.textContent='Mengunggah…';
+  fetch('/api/method/lms.lms.manual_payment.upload_proof',{method:'POST',body:data,credentials:'same-origin',headers:{'X-Frappe-CSRF-Token':{{ csrf_token|tojson }}}})
+   .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+   .then(function(res){
+    if(res.ok){msg.className='msg ok';msg.textContent='Bukti transfer terkirim. Admin akan segera memverifikasi.';setTimeout(function(){location.reload()},1200);return}
+    var text='Gagal mengunggah bukti transfer.';try{text=JSON.parse(JSON.parse(res.j._server_messages)[0]).message}catch(err){}
+    msg.className='msg err';msg.textContent=text;btn.disabled=false;
+   })
+   .catch(function(){msg.className='msg err';msg.textContent='Koneksi terputus. Coba lagi.';btn.disabled=false});
+ };
+})();
+</script>
+{% endif %}
+</body>
+</html>

@@ -1,6 +1,14 @@
 import { CodeXml } from 'lucide-vue-next'
 import { createApp, h } from 'vue'
 import { escapeHTML } from '@/utils/format'
+import MarkdownIt from 'markdown-it'
+import DOMPurify from 'dompurify'
+import { renderVisuals } from '@/utils/visuals'
+
+// Lessons authored in Admin Studio store their "materi" blocks as Markdown text.
+// Participants (read-only) must see it rendered, not as raw "## heading" text.
+const readOnlyMarkdown = new MarkdownIt({ html: true, linkify: true, breaks: true })
+const looksLikeHtml = (text) => /<\/?[a-z][^>]*>/i.test(text || '')
 
 // Language-class hints on pasted code (hljs/Prism/SyntaxHighlighter). Anchored to
 // a class-token boundary so 'language-' matches only as its own class.
@@ -85,7 +93,12 @@ export class Markdown {
 		this.wrapper.classList.add('cdx-block', 'ce-paragraph')
 		this.wrapper.contentEditable = !this.readOnly
 		this.wrapper.dataset.placeholder = this.placeholder
-		this.wrapper.innerHTML = this.text
+		this.wrapper.innerHTML =
+			this.readOnly && !looksLikeHtml(this.text)
+				? DOMPurify.sanitize(readOnlyMarkdown.render(this.text || ''))
+				: this.text
+		// Formulas and charts from Admin Studio (no-op when the block has none).
+		if (this.readOnly) renderVisuals(this.wrapper)
 
 		if (!this.readOnly) {
 			this.wrapper.addEventListener('focus', () =>

@@ -137,10 +137,14 @@ def _validate_quiz_results(results):
 
 @frappe.whitelist()
 def submit_quiz(quiz: str, results: str | None = None):
+	from lms.lms.permissions import can_access_quiz
+	if not can_access_quiz(quiz):frappe.throw(_('Selesaikan tahap sebelumnya sebelum mengerjakan kuis.'),frappe.PermissionError)
 	results = _parse_json_arg(results, _("quiz results")) if results else []
 	if not isinstance(results, list):
 		frappe.throw(_("Invalid quiz results submitted."), frappe.ValidationError)
 	_validate_quiz_results(results)
+	if len({row['question_name'] for row in results}) != len(results):
+		frappe.throw(_("A question may only be answered once per attempt."), frappe.ValidationError)
 
 	quiz_details = frappe.db.get_value(
 		"LMS Quiz",
@@ -161,6 +165,16 @@ def submit_quiz(quiz: str, results: str | None = None):
 
 	data = process_results(results, quiz_details)
 	is_open_ended = data["is_open_ended"]
+	from lms.lms.learning_experience import quiz_presentation
+	if quiz_presentation(quiz).get('mode') == 'game' and not is_open_ended:
+		# Game points are one per correct question, never a client-supplied bonus.
+		for row in data['results']:
+			row['marks_out_of'] = 1
+			row['marks'] = int(bool(row.get('is_correct')))
+		limit = cint(frappe.db.get_value('LMS Quiz', quiz, 'limit_questions_to'))
+		quiz_details.total_marks = limit or frappe.db.count('LMS Quiz Question', {'parent': quiz})
+		if len(results) > quiz_details.total_marks:
+			frappe.throw(_("Too many answers submitted for this quiz."), frappe.ValidationError)
 
 	# Score and percentage are the submission's responsibility — its validate()
 	# runs validate_marks() + set_percentage() on save. Read them back rather
@@ -335,6 +349,9 @@ def save_progress_after_quiz(quiz_details: dict, percentage: float):
 
 @frappe.whitelist()
 def check_answer(quiz: str, question: str, question_type: str, answers: str):
+	from lms.lms.permissions import can_access_quiz
+	if not can_access_quiz(quiz):
+		frappe.throw(_("You are not authorized to view this quiz."), frappe.PermissionError)
 	ADMIN_ROLES = ("System Manager", "Moderator", "Course Creator", "Batch Evaluator")
 	is_admin = any(role in ADMIN_ROLES for role in frappe.get_roles())
 

@@ -7,7 +7,8 @@ import { createDialog } from '@/utils/dialogs'
 import translationPlugin from '../translation'
 
 export class Upload {
-	constructor({ data, api, config, readOnly }) {
+	constructor({ data, api, config, readOnly, block }) {
+		this.block = block
 		this.data = data
 		this.readOnly = readOnly
 		this.config = config || {}
@@ -73,9 +74,13 @@ export class Upload {
 			)}" width='100%' height='700px' class="mb-4" type="application/pdf"></iframe>`
 			return
 		} else {
-			this.wrapper.innerHTML = `<img class="mb-4" src=${encodeURI(
-				file.file_url
-			)} width='100%'>`
+			this.wrapper.replaceChildren()
+			if (['jpg','jpeg','png','gif','webp','svg'].includes(String(file.file_type).toLowerCase())) {
+				const img=document.createElement('img');img.src=file.file_url;img.className='mb-4';img.style.width='100%';this.wrapper.append(img)
+			} else {
+				const link=document.createElement('a');link.href=file.file_url;link.textContent='Unduh '+file.file_url.split('/').pop();link.target='_blank';link.rel='noopener noreferrer';this.wrapper.append(link)
+			}
+			if(!this.readOnly){const edit=document.createElement('button');edit.type='button';edit.textContent='Ganti Gambar / File';edit.className='border rounded px-3 py-2 text-sm mb-4';edit.onclick=()=>{this.wrapper.replaceChildren();this.renderFileUploader()};this.wrapper.append(edit)}
 			return
 		}
 	}
@@ -86,6 +91,7 @@ export class Upload {
 			onFileUploaded: (file) => {
 				this.data.file_url = file.file_url
 				this.data.file_type = file.file_type
+				this.block?.dispatchChange()
 				this.renderFile(file)
 			},
 		})

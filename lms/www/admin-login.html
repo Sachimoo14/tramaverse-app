@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masuk {{ login_title }} - TRAMAVERSE</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#f2f4f8;color:#121a2e;font:15px/1.6 system-ui,sans-serif}.card{width:min(100%,440px);background:white;border:1px solid #d5dbe7;border-radius:16px;padding:32px}h1{margin:0 0 8px;font-size:28px}p{color:#5a6580;margin:0 0 20px}.notice{padding:12px;border-radius:8px;background:#eef0ff;margin-bottom:20px;color:#313c69;overflow-wrap:anywhere}label{display:block;font-weight:600;margin:16px 0 6px}input,button{width:100%;font:inherit;border-radius:8px;padding:12px}input{border:1px solid #cbd3e3;background:#fff}input:focus{outline:2px solid #6647ff;outline-offset:1px}button{margin-top:22px;background:#6647ff;color:#fff;border:0;cursor:pointer;font-weight:600}button:disabled{opacity:.65;cursor:wait}.error{margin-top:16px;color:#b42318;white-space:pre-wrap}a{color:#2f47d8}.student{margin-top:22px;margin-bottom:0;text-align:center}body.cms{background:linear-gradient(135deg,#e7f7f5,#dce9f8)}body.cms .card{border-top:6px solid #087e8b}body.cms button{background:#087e8b}.area{font-size:12px;letter-spacing:1px;font-weight:700;color:#6848fa}.cms .area{color:#087e8b}h1{font-size:25px;margin-top:12px}</style></head>
+<body class="{{ login_area }}"><main class="card"><span class="area">TRAMAVERSE &middot; {{ login_title }}</span><h1>Masuk {{ login_title }}</h1><p>{{ "Kelola tampilan dan publikasi website" if login_area == "cms" else "Kelola kursus, peserta dan operasional pembelajaran" }}</p>
+{% if current_account %}<div class="notice">Akun saat ini: <strong>{{ current_account | e }}</strong>.<br>Peran: <strong>{{ current_role | e }}</strong>.<br>Masuk menggunakan akun dengan izin {{ login_title }}.</div>{% endif %}
+<form id="adminLogin"><input type="hidden" name="csrf_token" value="{{ csrf_token | e }}"><label for="username">Username atau email admin</label><input id="username" name="usr" autocomplete="username" placeholder="Email akun staff" required><label for="password">Password</label><input id="password" name="pwd" type="password" autocomplete="current-password" required><button id="submit" type="submit">Masuk {{ login_title }}</button><div class="error" id="error" role="alert" aria-live="polite"></div></form>
+<p class="student">Akun peserta? <a href="/masuk">Buka halaman peserta</a></p></main>
+<script>
+const target={{ admin_target | tojson }}; let csrf={{ csrf_token | tojson }};
+const form=document.getElementById('adminLogin'),button=document.getElementById('submit'),error=document.getElementById('error');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();button.disabled=true;button.textContent='Memeriksa akun…';error.textContent='';
+ try{
+  const response=await fetch('/api/method/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Frappe-CSRF-Token':csrf},body:JSON.stringify({usr:form.usr.value.trim(),pwd:form.pwd.value})});
+  if(!response.ok)throw new Error('Username atau password tidak sesuai. Periksa kembali akun admin Anda.');
+  const info=await fetch('/api/method/lms.lms.api.get_user_info',{credentials:'same-origin'});
+  const data=await info.json();
+  if(!info.ok||!(target==='/cms'?data.message?.is_cms_admin:data.message?.is_lms_admin)){ const fresh=await fetch('/admin-login?next='+encodeURIComponent(target),{credentials:'same-origin'}); const freshDoc=new DOMParser().parseFromString(await fresh.text(),'text/html'); csrf=freshDoc.querySelector('input[name=csrf_token]')?.value||csrf; throw new Error('Akun ini belum memiliki akses admin. Gunakan akun dengan role admin dan izin sesuai area LMS atau CMS.'); }
+  window.location.replace(target);
+ }catch(exception){error.textContent=exception.message||'Login belum berhasil. Silakan coba lagi.';button.disabled=false;button.textContent='Masuk ke panel admin';}
+});
+</script></body></html>

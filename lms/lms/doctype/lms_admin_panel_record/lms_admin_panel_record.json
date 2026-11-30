@@ -1,0 +1,11 @@
+{
+ "doctype":"DocType","name":"LMS Admin Panel Record","module":"LMS","engine":"InnoDB","track_changes":1,
+ "field_order":["record_key","payload","native_refs","archived"],
+ "fields":[
+  {"fieldname":"record_key","fieldtype":"Data","label":"Record Key","reqd":1,"unique":1,"in_list_view":1},
+  {"fieldname":"payload","fieldtype":"Code","options":"JSON","label":"Panel Data"},
+  {"fieldname":"native_refs","fieldtype":"Code","options":"JSON","label":"LMS References","read_only":1},
+  {"fieldname":"archived","fieldtype":"Check","label":"Archived","default":"0"}
+ ],
+ "permissions":[{"role":"System Manager","read":1,"write":1,"create":1,"delete":1}]
+}

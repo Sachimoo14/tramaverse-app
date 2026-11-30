@@ -1,5 +1,13 @@
 <template>
-	<div>
+	<form v-if="inlineComposer" class="lesson-discussion-composer" @submit.prevent="submitInlineQuestion">
+		<h2>DISKUSI</h2>
+		<label class="sr-only" :for="`question-${docname}`">Pertanyaan diskusi</label>
+		<textarea :id="`question-${docname}`" v-model="question" placeholder="Tulis pertanyaan atau diskusi tentang materi ini…" :disabled="submitting || readOnlyMode || !user.data" maxlength="3000" required />
+		<p v-if="submitError" role="alert">{{ submitError }}</p>
+		<p v-if="submitSuccess" role="status">Pertanyaan berhasil dikirim.</p>
+		<button type="submit" :disabled="submitting || readOnlyMode || !user.data || !question.trim()">{{ submitting ? 'Mengirim…' : 'Kirim' }}</button>
+	</form>
+	<div v-else>
 		<Button
 			v-if="!singleThread && !readOnlyMode"
 			class="float-end"
@@ -77,7 +85,7 @@
 		<DiscussionReplies :topic="topics.data" :singleThread="singleThread" />
 	</div>
 	<div
-		v-else
+		v-else-if="!inlineComposer"
 		class="flex flex-col items-center justify-center border-2 border-dashed mt-5 py-8 rounded-md"
 	>
 		<span class="lucide-message-square-text size-7 text-ink-gray-4 me-2" />
@@ -100,7 +108,7 @@
 	/>
 </template>
 <script setup>
-import { createResource, Button } from 'frappe-ui'
+import { call, createResource, Button } from 'frappe-ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { singularize, timeAgo } from '@/utils'
 import { ref, watch, onMounted, inject, onUnmounted } from 'vue'
@@ -114,8 +122,21 @@ const socket = inject('$socket')
 const user = inject('$user')
 const showTopicModal = ref(false)
 const readOnlyMode = window.read_only_mode
+const question = ref(''), submitting = ref(false), submitError = ref(''), submitSuccess = ref(false)
+async function submitInlineQuestion() {
+	if (submitting.value || readOnlyMode || !user.data || !question.value.trim()) return
+	submitting.value = true; submitError.value = ''; submitSuccess.value = false
+	try {
+		const result = await call('lms.lms.utils.post_lesson_discussion', {lesson:props.docname,question:question.value.trim()})
+		question.value = ''; submitSuccess.value = true
+		await topics.reload()
+		openCreatedTopic(result.name)
+	} catch (error) { submitError.value = error.messages?.[0] || 'Pertanyaan belum berhasil dikirim. Silakan coba lagi.' }
+	finally { submitting.value = false }
+}
 
 const props = defineProps({
+	inlineComposer: {type:Boolean,default:false},
 	title: {
 		type: String,
 		required: true,
@@ -203,3 +224,6 @@ onUnmounted(() => {
 	socket.off('new_discussion_topic')
 })
 </script>
+<style scoped>
+.lesson-discussion-composer{margin-top:0;min-width:0}.lesson-discussion-composer h2{font-size:14px;line-height:1.6;font-weight:600;color:#355bfb;border-bottom:1px solid #dee0f1;padding-bottom:12px;margin:0 0 16px;position:relative}.lesson-discussion-composer h2:after{content:'';position:absolute;bottom:-1px;left:0;width:57px;height:2px;background:#355bfb}.lesson-discussion-composer textarea{display:block;box-sizing:border-box;resize:vertical;width:100%;min-height:90px;background:#fdfdfe;border:1px solid #dee0f1;border-radius:12px;padding:16px 12px;color:#171717;font-size:14px;line-height:1.7}.lesson-discussion-composer textarea::placeholder{color:#171717;opacity:1}.lesson-discussion-composer button{display:inline-flex;align-items:center;justify-content:center;margin-top:24px;padding:10px 18px;min-height:42px;background:#355bfb;color:#fff;border:1px solid #dee0f1;border-radius:10px;font-size:14px;font-weight:600}.lesson-discussion-composer button:disabled{opacity:.6;cursor:default}.lesson-discussion-composer textarea:focus-visible,.lesson-discussion-composer button:focus-visible{outline:2px solid #355bfb;outline-offset:2px}.lesson-discussion-composer p{font-size:13px;margin-top:10px;color:#355bfb}
+</style>

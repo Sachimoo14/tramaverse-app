@@ -1,0 +1,405 @@
+/* Keep the supplied 1920 × 11017 artboard and isolate its exported styles. */
+html, body { margin: 0; padding: 0; width: 100%; overflow: hidden; background: white; }
+.landing { width: 1920px; transform-origin: top left; overflow: visible; }
+.hero-bleed { position: absolute; inset: 0 0 auto; background: linear-gradient(115deg,#329cd1,#5635a5); border-radius: 0 0 50% 50% / 0 0 13% 13%; }
+.header-bleed { position: absolute; background: white; border-radius: 100px; }
+.reference-fragment {
+  position: absolute;
+  background-image: url('reference.png');
+  background-size: 1920px 11017px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.landing a { text-decoration: none; color: inherit; }
+.landing img { pointer-events: none; }
+.landing a:focus-visible { outline: 4px solid #27b8e5; outline-offset: 4px; }
+.landing .action-overlay { position: absolute; z-index: 20; cursor: pointer; border-radius: 30px; }
+.landing .action-overlay:focus-visible { background: #ffffff33; }
+.landing [data-course] { cursor: pointer; }
+
+/* The export repeats typography variables at different sizes. Scope card
+   typography explicitly so a heading elsewhere cannot enlarge card content. */
+.div-rec {
+  --poppins-bold-font-size: 15px;
+  --poppins-bold-line-height: 23.25px;
+  --poppins-medium-font-size: 11px;
+  --poppins-medium-line-height: 17px;
+  --poppins-semibold-font-size: 12px;
+  --poppins-semibold-line-height: 21.7px;
+  height: 590px;
+  box-shadow: none;
+}
+.div-rec > .div-card, .div-rec > .div-card2 {
+  height: 570px;
+  min-width: 0;
+  box-shadow: 0 4px 8px #00000020;
+}
+.div-rec .div, .div-rec .div2, .div-rec .div3 {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+  gap: 16px;
+}
+.div-rec .h-3 { height: 65px; flex: none; overflow: hidden; }
+.div-rec .h-3 > div {
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.div-rec .div-chips { height: 56px; }
+.div-rec .div-chips [class^="_"] { font-size: 11px; line-height: 17px; white-space: nowrap; }
+.div-rec .div-price { align-items: center; min-height: 28px; }
+.div-rec .rp-xx-xxx { font-size: 18px; line-height: 28px; }
+.div-rec .a-btn3, .div-rec .a-btn4 { margin-top: auto; min-height: 42px; width: 100%; }
+.div-rec .order { font-size: 12px; line-height: 20px; }
+._3-d-laptop-with-bar-chart-arrow-icon-1, .analist-1 { box-shadow: none; }
+
+/* A wrapper contains the unscaled layout box as well as the scaled painting. */
+.artboard-viewport { position: relative; width: 100%; overflow: clip; }
+html { scroll-behavior: smooth; }
+
+/* FAQ and footer are real, flowing content, independent of export coordinates. */
+.landing-tail { position: absolute; top: 9220px; left: 0; width: 1920px; background: #fff; }
+.home-faq { padding: 70px 0 160px; font-family: Arial, sans-serif; }
+.home-faq h2 { margin: 0 0 60px; text-align: center; color: #292323; font-size: 56px; line-height: 1.2; font-weight: 700; }
+.faq-list { display: grid; gap: 22px; width: 1187px; margin: 0 auto; }
+.faq-list details { border-radius: 14px; background: #7578e0; color: white; overflow: hidden; }
+.faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 36px; padding: 30px 34px; min-height: 96px; font-size: 25px; line-height: 36px; cursor: pointer; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: '+'; flex: none; font-size: 36px; font-weight: 400; }
+.faq-list details[open] > summary::after { content: '\2212'; }
+.faq-list summary:focus-visible { outline: 4px solid #24b8e5; outline-offset: -6px; }
+.faq-list p { padding: 0 80px 32px 34px; margin: 0; color: #f5f5ff; font-size: 22px; line-height: 38px; }
+.home-footer { position: relative; isolation: isolate; padding: 360px 172px 65px; color: white; font: 22px/1.6 Arial, sans-serif; }
+.home-footer::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg,#205da2,#4934a1); clip-path: polygon(0 18%,22%31%,33%23%,47%26%,56%14%,79%21%,85%3%,93%7%,100%0,100%100%,0 100%); }
+.home-footer-grid { display: grid; grid-template-columns: 1.3fr .7fr 1fr; gap: 100px; position: relative; z-index: 2; align-items: start; }
+.home-footer-brand img { width: 320px; height: 91px; object-fit: contain; }
+.home-footer-brand p { max-width: 480px; margin-top: 24px; }
+.home-footer h3 { margin: 0 0 18px; font-size: 26px; font-weight: 600; line-height: 38px; }
+.home-footer a { position: relative; display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; color: #fff; }
+.home-footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.home-footer a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.footer-navigation { display: flex; flex-direction: column; align-items: start; gap: 6px; }
+.footer-contact { display: flex; flex-direction: column; align-items: start; gap: 20px; }
+.footer-contact h3 { margin-bottom: 0; }
+.footer-contact-link { gap: 22px; white-space: nowrap; }
+.contact-symbol { width: 45px; font-size: 44px; line-height: 1; text-align: center; }
+.footer-contact-link small { display: block; font-size: 18px; }
+.footer-socials a { gap: 16px; }
+.footer-socials svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.footer-mascots { display: block; position: relative; z-index: 1; width: 740px; height: 320px; object-fit: contain; margin: 35px auto 0; }
+.footer-books { position: absolute; left: 430px; bottom: 160px; width: 140px; }
+.footer-cap { position: absolute; right: 100px; top: 75px; width: 150px; }
+.footer-copyright { position: relative; border-top: 2px solid #a0a2fa; padding-top: 18px; font-size: 18px; color: #d1d8ee; }
+
+/* Restore the original footer artwork, including unlinked social icons. */
+.footer-decoration { position: absolute; z-index: 1; object-fit: contain; }
+.footer-calendar { width: 126px; left: 31px; top: 235px; transform: rotate(-10deg); }
+.footer-chart { width: 104px; left: 60px; bottom: 230px; transform: rotate(29deg); }
+.footer-ai { width: 117px; right: 320px; bottom: 170px; transform: rotate(-28deg); }
+.footer-laptop { width: 149px; left: 1042px; top: 260px; transform: rotate(-15deg); }
+.footer-video { width: 82px; right: 310px; top: 290px; }
+.footer-note { width: 90px; right: 10px; top: 470px; transform: rotate(24deg); }
+.footer-navigation, .footer-contact { border-left: 2px solid #ffffff50; padding-left: 55px; }
+.home-footer-grid { grid-template-columns: 1.25fr .75fr 1fr; gap: 65px; }
+.footer-socials { display: flex; align-items: center; gap: 20px; font-size: 20px; white-space: nowrap; }
+.footer-socials > a, .social-placeholder { display: inline-flex; align-items: center; justify-content: center; width: 30px; min-height: 40px; flex: none; }
+.social-placeholder { color: white; }
+.contact-symbol { flex: none; height: 45px; object-fit: contain; }
+.footer-mascots { width: 1446px; height: 482px; margin: -40px auto -60px; }
+
+/* Real text over the exported navbar makes hover and active states visible. */
+.top-menu-link { display: flex; align-items: center; justify-content: center; background: white; color: #403779; font: 24px/1.3 Arial, sans-serif; transition: color .18s, background-color .18s, box-shadow .18s; }
+.top-menu-link:hover, .top-menu-link:focus-visible,
+.top-menu-link[aria-current="location"] { background: white; color: #6446ef; box-shadow: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.action-overlay:not(.top-menu-link) { transition: background-color .16s ease; }
+.action-overlay:not(.top-menu-link):hover { background: #00000012; box-shadow: none; }
+.div-rec .a-btn3:hover, .div-rec .a-btn4:hover { filter: brightness(.92); cursor: pointer; }
+.action-overlay:active { background: #00000020; }
+.home-footer a, .faq-list summary { transition: color .18s, background-color .18s; }
+.home-footer a:hover, .home-footer a:focus-visible,
+.footer-navigation a[aria-current="location"] { color: #75e6ff; }
+.faq-list summary:hover { background: #6862d4; }
+.faq-list summary:active { background: #5850c4; }
+
+/* Sections fade in once as they enter the visible page. */
+.section-reveal { opacity: 0; transition: opacity .65s ease-out; }
+.section-reveal.is-revealed { opacity: 1; }
+.home-faq { position: relative; }
+@media (prefers-reduced-motion: reduce) { .section-reveal { opacity: 1; transition: none; } .landing a, .faq-list summary { transition: none; } }
+
+.header-bleed { z-index: 30; box-shadow: 0 3px 5px #0002; }
+.header-bleed a { position: absolute; display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; font-family: Arial,sans-serif; }
+.header-bleed img { width: 100%; height: 100%; object-fit: contain; }
+.header-bleed .header-account { border-radius: 50px; color: white; background: #6848fa; transition: background-color .16s; filter: none; }
+.header-bleed .header-account:hover,
+.header-bleed .header-account:active,
+.header-bleed .header-account:focus-visible { background: #b9c1f8; }
+.hero-bleed { background: linear-gradient(180deg,#329ed1,#4a62b8); }
+.hero-bleed::after { content: ''; position: absolute; inset: 0 0 0 50%; background: linear-gradient(180deg,#4663b7,#5635a5); }
+.reference-fragment[style*="left: 0px"][style*="top: 0px"] { clip-path: ellipse(107% 100% at 50% 0%); }
+
+/* Original replacement artwork uses the same coordinates as the export. */
+.benefits-original { position: absolute; left: 221px; top: 3516px; width: 1470px; height: auto; }
+.benefit-belajar-di-tramaverse,
+.belajar-teknologi-lebih-terarah-praktis-dan-bisa-diakses-selamanya,
+.group-4642, .ellipse-128 { display: none; }
+.roket-1 { width: 238.89px; height: 292.98px; left: 6.9px; transform: rotate(7.828deg); object-fit: contain; }
+.rocket-small { position: absolute; left: 1580px; top: 5035px; width: 400px; height: auto; object-fit: contain; }
+.task-lab-magnifier { position: absolute; left: 120px; top: 7060px; width: 148px; height: 168px; object-fit: contain; }
+
+/* Footer positions are measured against the supplied 1920-wide reference.
+   The whole footer scales together, independently of the home content cap. */
+.footer-reference-layout { position: relative; width: 1920px; height: 1008px; transform-origin: top left; }
+.home-footer::before { clip-path: polygon(0 20%,22%34.5%,33%25%,48%28%,56%15%,80%24%,85%8.5%,93%13.5%,99%0,100%0,100%100%,0 100%); }
+.home-footer-grid { position: absolute; inset: 0; display: block; }
+.home-footer-brand { position: absolute; left: 172px; top: 396px; width: 461px; }
+.home-footer-brand p { margin-top: 20px; font-size: 18px; line-height: 30px; }
+.home-footer-brand strong { font-size: 22px; }
+.footer-navigation { position: absolute; left: 836px; top: 342px; width: 340px; height: 226px; padding: 34px 0 0 80px; gap: 0; }
+.home-footer h3 { font-size: 24px; line-height: 38px; margin-bottom: 0; }
+.footer-navigation a { min-height: 24px; line-height: 24px; font-size: 20px; }
+.footer-contact { position: absolute; left: 1231px; top: 342px; width: 515px; height: 226px; padding: 34px 0 0 95px; gap: 18px; }
+.footer-contact-link { font-size: 20px; gap: 34px; }
+.footer-contact-link small { font-size: 16px; line-height: 22px; }
+.footer-socials { position: absolute; top: 225px; left: 95px; gap: 20px; }
+.footer-mascots { position: absolute; left: 285px; top: 475px; width: 1446px; height: 482px; margin: 0; }
+.footer-copyright { position: absolute; left: 172px; right: 172px; top: 879px; padding-top: 10px; font-size: 16px; line-height: 24px; }
+.footer-books { left: 430px; top: 699px; bottom: auto; width: 173px; transform: rotate(-22deg); }
+.footer-calendar { left: 31px; top: 202px; }
+.footer-chart { left: 60px; top: 670px; bottom: auto; }
+.footer-ai { right: 320px; top: 766px; bottom: auto; }
+.footer-laptop { left: 1042px; top: 230px; }
+.footer-video { right: 310px; top: 260px; }
+.footer-note { right: 20px; top: 430px; }
+.footer-cap { top: 80px; }
+.category-scale { position: absolute; left: 0; top: 0; width: 1920px; height: 11017px; transform: scale(1.04); transform-origin: 960px 1700px; pointer-events: none; }
+.category-scale a { pointer-events: auto; }
+.ellipse-128 { display: block; }
+
+/* Use the owner's original footer background, with a small lower inset. */
+.home-footer::before {
+  top: var(--footer-background-offset, 0px);
+  background: url('footer-background-original.png') center top / 100% 110% no-repeat;
+  clip-path: none;
+}
+.home-footer::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 12%;
+  z-index: -2;
+  background: linear-gradient(90deg, #245aa3, #4538a2);
+}
+
+.home-footer img.footer-motion {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  z-index: 1;
+}
+.home-footer-grid { pointer-events: none; }
+.home-footer-brand, .footer-navigation, .footer-contact { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .home-footer img.footer-motion { cursor: default; }
+}
+/* Home banner and FAQ: supplied Tara artwork, with live text and accordions. */
+@font-face{font-family:TaraPoppins;src:url('/assets/lms/course-card/fonts/Poppins-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:TaraPoppins;src:url('/assets/lms/course-card/fonts/Poppins-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+.tara-hero{position:absolute;top:0;left:0;width:100%;z-index:5;overflow:hidden;border-radius:0 0 50px 50px;background:#3658ff;background-image:linear-gradient(90deg,transparent 98%,#ffffff13 100%),linear-gradient(transparent 98%,#ffffff13 100%),radial-gradient(ellipse at 55% 45%,#6684ff55,transparent 75%);background-size:120px 108px,120px 108px,100% 100%;color:white}
+.tara-hero-design{position:relative;width:1920px;height:1042px;transform-origin:top left;font-family:TaraPoppins,Arial,sans-serif;box-sizing:border-box}
+.tara-hero h1{position:absolute;left:232px;top:265px;font-size:64px;line-height:1.5;font-weight:700;letter-spacing:-1px;z-index:3}
+.tara-hero-description{position:absolute;left:227px;top:522px;width:835px;font-size:29px;line-height:48px;text-align:justify;z-index:3}
+.tara-hero-actions{position:absolute;left:232px;top:786px;display:flex;gap:27px;z-index:4}
+.tara-hero-actions a{display:flex;align-items:center;justify-content:center;height:58px;width:336px;border-radius:40px;background:white;color:#405aff;font-size:24px;font-weight:700;text-decoration:none;transition:background-color .18s,color .18s}
+.tara-hero-actions a.tara-explore{width:261px;border:1px solid white;color:white;background:transparent}
+.tara-hero-actions a:hover,.tara-hero-actions a:focus-visible{background:#34c759;color:white}
+.tara-hero-actions a:focus-visible{outline:3px solid white;outline-offset:5px}
+.tara-glass{position:absolute;top:286px;left:1215px;width:530px;height:600px;transform:rotate(-5deg);border:3px solid #c2e6ff66;border-radius:45px;background:#a5d7ff30}
+.tara-hero-mascot{position:absolute;left:1100px;top:245px;width:710px;height:800px;object-fit:contain;object-position:top;z-index:2}
+.tara-tip{position:absolute;z-index:4;display:flex;align-items:center;gap:14px;padding:14px 19px;border-radius:22px;background:#e4e7ffeb;color:#5e5e64;box-shadow:0 5px 4px #2223;font-size:22px;line-height:1.2}
+.tara-tip small{display:block;font-size:18px;margin-top:4px}.tara-tip>span{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9px;background:#21bbdf;font-size:25px}.tara-tip-start{left:975px;top:787px;width:297px}.tara-tip-upgrade{left:1579px;top:633px;width:324px}.tara-tip-upgrade>span{background:#ff8b36}
+.hero-bleed{display:none}.header-bleed .top-menu-link{font-family:TaraPoppins,Arial,sans-serif;font-weight:700;color:#24274f;background:transparent}.header-bleed .top-menu-link:hover,.header-bleed .top-menu-link[aria-current=location]{color:#6848fa;text-decoration:none;background:transparent}.header-bleed .header-account[aria-label='Sign Up']{background:#bfc5f8;color:#6848fa}.header-bleed .header-account:hover{background:#a5adf0}
+.home-faq{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin:70px 35px 140px;padding:100px 80px 70px 115px;border-radius:60px;background:linear-gradient(150deg,#4335a1 50%,#7467bd);box-shadow:25px -25px 0 #deddec;color:white;min-height:1000px;font-family:TaraPoppins,Arial,sans-serif;overflow:hidden}
+.faq-intro{position:relative;min-width:0;min-height:830px}.faq-badge{display:inline-flex;align-items:center;justify-content:center;border-radius:40px;background:#a79aff;color:black;font:700 26px Arial,sans-serif;width:150px;height:64px}.home-faq h2{margin:32px 0 20px;text-align:left;color:white;font:700 46px/1.08 Arial,sans-serif}.faq-intro>p{font-size:28px;line-height:1.5;margin:0;white-space:nowrap}.faq-whatsapp{display:block;width:max-content;margin:30px auto 0;padding:17px 35px;border-radius:40px;background:#292b50;color:white!important;font:700 26px Arial,sans-serif;position:relative;z-index:2}.faq-whatsapp:hover{background:#1b704d}.faq-mascot{position:absolute;width:730px;max-width:none;height:auto;left:-25px;bottom:-70px}.home-faq .faq-list{display:flex;flex-direction:column;gap:12px;width:100%;margin:40px 0 0;min-width:0}.home-faq .faq-list details{flex:none;background:#7977df;border:1px solid #ffffff35;border-radius:14px}.home-faq .faq-list summary{font-size:25px;line-height:36px;padding:24px 28px;min-height:92px;gap:18px}.home-faq .faq-list summary::after{content:'\2192';margin-left:auto;font-size:26px}.home-faq .faq-list details[open]>summary::after{transform:rotate(90deg)}.home-faq .faq-list p{padding:0 26px 24px;font-size:21px;line-height:30px}.home-faq .faq-list summary:hover{background:#6c68cd}
+.tara-hero-mascot{left:950px;width:970px;height:1090px}.tara-hero-description{font-size:28px;letter-spacing:-.6px}.faq-mascot{width:950px;left:-85px}.tara-tip>span svg{width:28px;height:28px;fill:none;stroke:white;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* New Trami asset has a tighter transparent canvas than the previous mascot. */
+.tara-hero-mascot{left:1100px;top:245px;width:710px;height:800px}
+/* FAQ questions open independently; illustration and CTA match the reference. */
+.home-faq{grid-template-columns:730px minmax(0,1fr);gap:80px;padding:60px 80px 55px 115px;min-height:989px;background:#4335a1;overflow:visible;isolation:isolate;box-shadow:none}
+.home-faq::before{content:'';position:absolute;inset:-25px -25px 25px 0;z-index:-1;border-radius:60px;background:url('faq-panel-background.png') center/100% 100% no-repeat}
+.home-faq::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:60px;background:linear-gradient(150deg,#4335a1 50%,#7467bd)}
+.faq-intro{min-height:874px}.faq-whatsapp{margin:8px 0 0 188px;padding:17px 35px}.faq-mascot{width:950px;left:-85px;bottom:-55px}.home-faq .faq-list{margin-top:40px}.home-faq .faq-list summary{justify-content:flex-start}.home-faq .faq-list summary::after{flex:none}
+.footer-mascots{left:710px;top:480px;width:500px;height:434px;object-fit:contain}
+.home-faq .faq-list summary{min-height:64px;padding:12px 28px}.home-faq .faq-list p{padding:0 26px 18px;font-size:21px;line-height:27px}.home-faq .faq-list summary::after{display:grid;place-items:center;width:28px;height:28px;font-family:Arial,sans-serif;line-height:1}
+/* Preserve the original FAQ text typography; keep the updated panel and toggles. */
+.home-faq .faq-list{font-family:Arial,sans-serif}.home-faq .faq-list summary{font-family:Arial,sans-serif;font-size:25px;font-weight:400;line-height:36px;letter-spacing:normal}.home-faq .faq-list p{font-family:Arial,sans-serif;font-size:22px;font-weight:400;line-height:38px;letter-spacing:normal}
+/* Remove edge decorations only, from categories through FAQ. */
+.landing>.analist-1,.landing>.roket-1,.landing>.rocket-small,.landing>.ellipse-128,.landing>.task-lab-magnifier{display:none!important}
+/* Align the supplied pop-up mascot with the footer's lower rule. */
+.footer-mascots{top:519px}
+/* Compact first banner, matching the more distant reference proportions. */
+.tara-hero h1{top:232px}.tara-hero-actions{top:768px}.tara-hero-mascot{left:1260px}.tara-glass{left:1415px;top:270px}.tara-tip-start{left:1130px;top:844px}.tara-tip-upgrade{left:1680px;top:633px}
+/* Keep each FAQ as one compact rounded row; answers expand inside that row. */
+.home-faq .faq-list{gap:12px;align-items:stretch}
+.home-faq .faq-list details{width:100%;margin:0;padding:0;border:1px solid #ffffff35;border-radius:14px;background:#7977df;overflow:hidden;box-sizing:border-box}
+.home-faq .faq-list summary{width:100%;min-height:64px;padding:12px 28px;box-sizing:border-box;border-radius:0;align-items:center}
+.home-faq .faq-list details:not([open]){min-height:66px}
+.home-faq .faq-list details[open]{height:auto}
+.home-faq .faq-list p{margin:0}
+@font-face{font-family:PublicNavPoppins;src:url('/assets/lms/course-card/fonts/Poppins-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+.header-bleed .top-menu-link{font-family:PublicNavPoppins,Arial,sans-serif;font-weight:600}.header-bleed .header-account[aria-label='Sign Up']{background:#6848fa;color:white}.header-bleed .header-account:hover,.header-bleed .header-account:focus-visible{background:#b9c1f8}
+/* Match the gentle benefit-label motion used in the Other Courses banner. */
+.tara-tip{--chip-drift:8px;--chip-lift:-14px;animation:home-chip-float 7.2s ease-in-out infinite;transform-origin:center}
+.tara-tip-start{animation-duration:7.2s;animation-delay:-1.8s}
+.tara-tip-upgrade{animation-duration:8.4s;animation-delay:-4.2s;--chip-drift:-7px;--chip-lift:-12px}
+@keyframes home-chip-float{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}35%{transform:translate3d(calc(var(--chip-drift) * -.5),var(--chip-lift),0) rotate(-.65deg)}70%{transform:translate3d(var(--chip-drift),calc(var(--chip-lift) * .35),0) rotate(.65deg)}}
+@media(prefers-reduced-motion:reduce){.tara-tip{animation:none;transform:none}}
+
+@font-face{font-family:HomeCategoryInter;src:url('/assets/lms/landing/articles/hero-inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+.landing .category-scale{left:160px;top:1117px;width:1600px;height:1263px;transform:none;pointer-events:auto}
+.home-category-reference{transform:scale(1.25);transform-origin:top left}
+.home-category-reference *{box-sizing:border-box}
+.home-category-reference a:focus-visible{outline:3px solid #141b4d;outline-offset:4px}
+.home-category-reference a:hover{box-shadow:0 3px 14px #141b4d25}
+
+/* Category-only chip, motion and carousel styling. */
+.home-category-reference{position:relative}
+.home-category-reference .home-category-track{display:flex!important;gap:24px!important;overflow:hidden;padding:0 0 50px;margin:0 0 -50px;touch-action:pan-y}
+.home-category-track>.home-category-card{flex:0 0 calc((100% - 48px)/3);min-width:0;box-shadow:0 16px 30px #141b4d30!important}
+.home-category-body h3{color:#fff!important}
+.home-category-body>p{color:#f1eeff!important}
+.home-category-path-chip{color:white!important;background:#141b4d!important}
+.home-category-tags>span{color:white!important;border-color:#ffffff66!important;background:#ffffff08}
+.home-category-art>svg{animation:category-illustration-float 5s ease-in-out infinite;transform-origin:center;will-change:transform}
+.home-category-card:nth-child(2) .home-category-art>svg{animation-delay:-1.7s}
+.home-category-card:nth-child(3) .home-category-art>svg{animation-delay:-3.3s}
+.home-category-card:hover .home-category-art>svg{filter:drop-shadow(0 5px 8px #5b3ff033)}
+.home-category-body>a{transition:transform .2s,box-shadow .2s,background-color .2s}
+.home-category-body>a>span:last-child{transition:transform .2s,background-color .2s}
+.home-category-body>a:hover{transform:translateY(-3px);background:#f2efff!important;box-shadow:0 8px 18px #141b4d33}
+.home-category-body>a:hover>span:last-child{transform:translateX(3px);background:#5b3ff0!important}
+.home-category-body>a:active{transform:translateY(0)}
+.home-category-controls{position:absolute;left:80px;right:80px;bottom:10px;display:flex;align-items:center;justify-content:center;gap:16px;color:#141b4d;font-size:13px}
+.home-category-controls button{display:grid;place-items:center;width:38px;height:38px;border:1px solid #d8d3fb;border-radius:50%;background:white;color:#5b3ff0;font-size:22px;cursor:pointer;box-shadow:0 4px 10px #141b4d12;transition:background .2s,color .2s}
+.home-category-controls button:hover{background:#5b3ff0;color:white}
+.home-category-controls button:focus-visible,.home-category-track:focus-visible{outline:3px solid #5b3ff0;outline-offset:3px}
+@keyframes category-illustration-float{0%,100%{transform:translateY(3px) scale(.98)}50%{transform:translateY(-5px) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.home-category-art>svg{animation:none}.home-category-body>a,.home-category-body>a>span:last-child{transition:none}}
+
+/* Shared content rows keep chips and topic tags level across every card. */
+.home-category-card .home-category-body{display:grid!important;grid-template-rows:29px 28px minmax(116px,1fr) 62px 48px;gap:14px!important;align-items:start}
+.home-category-body h3{line-height:29px!important}
+.home-category-body>.home-category-path-chip{justify-self:start;align-self:start;white-space:nowrap}
+.home-category-body>.home-category-tags{align-content:start;align-items:start;min-height:62px}
+.home-category-body>a{align-self:end;margin-top:0!important}
+.home-category-track>.category-ai{background:#17677b!important}
+.home-category-controls{left:-54px;right:-54px;top:62%;bottom:auto;transform:translateY(-50%);justify-content:space-between;pointer-events:none}
+.home-category-controls button{width:42px;height:42px;pointer-events:auto}
+.home-category-controls>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Animate the diagrams themselves; keep their framing steady. */
+.home-category-art>svg{animation:category-art-enter .65s ease-out both!important;will-change:auto;filter:none!important}
+.category-cyber .home-category-art>svg>path{animation:category-security-pulse 3.6s ease-in-out infinite}
+.category-cyber .home-category-art>svg>circle{animation:category-node-pulse 3.6s ease-in-out infinite}
+.category-cyber .home-category-art>svg>circle:nth-of-type(even){animation-delay:-1.8s}
+.category-data .home-category-art>svg>rect{transform-box:fill-box;transform-origin:center bottom;animation:category-bar-grow 3.6s ease-in-out infinite}
+.category-data .home-category-art>svg>rect:nth-of-type(2){animation-delay:-.35s}.category-data .home-category-art>svg>rect:nth-of-type(3){animation-delay:-.7s}.category-data .home-category-art>svg>rect:nth-of-type(4){animation-delay:-1.05s}
+.category-ai .home-category-art>svg>circle{animation:category-node-pulse 3.6s ease-in-out infinite}
+.category-ai .home-category-art>svg>path[stroke-dasharray]{animation:category-data-flow 2.4s linear infinite}
+@keyframes category-art-enter{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes category-security-pulse{0%,100%{filter:drop-shadow(0 0 1px #5b3ff020)}50%{filter:drop-shadow(0 0 5px #5b3ff075)}}
+@keyframes category-node-pulse{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes category-bar-grow{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.82)}}
+@keyframes category-data-flow{to{stroke-dashoffset:-16}}
+@media(prefers-reduced-motion:reduce){.home-category-art>svg,.home-category-art>svg>*{animation:none!important}}
+
+/* Home-only additions supplied by the user. */
+.home-added-section{position:absolute;left:221px;width:1470px;isolation:isolate}
+.home-added-section>img,.home-account-cta>img{display:block;width:100%;height:auto}
+.home-added-section a,.home-account-cta a{position:absolute;display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;font-family:Arial,sans-serif;font-weight:700;transition:background-color .2s,box-shadow .2s,transform .2s}
+.home-free-cta .free-cta-register{left:53.4%;top:75.1%;width:14.3%;height:10%;border-radius:99px;background:#191919;color:white;font-size:15px}
+.home-free-cta .free-cta-claim{left:68.5%;top:75.1%;width:13.2%;height:10%;border:2px solid #191919;border-radius:99px;background:white;color:#191919;font-size:15px}
+.home-latest-insights .insights-card{top:26%;height:52%;width:31%;border-radius:35px}
+.home-latest-insights .insights-card-one{left:1%}.home-latest-insights .insights-card-two{left:34%}.home-latest-insights .insights-card-three{left:67%}
+.home-latest-insights .insights-explore{left:41%;top:89.5%;width:20%;height:10.5%;border-radius:99px;background:#9d75ed;color:white;font-size:26px;white-space:nowrap}
+.home-account-cta{position:relative;width:1470px;margin:30px auto 100px}
+.home-account-cta .account-cta-register{left:22.1%;top:61.3%;width:20.8%;height:9.5%;border-radius:99px;background:#6445f5;color:white;font-size:20px}
+.home-added-section a:hover,.home-account-cta a:hover{box-shadow:0 7px 18px #141b4d30;filter:brightness(.95)}
+.home-added-section a:focus-visible,.home-account-cta a:focus-visible{outline:4px solid #21c9ee;outline-offset:5px}
+
+/* Live Blog updates and smaller Home hero copy; banner dimensions stay fixed. */
+.home-live-insights{font-family:TaraPoppins,Arial,sans-serif;color:#171b50}
+.home-live-insights header{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;margin-bottom:65px}
+.home-live-insights h2{margin:0;font-size:44px;line-height:1.35;font-weight:700}
+.home-live-insights header p{margin:0;font-size:23px;line-height:1.7}
+.home-live-insights .home-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;min-height:460px}
+.home-live-insights .home-posts article{min-width:0}
+.home-live-insights .home-posts a{position:static;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;color:#171b50}
+.home-post-cover{aspect-ratio:1.78;background:#eeedff;border-radius:32px;overflow:hidden;display:grid;place-items:center;font-size:25px;color:#6749f5}
+.home-post-cover img{width:100%;height:100%;object-fit:cover}
+.home-posts time{display:block;margin:22px 0;color:#7550d5;font-size:18px;min-height:24px}
+.home-posts h3{margin:0;font-size:25px;line-height:1.5;font-weight:700}
+.home-live-insights .home-posts-more{position:static;display:flex;width:max-content;margin:35px auto 0;padding:15px 35px;gap:16px;background:#7952e8;border-radius:40px;color:white;font-size:23px}
+.tara-hero h1{font-size:52px;line-height:1.45;top:210px}
+.tara-hero-description{top:420px;font-size:24px;line-height:40px;letter-spacing:0;width:835px}
+.tara-hero-actions{top:700px;gap:25px}
+.tara-hero-actions a{width:300px;height:52px;font-size:21px}
+.tara-hero-actions a.tara-explore{width:235px}
+.tara-hero-mascot{left:1180px;top:130px;width:740px;height:880px;object-position:center bottom}
+.tara-glass{left:1360px;top:190px;width:440px;height:580px}
+.tara-tip{font-size:20px;padding:12px 16px}.tara-tip small{font-size:16px}
+.tara-tip-start{left:1110px;top:810px;width:270px}.tara-tip-upgrade{left:1630px;top:520px;width:295px}
+
+/* Live video showcase and consistent, stacked section subheadlines. */
+.tara-hero h1{white-space:pre-line}
+.tara-hero-description,.home-video-copy>p,.home-live-insights header p,.pilih-kelas-sesuai-cara-belajar-kamu{font-size:var(--home-subline-size,24px)!important;line-height:1.7!important}
+.home-category-reference>header>p{font-size:calc(var(--home-subline-size,24px)/1.25)!important;line-height:1.7!important}
+.home-live-insights header{display:block;text-align:center;max-width:1250px;margin:0 auto 60px}
+.home-live-insights header p{margin:22px 0 0}
+.home-live-insights .home-posts{row-gap:50px;min-height:0}
+.home-posts article>a{height:100%}
+.home-posts h3{min-height:112px}
+.home-post-category{align-self:flex-start;font:600 16px/1.4 TaraPoppins,Arial,sans-serif;color:#7550d5;margin-top:18px}
+.home-posts time{margin:12px 0 18px}
+.home-posts .home-post-cover{flex:none}
+.home-video-showcase{position:absolute;left:41.5px;width:1837px;height:855px;border-radius:48px;overflow:hidden;background:#111427;color:white;font-family:TaraPoppins,Arial,sans-serif}
+.home-video-backdrop{position:absolute;inset:0;display:block}
+.home-video-backdrop img{width:100%;height:100%;object-fit:cover}
+.home-video-backdrop:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#080b20e8,#080b2099 70%,#080b2044)}
+.home-video-copy{position:relative;pointer-events:none;padding:100px 110px;max-width:1500px}
+.home-video-copy h2{font-size:52px;line-height:1.3;max-width:1050px;margin:0 0 22px;font-weight:700}
+.home-video-copy>p{margin:0;max-width:1150px}
+.home-video-actions{display:flex;flex-wrap:wrap;gap:20px;margin:28px 0;pointer-events:auto}
+.home-video-actions button,.home-video-actions>a{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:9px;background:white;border:1px solid white;color:#171b50;font:600 22px/1.3 TaraPoppins,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.home-video-actions>a{background:transparent;color:white}
+.home-video-actions button:hover,.home-video-actions>a:hover{background:#6b49f5;color:white}
+.home-video-thumbnails{display:flex;gap:18px;pointer-events:auto}
+.home-video-thumbnails>a{display:block;position:relative;width:255px;aspect-ratio:16/9;overflow:hidden;border:1px solid #ffffff50;border-radius:12px;background:#0a1029;box-shadow:0 4px 15px #0003}
+.home-video-thumbnails img{display:block;width:100%;height:100%;object-fit:cover}
+.home-youtube-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#ff0033;color:white;padding:7px 15px;border-radius:10px;font:22px Arial,sans-serif}
+.home-video-thumbnails>a:hover{outline:3px solid #7550ff;outline-offset:-3px}
+.home-video-player{position:absolute;inset:0;background:black;z-index:6}
+.home-video-player[hidden]{display:none}
+.home-video-player iframe{width:100%;height:100%;border:0}
+.home-video-close,.home-video-youtube{position:absolute;top:16px;background:#171b50e8;color:white;border:1px solid #ffffff80;border-radius:8px;padding:10px 18px;font:18px Arial,sans-serif;cursor:pointer;z-index:7}
+.home-video-close{right:16px}.home-video-youtube{left:16px}
+.home-video-showcase a:focus-visible,.home-video-showcase button:focus-visible{outline:3px solid #4cd8f6;outline-offset:3px}
+
+.tara-hero-description{font-size:var(--home-hero-subline-size,var(--home-subline-size,24px))!important}
+
+.home-youtube-play{display:flex;align-items:center;justify-content:center}
+
+/* Match the heading's line spacing to its type size, including CMS text. */
+.landing .temukan-course-yang-cocok-untuk-mulai-belajar-di-tramaverse {
+  display: block;
+  height: auto;
+  min-height: 171px;
+  line-height: 1.35;
+}

@@ -6,6 +6,7 @@ export interface SidebarLink {
 	label: string
 	icon: string | Component
 	to?: string
+	query?: Record<string, string>
 	action?: SidebarLinkAction
 	shortcut?: string
 	panel?: string

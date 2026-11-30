@@ -885,6 +885,7 @@ const createSubmission = () => {
 		{
 			onSuccess(data) {
 				markLessonProgress()
+				window.dispatchEvent(new Event('tramaverse:learning-updated'))
 				if (quiz.data && quiz.data.max_attempts) attempts.reload()
 				if (quiz.data.duration) clearInterval(timerInterval)
 			},

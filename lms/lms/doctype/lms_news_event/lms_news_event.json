@@ -1,0 +1,215 @@
+{
+ "doctype": "DocType",
+ "name": "LMS News Event",
+ "module": "LMS",
+ "autoname": "field:slug",
+ "title_field": "title",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "sort_field": "published_on",
+ "sort_order": "DESC",
+ "field_order": [
+  "title",
+  "slug",
+  "category",
+  "published",
+  "published_on",
+  "display_date",
+  "image",
+  "summary",
+  "content",
+  "external_url",
+  "author_name",
+  "event_start",
+  "event_end",
+  "event_location",
+  "display_slot",
+  "display_order",
+  "course_category",
+  "reading_minutes",
+  "promo_month",
+  "workflow_state",
+  "approved_by",
+  "approved_at",
+  "tags",
+  "seo_title",
+  "seo_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "label": "Title",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "slug",
+   "label": "Slug",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "default": "News",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Artikel: edukasi; News: kabar TRAMAVERSE; Event: kegiatan bertanggal; Promo: penawaran; Video: konten video."
+  },
+  {
+   "fieldname": "published",
+   "label": "Published",
+   "fieldtype": "Check",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "published_on",
+   "label": "Published On",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "display_date",
+   "label": "Date Label",
+   "fieldtype": "Data",
+   "description": "Contoh: 12 Nov 2026 atau Baru rilis. Jika kosong, gunakan tanggal publikasi."
+  },
+  {
+   "fieldname": "image",
+   "label": "Image",
+   "fieldtype": "Attach Image"
+  },
+  {
+   "fieldname": "summary",
+   "label": "Summary",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "content",
+   "label": "Content",
+   "fieldtype": "Text Editor"
+  },
+  {
+   "fieldname": "external_url",
+   "label": "Related Link",
+   "fieldtype": "Data",
+   "description": "Tautan opsional HTTPS atau path halaman internal."
+  },
+  {
+   "fieldname": "author_name",
+   "label": "Author",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "event_start",
+   "label": "Event Start",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "event_end",
+   "label": "Event End",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "event_location",
+   "label": "Event Location",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "display_slot",
+   "label": "Posisi Tampil",
+   "fieldtype": "Select",
+   "options": "Otomatis\nArtikel Utama\nBerita Utama\nEvent Utama",
+   "default": "Otomatis"
+  },
+  {
+   "fieldname": "display_order",
+   "label": "Urutan Tampil",
+   "fieldtype": "Int",
+   "default": "0",
+   "description": "Pada tanggal publikasi yang sama, angka lebih besar tampil lebih dahulu."
+  },
+  {
+   "fieldname": "course_category",
+   "label": "Topik Course",
+   "fieldtype": "Link",
+   "options": "LMS Category",
+   "description": "Topik mengikuti kategori course yang sudah tersedia."
+  },
+  {
+   "fieldname": "reading_minutes",
+   "label": "Durasi baca (menit)",
+   "fieldtype": "Int",
+   "default": "0",
+   "description": "0 = hitung otomatis dari isi konten."
+  },
+  {
+   "fieldname": "promo_month",
+   "label": "Periode Promo",
+   "fieldtype": "Date",
+   "description": "Bulan dan tahun promo, disimpan sebagai tanggal pertama bulan. Jika kosong, mengikuti bulan publikasi."
+  },
+  {
+   "fieldname": "workflow_state",
+   "label": "Editorial Status",
+   "fieldtype": "Select",
+   "options": "Draft\nReview\nApproved\nScheduled\nPublished\nArchived",
+   "default": "Draft"
+  },
+  {
+   "fieldname": "approved_by",
+   "label": "Approved By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_at",
+   "label": "Approved At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tags",
+   "label": "Tags",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "seo_title",
+   "label": "SEO Title",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "seo_description",
+   "label": "SEO Description",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Moderator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ]
+}

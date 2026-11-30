@@ -5,7 +5,7 @@
  */
 
 const YOUTUBE_RE =
-	/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([\w-]{11})/
+	/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/
 
 // A bare 11-char video id, optionally trailed by tracking params — the legacy
 // stored form (e.g. "XKA94rcu8b8?si=DEk3Kh20jA4uZFCa"). Anchored so file URLs

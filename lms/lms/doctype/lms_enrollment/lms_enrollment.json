@@ -22,7 +22,9 @@
   "section_break_8",
   "column_break_12",
   "member_type",
-  "role"
+  "role",
+  "access_status",
+  "access_until"
  ],
  "fields": [
   {
@@ -136,6 +138,18 @@
    "fieldtype": "Link",
    "label": "Enrollment from Batch",
    "options": "LMS Batch"
+  },
+  {
+   "fieldname": "access_status",
+   "label": "Access Status",
+   "fieldtype": "Select",
+   "options": "Active\nRevoked",
+   "default": "Active"
+  },
+  {
+   "fieldname": "access_until",
+   "label": "Access Until",
+   "fieldtype": "Date"
   }
  ],
  "grid_page_length": 50,

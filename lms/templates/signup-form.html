@@ -1,4 +1,24 @@
 {% set custom_signup_content = frappe.db.get_single_value("LMS Settings", "custom_signup_content") %}
+<script>
+(() => {
+    const openSignup = () => {
+        if (window.self !== window.top) return;
+        const params = new URLSearchParams(window.location.search);
+        const hash = window.location.hash;
+        const isSignup = hash === '#signup';
+        const isLogin = !hash || hash === '#login';
+        if (!isSignup && !isLogin) return;
+        if (params.has('legacy') || [...params.keys()].some(key => !['redirect-to', 'redirect_to'].includes(key))) return;
+        const target = new URL({{ get_lms_route('courses') | tojson }}, window.location.origin);
+        target.searchParams.set(isSignup ? 'signup' : 'login', '1');
+        const redirect = params.get('redirect-to') || params.get('redirect_to');
+        if (redirect) target.searchParams.set('redirect-to', redirect);
+        window.location.replace(target.href);
+    };
+    window.addEventListener('hashchange', openSignup);
+    openSignup();
+})();
+</script>
 <form class="signup-form" role="form">
     <div class="page-card-body">
         <div class="form-group">

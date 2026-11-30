@@ -124,13 +124,13 @@ def create_payment_redirect(payment, payment_details):
 		}
 	)
 	frappe.db.set_value("LMS Payment", payment.name, values)
-	frappe.db.commit()
 	return get_lms_route(f"gdcpay/{payment.name}")
 
 
 @frappe.whitelist()
 def get_payment_details(payment_name):
 	payment = _authorized_payment(payment_name)
+	from lms.lms.participant_orders import expected_total
 	return {
 		"name": payment.name,
 		"title": frappe.db.get_value(
@@ -138,7 +138,7 @@ def get_payment_details(payment_name):
 			payment.payment_for_document,
 			"title",
 		),
-		"amount": _money(payment.amount_with_gst or payment.amount),
+		"amount": _money(expected_total(payment)),
 		"currency": payment.currency,
 		"channel": payment.payment_channel,
 		"qr_content": payment.gateway_qr_content,
@@ -157,6 +157,8 @@ def check_payment_status(payment_name):
 
 	data = _query_status(payment)
 	status = _status_from_response(payment.payment_channel, data)
+	from lms.lms.participant_orders import sync_gateway_state
+	sync_gateway_state(payment, status)
 	frappe.db.set_value(
 		"LMS Payment",
 		payment.name,
@@ -193,6 +195,8 @@ def handle_notification():
 	payment = frappe.get_doc("LMS Payment", payment_name)
 	data = _query_status(payment)
 	status = _status_from_response(payment.payment_channel, data)
+	from lms.lms.participant_orders import sync_gateway_state
+	sync_gateway_state(payment, status)
 	if status == "PAID":
 		_verify_paid_amount(payment, data)
 		_complete_payment(payment, data)
@@ -343,6 +347,9 @@ def _valid_callback_signature(raw_body):
 
 
 def _complete_payment(payment, data):
+	from lms.lms.participant_orders import complete_group
+	if complete_group(payment, data):
+		return
 	if payment.payment_received:
 		return
 	frappe.db.set_value(
@@ -367,6 +374,7 @@ def _complete_payment(payment, data):
 
 
 def _verify_paid_amount(payment, data):
+	from lms.lms.participant_orders import expected_total
 	amount = _first_value(data, ("amount", "totalAmount", "billAmount"))
 	if isinstance(amount, dict):
 		currency = amount.get("currency")
@@ -374,7 +382,7 @@ def _verify_paid_amount(payment, data):
 	else:
 		currency = value = None
 	try:
-		expected = Decimal(str(payment.amount_with_gst or payment.amount)).quantize(
+		expected = Decimal(str(expected_total(payment))).quantize(
 			Decimal("0.01")
 		)
 		received = Decimal(str(value)).quantize(Decimal("0.01"))
@@ -417,10 +425,20 @@ def _authorized_payment(payment_name):
 		frappe.throw(_("You are not allowed to view this payment."), frappe.PermissionError)
 	if payment.payment_gateway != "GDCPay":
 		frappe.throw(_("This is not a GDCPay transaction."))
+	# Admin reconciliation may select any native course payment in the cart.
+	# Query the single actual gateway transaction, never a child without VA/QR data.
+	from lms.lms.participant_orders import snapshot
+	group = snapshot(payment.name)
+	if group and group["leader"] != payment.name:
+		payment = frappe.get_doc("LMS Payment", group["leader"])
 	return payment
 
 
 def _redirect_for(payment):
+	from lms.lms.participant_orders import snapshot
+	group = snapshot(payment.name)
+	if group and len(group["payments"]) > 1:
+		return get_lms_route("ruang-belajar")
 	if payment.payment_for_certificate:
 		return get_lms_route(
 			f"courses/{payment.payment_for_document}/certification"

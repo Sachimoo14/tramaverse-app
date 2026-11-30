@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TRAMAVERSE — Panel Admin</title><style>html,body{margin:0;width:100%;height:100%;background:#f2f4f8}iframe{display:block;width:100%;height:100dvh;border:0}</style></head>
+<body><iframe id="studio" title="TRAMAVERSE Admin Studio"></iframe>
+<script>
+const query=new URLSearchParams(location.search);
+const sections=['dashboard','home-content','roadmap','dashboard-peserta','konten','kursus','editor','lab','kuis','peserta','penjualan','diskusi','penilaian','pengaturan','profil','belajar','sertifikat','notifikasi','admins','permissions','audit','pricing','videos','enrollment'];
+const params=new URLSearchParams({v:'4',visit:String(Date.now())});
+if(query.get('cmsPreview')==='1')params.set('cmsPreview','1');
+for(const key of ['course','quiz','lesson'])if(query.get(key))params.set(key,query.get(key));
+const selectedLesson={{ selected_lesson | tojson }};
+if(selectedLesson)params.set('lesson',selectedLesson);
+const section=sections.includes(query.get('section'))?query.get('section'):'dashboard';
+document.getElementById('studio').src='/assets/lms/admin-panel/index.html?'+params+'#'+section;
+</script></body></html>

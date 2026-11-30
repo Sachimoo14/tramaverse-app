@@ -75,6 +75,22 @@ def get_payment_link(
 	coupon = details.get("coupon")
 	total_amount = amount_with_gst if amount_with_gst else amount
 
+	# No online gateway ready (e.g. Midtrans/GDCPay keys not set): fall back to a manual
+	# bank transfer when the admin has filled in "Rekening & instruksi".
+	if total_amount > 0 and not gateway_is_ready(payment_gateway):
+		from lms.lms import manual_payment
+
+		if not manual_payment.is_available():
+			frappe.throw(
+				_("Pembayaran online belum aktif dan rekening transfer belum diatur admin. Silakan hubungi admin."),
+				title=_(GATEWAY_NOT_CONFIGURED_TITLE),
+			)
+		payment = record_payment(
+			address, doctype, docname, amount, original_amount, currency, amount_with_gst,
+			discount_amount, payment_for_certificate, coupon_code, coupon,
+		)
+		return manual_payment.create_manual_order(payment, total_amount)
+
 	# Resolve the controller before writing anything: get_controller validates the
 	# gateway and fails with an actionable message, so a misconfigured gateway
 	# doesn't leave an orphan Address / LMS Payment row behind.
@@ -139,6 +155,19 @@ def get_payment_link(
 	url = controller.get_payment_url(**payment_details)
 
 	return url
+
+
+def gateway_is_ready(payment_gateway):
+	"""True when checkout can hand the learner to an online payment gateway."""
+	if not payment_gateway or "payments" not in frappe.get_installed_apps() and payment_gateway not in {"Midtrans", "GDCPay"}:
+		return False
+	if not frappe.db.exists("Payment Gateway", payment_gateway):
+		return False
+	if payment_gateway == "GDCPay":
+		return bool(gdcpay_is_configured())
+	if payment_gateway == "Midtrans":
+		return bool(midtrans_is_configured())
+	return True
 
 
 def create_order(payment_gateway: str, payment_details: dict, controller: object):

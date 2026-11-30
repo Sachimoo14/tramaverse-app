@@ -10,16 +10,35 @@ from frappe.utils import cint
 
 class LMSQuizSubmission(Document):
 	def validate(self):
+		from lms.lms.access import is_staff
+		if not is_staff():
+			from lms.lms.learning_path import require_reference
+			require_reference('quiz',self.quiz)
 		self.validate_if_max_attempts_exceeded()
+		from lms.lms.learning_experience import quiz_presentation
+		if quiz_presentation(self.quiz).get('mode') == 'game':
+			# The native link fetches total_marks; game scoring needs question count instead.
+			self.score_out_of = cint(frappe.db.get_value('LMS Quiz', self.quiz, 'limit_questions_to')) or frappe.db.count('LMS Quiz Question', {'parent': self.quiz})
 		self.validate_marks()
 		self.set_percentage()
 
 	def on_update(self):
 		self.notify_member()
+		if self.course and self.member:
+			from lms.lms.doctype.lms_certificate.lms_certificate import issue_completion_certificate
+			issue_completion_certificate(self.course, self.member)
 
 	def validate_if_max_attempts_exceeded(self):
+		from lms.lms.learning_experience import quiz_presentation
+		if quiz_presentation(self.quiz).get('mode') == 'game':
+			return
 		max_attempts = frappe.db.get_value("LMS Quiz", self.quiz, ["max_attempts"])
 		if max_attempts == 0:
+			return
+		# Ulang otomatis (Penilaian): a learner who has not passed yet may always retry.
+		from lms.lms.admin_grading import may_retry
+
+		if may_retry(self.member, self.quiz):
 			return
 
 		current_user_submission_count = frappe.db.count(

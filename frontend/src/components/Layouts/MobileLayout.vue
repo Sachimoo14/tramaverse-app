@@ -1,16 +1,18 @@
 <template>
-	<div class="relative flex h-screen flex-col">
+	<div class="relative flex h-screen flex-col" :class="{ 'public-home-background': isPublicLanding, 'participant-theme-scope': isLoggedIn && !String(route.name).startsWith('AdminStudio') }">
 		<div
 			class="flex flex-1 flex-col overflow-y-auto pb-10"
 			id="scrollContainer"
+			:class="{ 'participant-page-background': isLoggedIn && !['NewsEvents', 'NewsEventDetail', 'BlogCategory'].includes(route.name) && !String(route.name).startsWith('AdminStudio') }"
 		>
+			<LearnerHeader v-if="!isPublicLanding && isLoggedIn" />
 			<slot />
 		</div>
 
 		<div v-if="!isPublicLanding" class="relative z-20">
 			<!-- Dropdown menu -->
 			<div
-				class="fixed bottom-16 end-2 w-[80%] space-y-4 rounded-md bg-surface-base p-5 text-base shadow-md"
+				class="fixed bottom-16 end-2 w-[80%] max-h-[70dvh] overflow-y-auto space-y-4 rounded-md bg-surface-base p-5 text-base shadow-md"
 				v-if="showMenu"
 				ref="menu"
 			>
@@ -35,6 +37,7 @@
 			>
 				<button
 					v-for="tab in sidebarLinks"
+					:aria-label="tab.label"
 					:key="tab.label"
 					:class="isVisible(tab) ? 'block' : 'hidden'"
 					class="flex flex-col items-center justify-center py-3 transition active:scale-95"
@@ -46,7 +49,7 @@
 						:class="[isActive(tab) ? 'text-ink-gray-9' : 'text-ink-gray-5']"
 					/>
 				</button>
-				<button @click="toggleMenu">
+				<button @click="toggleMenu" aria-label="Menu lainnya" :aria-expanded="showMenu">
 					<component
 						:is="icons['List']"
 						class="h-6 w-6 stroke-1.5 text-ink-gray-5"
@@ -57,6 +60,7 @@
 	</div>
 </template>
 <script setup>
+import LearnerHeader from './LearnerHeader.vue'
 import { computed, ref, watch } from 'vue'
 import { getSidebarLinks } from '@/utils'
 import { useRoute, useRouter } from 'vue-router'
@@ -74,7 +78,7 @@ const { sidebarSettings } = useSettings()
 const router = useRouter()
 const route = useRoute()
 const isPublicLanding = computed(
-	() => route.name === 'Courses' && !session.isLoggedIn
+	() => ['Courses', 'CourseDetail', 'NewsEvents', 'NewsEventDetail', 'BlogCategory', 'Roadmap'].includes(route.name) && !session.isLoggedIn
 )
 let { userResource } = usersStore()
 const sidebarLinks = ref([])
@@ -140,6 +144,7 @@ const addLink = (label, icon, to = '') => {
 }
 
 const updateSidebarLinks = () => {
+	otherLinks.value=[]
 	sidebarLinks.value = getSidebarLinks(true)
 	destructureSidebarLinks()
 	sidebarSettings.reload(
@@ -154,6 +159,10 @@ const updateSidebarLinks = () => {
 					addProgrammingExercises()
 				}
 				addOtherLinks()
+				if(userResource.data?.is_student || userResource.data?.is_admin_preview){
+					otherLinks.value=[...sidebarLinks.value.slice(4),...otherLinks.value.filter(link=>!['Notifications','Profile'].includes(link.label))]
+					sidebarLinks.value=sidebarLinks.value.slice(0,4)
+				}
 			},
 		}
 	)
@@ -213,9 +222,9 @@ let isActive = (tab) => {
 }
 
 const handleClick = (tab) => {
+	showMenu.value=false
 	if (tab.label == 'Notifications') {
 		toggleNotifications()
-		toggleMenu()
 	} else if (tab.label == 'Log in') window.location.href = '/login'
 	else if (tab.label == 'Log out')
 		logout.submit().then(() => {
@@ -228,7 +237,8 @@ const handleClick = (tab) => {
 				username: userResource.data?.username,
 			},
 		})
-	else router.push({ name: tab.to })
+	else if(String(tab.to).startsWith('lms/')) window.location.href='/'+tab.to
+	else router.push({ name: tab.to, query:tab.query||{} })
 }
 
 const isVisible = (tab) => {
@@ -241,3 +251,6 @@ const toggleMenu = () => {
 	showMenu.value = !showMenu.value
 }
 </script>
+<style scoped>
+.public-home-background { background: #fff; }
+</style>

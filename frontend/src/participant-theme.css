@@ -1,0 +1,136 @@
+﻿/* Participant surfaces only: public website and admin studio keep their own themes. */
+html[data-theme=dark] .techverse-main .participant-dashboard{background:#101423;color:#e1e6f3}
+html[data-theme=dark] .participant-dashboard .panel,html[data-theme=dark] .participant-dashboard .participant-course-card,html[data-theme=dark] .participant-dashboard .catalog-course-card,html[data-theme=dark] .participant-dashboard .news-card{background:#192138;border-color:#303c60;color:#e1e6f3}
+html[data-theme=dark] .participant-dashboard h1,html[data-theme=dark] .participant-dashboard h2,html[data-theme=dark] .participant-dashboard h3,html[data-theme=dark] .participant-dashboard .weekly-total b{color:#e1e6f3}
+html[data-theme=dark] .participant-dashboard p,html[data-theme=dark] .participant-dashboard small,html[data-theme=dark] .participant-dashboard .participant-course-progress,html[data-theme=dark] .participant-dashboard .participant-lesson-summary,html[data-theme=dark] .participant-dashboard .weekly-total{color:#afb9cf}
+html[data-theme=dark] .participant-dashboard .status-row button,html[data-theme=dark] .participant-dashboard select,html[data-theme=dark] .participant-dashboard .period-toggle,html[data-theme=dark] .participant-dashboard .activity-totals span,html[data-theme=dark] .participant-dashboard .week-days span{background:#222d48;color:#dbe2f4;border-color:#354163}
+html[data-theme=dark] .participant-dashboard .status-row button.selected{background:#4657ff;color:white}
+html[data-theme=dark] .participant-dashboard .period-toggle .selected{background:#192138;color:#e1e6f3}
+html[data-theme=dark] .participant-dashboard .access-banner h1,html[data-theme=dark] .participant-dashboard .access-banner p,html[data-theme=dark] .participant-dashboard .access-banner small,html[data-theme=dark] .participant-dashboard .summary-card h2,html[data-theme=dark] .participant-dashboard .summary-card b,html[data-theme=dark] .participant-dashboard .summary-card small{color:#17233c}
+html[data-theme=dark] .participant-dashboard progress,html[data-theme=dark] .participant-dashboard progress::-webkit-progress-bar{background:#27314e}
+html[data-theme=dark] .participant-dashboard .week-days span.done{background:#16a16b;color:white}
+html[data-theme=dark] .participant-dashboard .catalog-course-tags span{background:#26324c;color:#b9d4ff}
+html[data-theme=dark] .participant-dashboard .catalog-course-price{color:#9baaff}
+html[data-theme=dark] .participant-dashboard .community-panel article p{color:white}
+html[data-theme=dark] .participant-dashboard-sidebar{background:linear-gradient(#171e33,#142044);border-color:#303b5b;color:#dbe3f7}
+html[data-theme=dark] .participant-dashboard-sidebar .dashboard-profile{background:#202941;border-color:#334063;color:#e1e6f3}
+html[data-theme=dark] .participant-dashboard-sidebar .dashboard-profile small{color:#b1bdd5}
+html[data-theme=dark] .participant-dashboard-sidebar .profile-actions a,html[data-theme=dark] .participant-dashboard-sidebar .profile-actions button,html[data-theme=dark] .participant-dashboard-sidebar .profile-completion,html[data-theme=dark] .participant-dashboard-sidebar .collapsed-theme{background:#182139;border-color:#354165;color:#c7d5f5}
+html[data-theme=dark] .participant-dashboard-sidebar .sidebar-support{background:#172341;border-color:#344063}
+html[data-theme=dark] .participant-dashboard-sidebar .techverse-sidebar-link,html[data-theme=dark] .participant-dashboard-sidebar .techverse-sidebar-link svg{color:#d0daef}
+html[data-theme=dark] .techverse-sidebar-frame{background:#171e33;border-color:#303b5b}
+html[data-theme=dark] .techverse-main:has(.participant-dashboard){background:#101423}
+
+html[data-theme=dark] .participant-dashboard .dashboard-content p,html[data-theme=dark] .participant-dashboard .dashboard-content small{color:#b2bdd3}
+html[data-theme=dark] .learner-header button.notification-trigger{background:#192138;color:#e1e7f5;border-color:#354165}
+html[data-theme=dark] .participant-dashboard .dashboard-content .access-banner p,html[data-theme=dark] .participant-dashboard .dashboard-content .access-banner small,html[data-theme=dark] .participant-dashboard .dashboard-content .summary-card small{color:#17233c}
+html[data-theme=dark] .participant-dashboard .text-link,html[data-theme=dark] .participant-dashboard .catalog-course-category{color:#a4b3ff}
+html[data-theme=dark] .participant-dashboard .dashboard-content .community-panel article p{color:#fff}
+html[data-theme=dark] .participant-dashboard .participant-course-category{color:#b6c4df}
+html[data-theme=dark] .participant-dashboard .summary-card progress::-webkit-progress-bar{background:#fffdef}
+html[data-theme=dark] .participant-dashboard .access-badge{color:#243450}
+html[data-theme=dark] .participant-dashboard .dashboard-content .week-caption{color:#b2bdd3}
+
+/* Shared participant theme. Deliberately target surfaces, never images, hero
+   artwork, certificate designs, the branded footer, or quiz game backgrounds. */
+html[data-theme=dark] .participant-theme-scope {
+ --surface-white:#192138; --surface-gray-1:#192138; --surface-gray-2:#222d48;
+ --surface-gray-3:#303c60; --surface-sidebar:#171e33;
+ --outline-gray-1:#293550; --outline-gray-2:#303c60; --outline-gray-3:#405075;
+ --ink-gray-4:#97a5c0; --ink-gray-5:#afb9cf; --ink-gray-6:#bfcae0;
+ --ink-gray-7:#ccd5e8; --ink-gray-8:#dbe2f4; --ink-gray-9:#e1e6f3;
+ --ink-blue-6:#a4b3ff; color:#e1e6f3; background-color:#101423;
+}
+html[data-theme=dark] .participant-theme-scope :is(.techverse-main,#scrollContainer){background:#101423;color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope :is(.learning-space,.participant-certificates,.records,.course-overview,.enrolled-overview,.participant-lesson,.editorial-page,.blog-category,.category-header,.news-detail-page,.digital-hero){background-color:#101423;color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope :is(.learner-header,.panel,.performance-chart,.participant-course-card,.catalog-course-card,.certificate-card,.certificate-filters,.certificate-tools,.learning-empty,.records article,.records .empty,.overview-panel,.overview-benefits,.overview-tab-panel,.enrolled-panel,.enrolled-benefits,.lesson-main-panel,.lesson-right-panel,.lesson-material-section,.lesson-discussion-area,.category-featured,.category-card,.news-detail-body,.editorial-filters,.techverse-course-toolbar){background-color:#192138!important;border-color:#303c60!important;color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope :is(.learning-space,.participant-certificates,.records,.overview-panel,.overview-heading,.overview-introduction,.overview-recommendations,.enrolled-panel,.lesson-main-panel,.lesson-right-panel,.category-header,.category-main,.digital-copy,.news-updates,.news-detail-body) :is(h1,h2,h3,h4,strong,label){color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope :is(.learning-space,.participant-certificates,.records,.overview-panel,.overview-heading,.overview-introduction,.overview-recommendations,.enrolled-panel,.lesson-main-panel,.lesson-right-panel,.category-header,.category-main,.digital-copy,.news-updates,.news-detail-body,.participant-course-body,.catalog-course-body) :is(p,small,time){color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope :is(.participant-course-body,.catalog-course-body,.certificate-body,.featured-copy,.category-card>div){color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope :is(.participant-course-category,.catalog-course-category,.participant-course-price,.catalog-course-price,.overview-breadcrumb,.enrolled-breadcrumb,.news-back,.category-back){color:#a4b3ff}
+html[data-theme=dark] .participant-theme-scope :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,[contenteditable=true]){background-color:#192138;color:#e1e6f3;border-color:#405075}
+html[data-theme=dark] .participant-theme-scope :is(input,textarea)::placeholder{color:#97a5c0}
+html[data-theme=dark] .participant-theme-scope :is(.learning-filters,.certificate-tabs,.category-controls,.period-controls) button:not(.selected):not(.active){background:#222d48;color:#dbe2f4;border-color:#405075}
+html[data-theme=dark] .participant-theme-scope :is(.topic-badge,.participant-course-tags span,.catalog-course-tags span,.digital-tags button){background:#26324c;color:#c4d3ff}
+html[data-theme=dark] .participant-theme-scope :is(.lesson-main-panel,.enrolled-panel,.overview-panel) table{color:#e1e6f3;background:#192138}
+html[data-theme=dark] .participant-theme-scope :is(.lesson-main-panel,.enrolled-panel,.overview-panel) :is(td,th){border-color:#405075}
+html[data-theme=dark] .participant-theme-scope :is(.lesson-main-panel,.enrolled-panel,.overview-panel) td{background-color:#192138}
+html[data-theme=dark] .participant-theme-scope .performance-chart line{stroke:#303c60}
+html[data-theme=dark] .participant-theme-scope :is(.lesson-context,.enrolled-meta,.enrolled-metadata,.overview-metadata,.chart-labels,.chart-caption,.certificate-tools){color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope .guest-catalog{background:#101423;color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope .catalog-reference-introduction :is(h2,p){color:#dbe2f4}
+html[data-theme=dark] .participant-theme-scope :is(.participant-course-progress,.participant-lesson-summary,.chart-labels){color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope :is(.learning-progress,.learning-outline){background:#192138!important;border-color:#303c60!important;color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope .participant-lesson>.sticky{background:#192138;border-color:#303c60}
+html[data-theme=dark] .participant-theme-scope :is(.learning-progress,.learning-outline) :is(h2,.module-toggle,.module-information,.outline-step.complete){color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope :is(.learning-progress,.learning-outline) :is(p,small,.outline-step){color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope .learning-outline .outline-step.selected{background:#2b365e;color:#b7c3ff}
+html[data-theme=dark] .participant-theme-scope .learning-outline .outline-step.locked{background:#222a3d;color:#9ba7bd}
+html[data-theme=dark] .participant-theme-scope .learning-outline .outline-step.locked .outline-item-title{color:#9ba7bd}
+html[data-theme=dark] .participant-theme-scope .outline-filters button:not(.on){background:#222d48;color:#dbe2f4;border-color:#405075}
+html[data-theme=dark] .participant-theme-scope .lesson-main-panel :is(.prose,li,blockquote){color:#dbe2f4}
+html[data-theme=dark] .participant-theme-scope .learning-outline .outline-step:not(.locked):hover{background:#303c60}
+html[data-theme=dark] .participant-theme-scope :is(.participant-page-header,.enrolled-sidebar){background:#192138!important;border-color:#303c60!important;color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope :is(.enrolled-breadcrumb strong,.enrolled-metadata span){color:#ccd5e8}
+html[data-theme=dark] .participant-theme-scope .enrolled-metadata img{filter:grayscale(1) invert(1)}
+html[data-theme=dark] .participant-theme-scope .digital-art{mix-blend-mode:normal;filter:none}
+html[data-theme=dark] .participant-theme-scope .participant-dashboard .dashboard-section .summary-card{background:#192138;border:1px solid #303c60}
+html[data-theme=dark] .participant-theme-scope .participant-dashboard .dashboard-section .summary-card :is(h2,b,small){color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope :is(.certificate-empty,.certificate-search,.new-certificates-notice){background:#192138;color:#dbe2f4;border-color:#405075}
+html[data-theme=dark] .participant-theme-scope .certificate-art :is(small,strong,b,span){color:#37217e}
+html[data-theme=dark] .participant-theme-scope .achievement-banner :is(h1,p,small,strong){color:#17233c}
+html[data-theme=dark] .participant-theme-scope :is(.certificate-category,.certificate-community>p){color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope .certificate-community .discussion-card :is(h3,p){color:white}
+.participant-lesson .lab-practice-launch .launch-stage>header>strong{color:white}
+
+html[data-theme=dark] .participant-dashboard:has(#performance) .summary-card{background:#192138;border:1px solid #303c60;color:#e1e6f3}
+html[data-theme=dark] .participant-dashboard:has(#performance) .summary-card h2,
+html[data-theme=dark] .participant-dashboard:has(#performance) .summary-card b,
+html[data-theme=dark] .participant-dashboard:has(#performance) .summary-card small{color:#e1e6f3}
+
+html[data-theme=dark] .participant-theme-scope :is(.editorial-page,.blog-category,.news-detail-page,.participant-certificates){background:#101423!important;color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope .digital-hero{background:#101423!important}
+html[data-theme=dark] .participant-theme-scope .digital-copy>p{color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope .digital-art{mix-blend-mode:normal!important}
+html[data-theme=dark] .participant-theme-scope .blog-sections{color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope .blog-sections :is(.blog-type-section h2,.blog-side-card h3,.blog-bottom-grid h3){color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope .blog-sections :is(.blog-category-filter label,.blog-side-card small,.blog-bottom-grid small,.section-empty){color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope .blog-category-filter select{background:#192138;color:#e1e6f3;border-color:#405075}
+html[data-theme=dark] .participant-theme-scope :is(.category-header,.category-main){color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope .category-title p,
+html[data-theme=dark] .participant-theme-scope .category-eyebrow,
+html[data-theme=dark] .participant-theme-scope .featured-copy p,
+html[data-theme=dark] .participant-theme-scope .all-posts>p,
+html[data-theme=dark] .participant-theme-scope .category-controls label,
+html[data-theme=dark] .participant-theme-scope .category-card small{color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope .category-pagination button{background:#222d48;color:#dbe2f4;border-color:#405075}
+html[data-theme=dark] .participant-theme-scope .category-pagination button.active{background:var(--accent);border-color:var(--accent);color:white}
+html[data-theme=dark] .participant-theme-scope .category-pagination button:disabled{background:#192138;color:#7f8ba5}
+html[data-theme=dark] .participant-theme-scope .category-controls button.clear-promo-period{background:#222d48;color:#dbe2f4;border-color:#405075}
+html[data-theme=dark] .participant-theme-scope .news-card{background:#192138!important;border-color:#303c60!important;color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope .news-card-body :is(h3,p){color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope .news-date{color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope .promo-card:not(.promo-featured){background:#192138!important;border-color:#303c60!important;color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope .promo-card:not(.promo-featured) .promo-card-body time{color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope .news-detail-category{background:#26324c;color:#c4d3ff}
+html[data-theme=dark] .participant-theme-scope .news-detail-date{color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope .certificate-search{background:#192138;border-color:#405075;color:#afb9cf}
+html[data-theme=dark] .participant-theme-scope .certificate-search input{background:transparent;color:#e1e6f3}
+html[data-theme=dark] .participant-theme-scope .certificate-filters>label,
+html[data-theme=dark] .participant-theme-scope .certificate-tools label{color:#dbe2f4}
+html[data-theme=dark] .participant-theme-scope .certificate-tabs button,
+html[data-theme=dark] .participant-theme-scope .certificate-tools select,
+html[data-theme=dark] .participant-theme-scope .certificate-pagination button{background:#222d48;color:#dbe2f4;border-color:#405075}
+html[data-theme=dark] .participant-theme-scope .certificate-tabs button.selected{background:#3b55ff;border-color:#3b55ff;color:white}
+html[data-theme=dark] .participant-theme-scope .certificate-empty{background:#192138;border-color:#405075;color:#dbe2f4}
+html[data-theme=dark] .participant-theme-scope .certificate-empty a,
+html[data-theme=dark] .participant-theme-scope .certificate-empty button{color:#a4b3ff}
+html[data-theme=dark] .participant-theme-scope .certificate-read-error{color:#ffaaa5}
+html[data-theme=dark] .participant-theme-scope .achievement-copy :is(h1,p,small),
+html[data-theme=dark] .participant-theme-scope .achievement-badge{color:#1f2853!important}
+
+/* Shared page canvas; preserve image backgrounds and editorial pages. */
+.participant-page-background { background: #f6f7fc !important; }
+.participant-page-background > :not(.learner-header) { flex-shrink: 0; background-color: #f6f7fc !important; }
+html[data-theme=dark] .participant-page-background { background: #101423 !important; }
+html[data-theme=dark] .participant-page-background > :not(.learner-header) { background-color: #101423 !important; }

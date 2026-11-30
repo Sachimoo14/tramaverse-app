@@ -14,16 +14,22 @@ no_cache = 1
 
 
 def get_context():
+	from lms.lms.portals import redirect_legacy_admin
+	redirect_legacy_admin(frappe.form_dict.get("app_path"))
 	context = frappe._dict()
 	context.boot = get_boot()
 	frappe.db.commit()
 
 	app_path = frappe.form_dict.get("app_path")
+	from lms.lms.cms import website_redirect
+	website_redirect("/lms/" + str(app_path or "").strip("/"))
 	favicon = frappe.db.get_single_value("Website Settings", "favicon") or "/assets/lms/frontend/favicon.png"
+	from lms.lms.cms import get_page, fields_for
+	favicon = fields_for(get_page('global'),'branding').get('favicon') or favicon
 	title = frappe.db.get_single_value("Website Settings", "app_name") or "Frappe Learning"
 
 	context.meta = get_meta(app_path, title, favicon)
-	context.title = title
+	context.title = context.meta.get('title') or title
 	context.favicon = favicon
 
 	capture("active_site", "lms")
@@ -36,6 +42,7 @@ def get_boot():
 			"frappe_version": frappe.__version__,
 			"read_only_mode": frappe.flags.read_only,
 			"csrf_token": frappe.sessions.get_csrf_token(),
+			"session_user": frappe.session.user,
 			"site_name": frappe.local.site,
 			"lms_path": get_lms_path(),
 			"lang": get_user_lang(),
@@ -77,6 +84,18 @@ def get_meta(app_path, title, favicon):
 		meta["image"] = image or favicon
 
 	meta["keywords"] = f"{meta.get('keywords')}, {keywords}"
+	from lms.lms.cms import get_page, fields_for
+	page = "courses" if app_path == "courses" and frappe.form_dict.get("catalog") == "1" else "home" if app_path in (None, "", "courses") else "roadmap" if app_path == "roadmap" else "blog" if app_path == "news-events" else None
+	if page:
+		seo = {**fields_for(get_page("global"), "seo"), **{k:v for k,v in get_page(page).get("seo", {}).items() if v}}
+		for key, source in (("title", "title"), ("description", "description"), ("image", "og_image"), ("link", "canonical")):
+			if seo.get(source):
+				meta[key] = seo[source]
+		meta['noindex'] = bool(seo.get('noindex'))
+	if app_path and app_path.startswith('news-events/') and not app_path.startswith('news-events/category/'):
+		post = frappe.db.get_value('LMS News Event', {'name': app_path.split('/',1)[1], 'published':1, 'published_on':['<=',frappe.utils.getdate()]}, ['title','summary','image','seo_title','seo_description','tags'], as_dict=True)
+		if post:
+			meta.update({'title':post.seo_title or post.title,'description':post.seo_description or post.summary,'image':post.image or favicon,'keywords':post.tags or '', 'link':get_lms_route(app_path)})
 
 	if not meta:
 		meta = {

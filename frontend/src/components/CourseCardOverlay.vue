@@ -1,15 +1,17 @@
 <template>
-	<div class="border-2 rounded-md min-w-80 max-w-sm">
+	<div :class="actionOnly ? 'overview-course-action' : 'border-2 rounded-md min-w-80 max-w-sm'">
 		<VideoPreview
+			v-if="!actionOnly"
 			:video-link="course.data?.video_link"
 			:fallback-image="course.data?.image"
 		/>
-		<div class="p-5">
-			<div class="text-3xl-semibold text-ink-gray-9 mb-4">
+		<div :class="actionOnly ? '' : 'p-5'">
+			<div v-if="!actionOnly" class="text-3xl-semibold text-ink-gray-9 mb-4">
 				{{ priceLabel }}
 			</div>
 			<div v-if="!readOnlyMode">
-				<div v-if="course.data?.membership" class="space-y-2 mb-8">
+				<a v-if="actionOnly && !user.data" :href="loginLink" class="overview-login-action">{{ course.data?.paid_course ? 'Order' : 'Mulai Belajar Gratis' }}</a>
+				<div v-else-if="course.data?.membership" class="space-y-2 mb-8">
 					<router-link
 						:to="{
 							name: 'Lesson',
@@ -29,14 +31,14 @@
 								<span class="lucide-book-text size-4" />
 							</template>
 							<span>
-								{{ __('Continue Learning') }}
+								{{ actionOnly ? 'Mulai Belajar' : __('Continue Learning') }}
 							</span>
 						</Button>
 					</router-link>
-					<CertificationLinks :courseName="course.data.name" class="w-full" />
+					<CertificationLinks v-if="course.data?.membership" :courseName="course.data.name" class="w-full" />
 				</div>
 				<router-link
-					v-else-if="course.data?.paid_course && !isAdmin"
+					v-else-if="course.data?.paid_course && (actionOnly || !isAdmin)"
 					:to="{
 						name: 'Billing',
 						params: {
@@ -50,7 +52,7 @@
 							<span class="lucide-credit-card size-4" />
 						</template>
 						<span>
-							{{ __('Buy this course') }}
+							{{ actionOnly ? 'Order' : __('Buy this course') }}
 						</span>
 					</Button>
 				</router-link>
@@ -73,7 +75,7 @@
 						<span class="lucide-book-text size-4" />
 					</template>
 					<span>
-						{{ __('Enroll Now') }}
+						{{ actionOnly ? 'Mulai Belajar' : __('Enroll Now') }}
 					</span>
 				</Button>
 				<Button
@@ -89,7 +91,7 @@
 					{{ __('Get Certificate') }}
 				</Button>
 			</div>
-			<section v-if="hasCourseStats" class="space-y-3">
+			<section v-if="!actionOnly && hasCourseStats" class="space-y-3">
 				<div class="text-base text-ink-gray-9 mb-1">
 					{{ __('This course includes:') }}
 				</div>
@@ -149,6 +151,7 @@ import { useRouter } from 'vue-router'
 import CertificationLinks from '@/components/CertificationLinks.vue'
 import VideoPreview from '@/components/VideoPreview.vue'
 import { useTelemetry } from 'frappe-ui/frappe'
+import { getLmsRoute } from '@/utils/basePath'
 import type {
 	CourseDetails,
 	CourseInstructorInfo,
@@ -165,9 +168,11 @@ const { capture } = useTelemetry()
 const props = withDefaults(
 	defineProps<{
 		course: Resource<CourseDetails | null>
+		actionOnly?: boolean
 	}>(),
-	{}
+	{ actionOnly: false }
 )
+const loginLink = computed(() => `${getLmsRoute('courses')}?login=1&redirect-to=${encodeURIComponent(window.location.pathname)}`)
 
 function enrollStudent() {
 	if (!user.data) {
@@ -275,3 +280,11 @@ const isAdmin = computed<boolean>(() => {
 	return Boolean(user.data?.is_moderator) || is_instructor()
 })
 </script>
+<style scoped>
+.overview-course-action{width:100%;min-width:0}
+.overview-course-action :deep(.mb-8){margin-bottom:0}
+.overview-course-action :deep(button),.overview-login-action{display:flex;align-items:center;justify-content:center;width:100%;height:auto;min-height:42px;padding:10px 18px;background:#355bfb;color:white;border-radius:12px;font-size:12px;font-weight:600;line-height:21.7px;box-shadow:0 8px 20px -8px #2059a499;transition:background-color .16s}
+.overview-course-action :deep(button:hover),.overview-login-action:hover{background:#34c759}
+.overview-course-action :deep(.lucide-credit-card),.overview-course-action :deep(.lucide-book-text){display:none}
+.overview-login-action:focus-visible{outline:3px solid #34c759;outline-offset:3px}
+</style>

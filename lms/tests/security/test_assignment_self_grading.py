@@ -50,6 +50,9 @@ class TestAssignmentSelfGrading(BaseTestUtils, FrappeAPITestCase):
 
 	def test_evaluator_can_grade_submission(self):
 		name = self._make_submission(self.student.email)
+		# The modular policy scopes evaluators to assigned courses/submissions.
+		from lms.lms.access import store
+		store('access/user/'+self.evaluator.email, {'assignments':{'resources':[name]}})
 		frappe.session.user = self.evaluator.email
 		try:
 			doc = frappe.get_doc("LMS Assignment Submission", name)
@@ -58,3 +61,14 @@ class TestAssignmentSelfGrading(BaseTestUtils, FrappeAPITestCase):
 		finally:
 			frappe.session.user = "Administrator"
 		self.assertEqual(frappe.db.get_value("LMS Assignment Submission", name, "status"), "Pass")
+
+	def test_unassigned_evaluator_cannot_grade_submission(self):
+		name = self._make_submission(self.student.email)
+		frappe.set_user(self.evaluator.email)
+		try:
+			with self.assertRaises(frappe.PermissionError):
+				doc=frappe.get_doc('LMS Assignment Submission',name)
+				doc.status='Pass'
+				doc.save()
+		finally:
+			frappe.set_user('Administrator')

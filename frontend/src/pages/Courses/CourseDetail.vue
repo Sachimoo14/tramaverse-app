@@ -1,9 +1,10 @@
 <template>
-	<div class="flex h-full flex-col">
-		<LayoutHeader :isLoading="!course.data">
+	<div class="flex flex-col" :class="isAdmin ? 'h-full' : 'min-h-full shrink-0'">
+		<HomeTopNav v-if="!session.isLoggedIn" catalog />
+		<LayoutHeader v-else class="participant-page-header" :isLoading="!course.data">
 			<template #left-header>
 				<Breadcrumbs class="h-7" :items="breadcrumbs" />
-				<Badge v-if="course.data?.published" theme="green">
+				<Badge v-if="isAdmin && course.data?.published" theme="green">
 					{{ __('Published') }}
 				</Badge>
 			</template>
@@ -82,7 +83,7 @@
 					{{ __('Enroll') }}
 				</Button>
 				<Button
-					v-if="user.data?.is_moderator"
+					v-if="user.data?.is_moderator && isAdmin"
 					:variant="course.data?.published ? 'outline' : 'solid'"
 					:theme="course.data?.published ? 'red' : 'gray'"
 					:loading="publishToggle.loading"
@@ -94,7 +95,7 @@
 		</LayoutHeader>
 		<LessonHelp v-model="showLessonHelp" />
 
-		<div v-if="!isAdmin" class="flex-1 min-h-0">
+		<div v-if="!isAdmin" class="flex-none min-w-0">
 			<CourseOverview v-if="course.data" :course="course" />
 			<SkeletonLoader v-else variant="course-page" />
 		</div>
@@ -146,7 +147,7 @@
 	</div>
 </template>
 <script setup lang="ts">
-import { computed, inject, markRaw, onMounted, ref, watch } from 'vue'
+import { computed, inject, markRaw, nextTick, onMounted, ref, watch } from 'vue'
 import type { ComputedRef, Ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import type { RouteLocationNormalizedLoadedGeneric, Router } from 'vue-router'
@@ -164,6 +165,7 @@ import {
 import { sessionStore } from '@/stores/session'
 import LayoutHeader from '@/components/Layouts/LayoutHeader.vue'
 import CourseOverview from '@/pages/Courses/CourseOverview.vue'
+import HomeTopNav from '@/components/Home/HomeTopNav.vue'
 import SkeletonLoader from '@/components/SkeletonLoader.vue'
 import CourseDashboard from '@/pages/Courses/CourseDashboard.vue'
 import CourseEditor from '@/pages/Courses/CourseEditor.vue'
@@ -185,6 +187,7 @@ interface TabDef {
 }
 
 const { brand } = sessionStore() as { brand: Brand }
+const session = sessionStore()
 const router: Router = useRouter()
 const route: RouteLocationNormalizedLoadedGeneric = useRoute()
 const user = inject<SessionUser>('$user')!
@@ -329,13 +332,18 @@ const tabs = ref<TabDef[]>([
 
 watch(
 	() => props.courseName,
-	() => {
+	async () => {
 		course.reload()
+		await nextTick()
+		document.querySelectorAll('.techverse-main, #scrollContainer').forEach((container) => {
+			container.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+		})
+		window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
 	}
 )
 
 watch(course, () => {
-	if (!isAdmin.value && !course.data?.published && !course.data?.upcoming) {
+	if (!isAdmin.value && !(route.query.preview === '1' && (user.data?.is_system_manager || user.data?.is_admin_preview)) && !course.data?.published && !course.data?.upcoming) {
 		router.push({
 			name: 'Courses',
 		})
@@ -353,6 +361,7 @@ const isInstructor = (): boolean => {
 }
 
 const isAdmin = computed<boolean>(() => {
+	if (route.query.preview === '1') return false
 	return Boolean(user.data?.is_moderator) || isInstructor()
 })
 
@@ -360,7 +369,7 @@ const breadcrumbs = computed(() => {
 	const crumbs: {
 		label: string
 		route: { name: string; params?: Record<string, string> }
-	}[] = [{ label: __('Courses'), route: { name: 'Courses' } }]
+	}[] = [{ label: 'Other Course', route: { name: 'Courses' } }]
 	if (course.data) {
 		crumbs.push({
 			label: course.data.title,

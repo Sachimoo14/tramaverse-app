@@ -27,6 +27,7 @@ export const notifications = createListResource({
 	doctype: 'Notification Log',
 	url: 'lms.lms.api.get_notifications',
 	filters: {},
+	pageLength: 50,
 	auto: false,
 	cache: 'LMS Notifications',
 })

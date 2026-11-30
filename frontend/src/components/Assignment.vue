@@ -370,6 +370,7 @@ const updateSubmission = () => {
 				isDirty.value = false
 				isSubmitting.value = false
 				toast.success(__('Changes saved successfully'))
+				if(window.parent!==window)window.parent.postMessage({type:'tramaverse:learning-updated'},window.location.origin)
 			},
 			onError(err) {
 				isSubmitting.value = false
@@ -386,6 +387,7 @@ const saveSubmission = (file) => {
 }
 
 const markLessonProgress = () => {
+	if(window.parent!==window)window.parent.postMessage({type:'tramaverse:learning-updated'},window.location.origin)
 	let pathname = window.location.pathname.split('/')
 	if (!pathname.includes('courses'))
 		pathname = window.parent.location.pathname.split('/')

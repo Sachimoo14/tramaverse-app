@@ -1,0 +1,458 @@
+/* Figma Styles of your File */
+:root {
+  /* Colors */
+  --athens-gray: #f9fafb;
+  --bali-hai: #8a97ab;
+  --big-stone: #0f1b33;
+  --boulder: #757575;
+  --boulder: #767676;
+  --catskill-white: #e4eaf3;
+  --cloud-burst: #1f2853;
+  --comet: #5a5d77;
+  --curious-blue: #30abdc;
+  --dodger-blue: #355bfb;
+  --eastern-blue: #1b8fc0;
+  --foam: #e0f4fc;
+  --fun-blue: #1871ae;
+  --genoa: #12805c;
+  --gigas: #4436a2;
+  --humming-bird: #e3f1fb;
+  --link-water: #e1ebf8;
+  --link-water: #e6eef9;
+  --comet: #5b6b85;
+  --lynch: #6b7a95;
+  --matisse: #2059a4;
+  --mirage: #1b202b;
+  --perano: #becff4;
+  --pickled-bluewood: #33435f;
+  --selago: #f4f8fd;
+  --selago: #e1edfb;
+  --selago: #eef1fd;
+  --snuff: #dee0f1;
+  --spindle: #c9d8ee;
+  --whisper: #fdfdfe;
+  --white: #ffffff;
+  --white: transparent;
+  --white-02: rgba(255, 255, 255, 0);
+  --white-18: rgba(255, 255, 255, 0.18);
+  --white-20: rgba(255, 255, 255, 0.2);
+  --white-60: rgba(255, 255, 255, 0.6);
+  --white-athens-gray: linear-gradient(to left, #f9fafb, #f9fafb),
+    linear-gradient(to left, #ffffff, #ffffff);
+  --white-lilac: #e8e5f7;
+  --linear: linear-gradient(
+    -83.92deg,
+    rgba(32, 89, 164, 1) 0%,
+    rgba(24, 113, 174, 1) 47.999998927116394%,
+    rgba(48, 171, 220, 1) 100%
+  );
+  --gradasi-ungu: linear-gradient(
+    109.1deg,
+    rgba(32, 89, 164, 1) 0%,
+    rgba(68, 54, 162, 1) 100%
+  );
+  --gradasi-biru: linear-gradient(
+    96.08deg,
+    rgba(32, 89, 164, 1) 0%,
+    rgba(24, 113, 174, 1) 47.999998927116394%,
+    rgba(48, 171, 220, 1) 100%
+  );
+  --biruu: radial-gradient(
+    closest-side,
+    rgba(48, 171, 220, 1) 0%,
+    rgba(5, 153, 255, 1) 47.999998927116394%,
+    rgba(89, 208, 255, 1) 100%
+  );
+  --gradien-biru-muda: linear-gradient(
+    90deg,
+    rgba(137, 247, 254, 1) 0%,
+    rgba(102, 166, 255, 1) 100%
+  );
+  --bblue: linear-gradient(
+    180deg,
+    rgba(89, 205, 235, 1) 0%,
+    rgba(198, 246, 250, 1) 100%
+  );
+  --bingu: linear-gradient(
+    0deg,
+    rgba(165, 238, 255, 1) 0%,
+    rgba(160, 177, 247, 1) 100%
+  );
+  --putih-ungu: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(240, 236, 255, 1) 100%
+  );
+  --sidebar: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(218, 238, 255, 1) 100%
+  );
+  --top: linear-gradient(
+    -41.09deg,
+    rgba(94, 30, 162, 1) 0%,
+    rgba(70, 105, 193, 1) 54.170048236846924%,
+    rgba(55, 149, 211, 1) 72.19443917274475%,
+    rgba(48, 171, 220, 1) 100%
+  );
+
+  /* Fonts */
+  --plus-regular-font-family: PlaypenSansHebrew-Regular, sans-serif;
+  --plus-regular-font-size: 10px;
+  --plus-regular-line-height: 17.83px;
+  --plus-regular-font-weight: 400;
+  --plus-regular-font-style: normal;
+  --plus-semibold-font-family: PlusJakartaSans-SemiBold, sans-serif;
+  --plus-semibold-font-size: 14px;
+  --plus-semibold-line-height: 17.83px;
+  --plus-semibold-font-weight: 600;
+  --plus-semibold-font-style: normal;
+  --semibold-font-family: Poppins-SemiBold, sans-serif;
+  --semibold-font-size: 10px;
+  --semibold-line-height: 21.7px;
+  --semibold-font-weight: 600;
+  --semibold-font-style: normal;
+  --poppins-bold-font-family: Poppins-Bold, sans-serif;
+  --poppins-bold-font-size: 11px;
+  --poppins-bold-line-height: 17px;
+  --poppins-bold-font-weight: 700;
+  --poppins-bold-font-style: normal;
+  --poppins-bold-font-family: Poppins-Bold, sans-serif;
+  --poppins-bold-font-size: 13px;
+  --poppins-bold-line-height: 20.15px;
+  --poppins-bold-font-weight: 700;
+  --poppins-bold-font-style: normal;
+  --poppins-bold-font-family: Poppins-Bold, sans-serif;
+  --poppins-bold-font-size: 14px;
+  --poppins-bold-line-height: 21.7px;
+  --poppins-bold-font-weight: 700;
+  --poppins-bold-font-style: normal;
+  --poppins-bold-font-family: Poppins-Bold, sans-serif;
+  --poppins-bold-font-size: 16px;
+  --poppins-bold-line-height: 24.8px;
+  --poppins-bold-font-weight: 700;
+  --poppins-bold-font-style: normal;
+  --poppins-bold-font-family: Poppins-Bold, sans-serif;
+  --poppins-bold-font-size: 18px;
+  --poppins-bold-line-height: 27.9px;
+  --poppins-bold-font-weight: 700;
+  --poppins-bold-font-style: normal;
+  --poppins-bold-font-family: Poppins-Bold, sans-serif;
+  --poppins-bold-font-size: 20px;
+  --poppins-bold-line-height: 31px;
+  --poppins-bold-font-weight: 700;
+  --poppins-bold-font-style: normal;
+  --poppins-bold-font-family: Poppins-Bold, sans-serif;
+  --poppins-bold-font-size: 15px;
+  --poppins-bold-line-height: 23.25px;
+  --poppins-bold-font-weight: 700;
+  --poppins-bold-font-style: normal;
+  --poppins-bold-font-family: Poppins-Bold, sans-serif;
+  --poppins-bold-font-size: 32px;
+  --poppins-bold-line-height: 32.5px;
+  --poppins-bold-font-weight: 700;
+  --poppins-bold-font-style: normal;
+  --poppins-medium-font-family: Poppins-Medium, sans-serif;
+  --poppins-medium-font-size: 11px;
+  --poppins-medium-line-height: 17px;
+  --poppins-medium-font-weight: 500;
+  --poppins-medium-font-style: normal;
+  --poppins-medium-font-family: Poppins-Medium, sans-serif;
+  --poppins-medium-font-size: 12px;
+  --poppins-medium-line-height: 18.6px;
+  --poppins-medium-font-weight: 500;
+  --poppins-medium-font-style: normal;
+  --poppins-medium-font-family: Poppins-Medium, sans-serif;
+  --poppins-medium-font-size: 12.5px;
+  --poppins-medium-line-height: 19.38px;
+  --poppins-medium-font-weight: 500;
+  --poppins-medium-font-style: normal;
+  --poppins-bold-font-family: Poppins-Bold, sans-serif;
+  --poppins-bold-font-size: 30px;
+  --poppins-bold-line-height: 39px;
+  --poppins-bold-font-weight: 700;
+  --poppins-bold-font-style: normal;
+  --poppins-medium-font-family: Poppins-Medium, sans-serif;
+  --poppins-medium-font-size: 14px;
+  --poppins-medium-line-height: 21.7px;
+  --poppins-medium-font-weight: 500;
+  --poppins-medium-font-style: normal;
+  --poppins-regular-font-family: Poppins-Regular, sans-serif;
+  --poppins-regular-font-size: 11.5px;
+  --poppins-regular-line-height: 17.83px;
+  --poppins-regular-font-weight: 400;
+  --poppins-regular-font-style: normal;
+  --poppins-regular-font-family: Poppins-Regular, sans-serif;
+  --poppins-regular-font-size: 12px;
+  --poppins-regular-line-height: 19.38px;
+  --poppins-regular-font-weight: 400;
+  --poppins-regular-font-style: normal;
+  --poppins-regular-font-family: Poppins-Regular, sans-serif;
+  --poppins-regular-font-size: 13px;
+  --poppins-regular-line-height: 18.6px;
+  --poppins-regular-font-weight: 400;
+  --poppins-regular-font-style: normal;
+  --poppins-regular-font-family: Poppins-Regular, sans-serif;
+  --poppins-regular-font-size: 13px;
+  --poppins-regular-line-height: 20.15px;
+  --poppins-regular-font-weight: 400;
+  --poppins-regular-font-style: normal;
+  --poppins-semibold-font-family: Poppins-SemiBold, sans-serif;
+  --poppins-semibold-font-size: 12px;
+  --poppins-semibold-line-height: 21.7px;
+  --poppins-semibold-font-weight: 600;
+  --poppins-semibold-font-style: normal;
+  --poppins-regular-strikethrough-font-family: Poppins-Regular, sans-serif;
+  --poppins-regular-strikethrough-font-size: 12px;
+  --poppins-regular-strikethrough-line-height: 18.6px;
+  --poppins-regular-strikethrough-font-weight: 400;
+  --poppins-regular-strikethrough-font-style: normal;
+  --poppins-semibold-font-family: Poppins-SemiBold, sans-serif;
+  --poppins-semibold-font-size: 10px;
+  --poppins-semibold-line-height: 17px;
+  --poppins-semibold-font-weight: 600;
+  --poppins-semibold-font-style: normal;
+  --poppins-semibold-font-family: Poppins-SemiBold, sans-serif;
+  --poppins-semibold-font-size: 11.5px;
+  --poppins-semibold-line-height: 17.83px;
+  --poppins-semibold-font-weight: 600;
+  --poppins-semibold-font-style: normal;
+  --poppins-regular-font-family: Poppins-Regular, sans-serif;
+  --poppins-regular-font-size: 14px;
+  --poppins-regular-line-height: 21.7px;
+  --poppins-regular-font-weight: 400;
+  --poppins-regular-font-style: normal;
+  --poppins-semibold-font-family: Poppins-SemiBold, sans-serif;
+  --poppins-semibold-font-size: 12.5px;
+  --poppins-semibold-line-height: 19.38px;
+  --poppins-semibold-font-weight: 600;
+  --poppins-semibold-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 12px;
+  --inter-bold-wght-600-line-height: 18.6px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 13px;
+  --inter-bold-wght-600-line-height: 20.15px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 15px;
+  --inter-bold-wght-600-line-height: 23.25px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-regular-wght-500-font-family: Inter-Medium, sans-serif;
+  --inter-regular-wght-500-font-size: 15px;
+  --inter-regular-wght-500-line-height: 23.25px;
+  --inter-regular-wght-500-font-weight: 500;
+  --inter-regular-wght-500-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 13px;
+  --inter-bold-wght-600-line-height: 20.15px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 14px;
+  --inter-bold-wght-600-line-height: 21.7px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 15px;
+  --inter-bold-wght-600-line-height: 23.25px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-regular-wght-500-font-family: Inter-Medium, sans-serif;
+  --inter-regular-wght-500-font-size: 15px;
+  --inter-regular-wght-500-line-height: 23.25px;
+  --inter-regular-wght-500-font-weight: 500;
+  --inter-regular-wght-500-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 13px;
+  --inter-bold-wght-600-line-height: 20.15px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 14px;
+  --inter-bold-wght-600-line-height: 21.7px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 15px;
+  --inter-bold-wght-600-line-height: 23.25px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-regular-wght-500-font-family: Inter-Medium, sans-serif;
+  --inter-regular-wght-500-font-size: 15px;
+  --inter-regular-wght-500-line-height: 23.25px;
+  --inter-regular-wght-500-font-weight: 500;
+  --inter-regular-wght-500-font-style: normal;
+  --inter-bold-font-family: Inter-Bold, sans-serif;
+  --inter-bold-font-size: 22px;
+  --inter-bold-line-height: 34.1px;
+  --inter-bold-font-weight: 700;
+  --inter-bold-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 13px;
+  --inter-bold-wght-600-line-height: 20.15px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 14px;
+  --inter-bold-wght-600-line-height: 21.7px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 15px;
+  --inter-bold-wght-600-line-height: 23.25px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-regular-font-family: Inter-Regular, sans-serif;
+  --inter-regular-font-size: 10px;
+  --inter-regular-line-height: 15.5px;
+  --inter-regular-font-weight: 400;
+  --inter-regular-font-style: normal;
+  --inter-regular-font-family: Inter-Regular, sans-serif;
+  --inter-regular-font-size: 12px;
+  --inter-regular-line-height: 18.6px;
+  --inter-regular-font-weight: 400;
+  --inter-regular-font-style: normal;
+  --inter-regular-font-family: Inter-Regular, sans-serif;
+  --inter-regular-font-size: 24px;
+  --inter-regular-line-height: 37.2px;
+  --inter-regular-font-weight: 400;
+  --inter-regular-font-style: normal;
+  --inter-regular-wght-500-font-family: Inter-Medium, sans-serif;
+  --inter-regular-wght-500-font-size: 15px;
+  --inter-regular-wght-500-line-height: 23.25px;
+  --inter-regular-wght-500-font-weight: 500;
+  --inter-regular-wght-500-font-style: normal;
+  --inter-semi-bold-font-family: Inter-SemiBold, sans-serif;
+  --inter-semi-bold-font-size: 12px;
+  --inter-semi-bold-line-height: 18.6px;
+  --inter-semi-bold-font-weight: 600;
+  --inter-semi-bold-font-style: normal;
+  --inter-bold-font-family: Inter-Bold, sans-serif;
+  --inter-bold-font-size: 13px;
+  --inter-bold-line-height: 20.15px;
+  --inter-bold-font-weight: 700;
+  --inter-bold-font-style: normal;
+  --inter-bold-font-family: Inter-Bold, sans-serif;
+  --inter-bold-font-size: 14px;
+  --inter-bold-line-height: 21.7px;
+  --inter-bold-font-weight: 700;
+  --inter-bold-font-style: normal;
+  --inter-bold-font-family: Inter-Bold, sans-serif;
+  --inter-bold-font-size: 15px;
+  --inter-bold-line-height: 23.25px;
+  --inter-bold-font-weight: 700;
+  --inter-bold-font-style: normal;
+  --inter-bold-font-family: Inter-Bold, sans-serif;
+  --inter-bold-font-size: 16px;
+  --inter-bold-line-height: 24.8px;
+  --inter-bold-font-weight: 700;
+  --inter-bold-font-style: normal;
+  --inter-bold-font-family: Inter-Bold, sans-serif;
+  --inter-bold-font-size: 17px;
+  --inter-bold-line-height: 26.35px;
+  --inter-bold-font-weight: 700;
+  --inter-bold-font-style: normal;
+  --inter-bold-font-family: Inter-Bold, sans-serif;
+  --inter-bold-font-size: 18px;
+  --inter-bold-line-height: 27.9px;
+  --inter-bold-font-weight: 700;
+  --inter-bold-font-style: normal;
+  --inter-bold-font-family: Inter-Bold, sans-serif;
+  --inter-bold-font-size: 20px;
+  --inter-bold-line-height: 22px;
+  --inter-bold-font-weight: 700;
+  --inter-bold-font-style: normal;
+  --inter-bold-font-family: Inter-Bold, sans-serif;
+  --inter-bold-font-size: 64px;
+  --inter-bold-line-height: 95px;
+  --inter-bold-font-weight: 700;
+  --inter-bold-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 13px;
+  --inter-bold-wght-600-line-height: 20.15px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-bold-wght-600-font-family: Inter-SemiBold, sans-serif;
+  --inter-bold-wght-600-font-size: 15px;
+  --inter-bold-wght-600-line-height: 23.25px;
+  --inter-bold-wght-600-font-weight: 600;
+  --inter-bold-wght-600-font-style: normal;
+  --inter-regular-font-family: Inter-Regular, sans-serif;
+  --inter-regular-font-size: 13px;
+  --inter-regular-line-height: 20.15px;
+  --inter-regular-font-weight: 400;
+  --inter-regular-font-style: normal;
+  --inter-regular-font-family: Inter-Regular, sans-serif;
+  --inter-regular-font-size: 14px;
+  --inter-regular-line-height: 21.7px;
+  --inter-regular-font-weight: 400;
+  --inter-regular-font-style: normal;
+  --inter-regular-font-family: Inter-Regular, sans-serif;
+  --inter-regular-font-size: 15px;
+  --inter-regular-line-height: 23.25px;
+  --inter-regular-font-weight: 400;
+  --inter-regular-font-style: normal;
+  --inter-regular-wght-500-font-family: Inter-Medium, sans-serif;
+  --inter-regular-wght-500-font-size: 15px;
+  --inter-regular-wght-500-line-height: 23.25px;
+  --inter-regular-wght-500-font-weight: 500;
+  --inter-regular-wght-500-font-style: normal;
+
+  /* Effects */
+}
+/* Figma Color Variables of your File */
+:root,
+[data-htmltodesign-mode="mode-1"] {
+  /* mode-1 */
+  --color-white-solid: #ffffff;
+  --color-grey-98: #f6faff;
+  --color-grey-92: #e4eaf3;
+  --color-grey-97: #f4f8fd;
+  --color-azure-38: #2059a4;
+  --color-azure-53: #30abdc;
+  --color-white-02: rgba(255, 255, 255, 0);
+  --color-azure-13: #0f1b33;
+  --color-azure-44: #5b6b85;
+  --color-azure-50: #6b7a95;
+  --color-azure-39: #1871ae;
+  --color-azure-29: #33435f;
+  --color-grey-94: #e4effd;
+  --color-grey-94-2: #e3f1fb;
+  --color-grey-93: #e8e5f7;
+  --color-blue-42: #4436a2;
+  --color-grey-93-2: #e0f4fc;
+  --color-azure-43: #1b8fc0;
+  --color-grey-93-3: #e1ebf8;
+  --color-grey-94-3: #e6eef9;
+  --color-white-22: rgba(255, 255, 255, 0.22);
+  --color-white-0: rgba(255, 255, 255, 0);
+  --color-white-18: rgba(255, 255, 255, 0.18);
+  --color-white-60: rgba(255, 255, 255, 0.6);
+  --color-grey-93-4: #e1edfb;
+  --color-spring-green-29: #12805c;
+  --color-azure-86: #c9d8ee;
+  --color-azure-61: #8a97ab;
+  --color-grey-98-2: #f9fafb;
+  --color-grey-96: #eef1fd;
+  --color-grey-91: #dee0f1;
+  --color-blue-63: #684df6;
+  --color-blue-60: #355bfb;
+  --color-blue-22: #1f2853;
+  --color-azure-85: #becff4;
+  --color-blue-41: #5a5d77;
+  --color-grey-99: #fdfdfe;
+  --color-azure-14: #1b202b;
+  --color-blue-51: #4155c2;
+  --color-blue-60-2: #7888b8;
+  --color-white-20: rgba(255, 255, 255, 0.2);
+  --color-grey-46: #757575;
+  --color-grey-46-2: #767676;
+  --color: #30abdc;
+  --biru-muda: #30abdc;
+  --unguu: var(--color-blue-63);
+}

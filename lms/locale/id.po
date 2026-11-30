@@ -155,7 +155,7 @@ msgstr "Nama Akun"
 
 #: frontend/src/pages/ProfileAbout.vue:34
 msgid "Achievements"
-msgstr ""
+msgstr "Pencapaian"
 
 #: frontend/src/components/Settings/GoogleMeetAccountForm.vue:19
 msgid "Activate this Google Meet account for scheduling meetings."
@@ -578,7 +578,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:416
 msgid "Are you sure you want to submit the quiz?"
-msgstr ""
+msgstr "Yakin ingin mengirim kuis ini?"
 
 #: frontend/src/pages/Batches/components/BatchDashboard.vue:11
 msgid "As a part of this batch's curriculum you will have to complete the following courses and assessments."
@@ -586,7 +586,7 @@ msgstr ""
 
 #: frontend/src/pages/Lesson.vue:283
 msgid "Ask a question to get help from the community."
-msgstr ""
+msgstr "Ajukan pertanyaan untuk mendapat bantuan dari komunitas."
 
 #. Label of the assessment_tab (Tab Break) field in DocType 'LMS Batch'
 #. Label of the assessment (Table) field in DocType 'LMS Batch'
@@ -622,7 +622,7 @@ msgstr ""
 #: lms/lms/doctype/lms_settings/lms_settings.json
 #: lms/templates/assessments.html:3
 msgid "Assessments"
-msgstr ""
+msgstr "Penilaian"
 
 #: lms/lms/doctype/lms_badge/lms_badge.js:48
 msgid "Assign"
@@ -692,7 +692,7 @@ msgstr ""
 
 #: frontend/src/components/Assignment.vue:326
 msgid "Assignment submitted successfully"
-msgstr ""
+msgstr "Tugas berhasil dikirim"
 
 #: frontend/src/components/Modals/AssignmentForm.vue:167
 msgid "Assignment updated successfully"
@@ -728,7 +728,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:442
 msgid "Attempted Questions"
-msgstr ""
+msgstr "Soal yang dijawab"
 
 #: frontend/src/components/Modals/LiveClassAttendance.vue:4
 msgid "Attendance for Class - {0}"
@@ -798,7 +798,7 @@ msgstr "Kembali"
 
 #: frontend/src/pages/Lesson.vue:154 frontend/src/pages/Lesson.vue:193
 msgid "Back to Course"
-msgstr ""
+msgstr "Kembali ke Kelas"
 
 #: frontend/src/components/Questionnaire.vue:145
 msgid "Back to previous question"
@@ -1056,11 +1056,11 @@ msgstr "Detail Penagihan"
 #: frontend/src/pages/Billing.vue:115
 #: lms/lms/doctype/lms_payment/lms_payment.json
 msgid "Billing Name"
-msgstr ""
+msgstr "Nama Penagihan"
 
 #: frontend/src/components/Modals/EditProfile.vue:70
 msgid "Bio"
-msgstr ""
+msgstr "Bio"
 
 #. Option for the 'Color' (Select) field in DocType 'LMS Course'
 #. Option for the 'Color' (Select) field in DocType 'LMS Lesson Note'
@@ -1111,7 +1111,7 @@ msgstr ""
 
 #: frontend/src/components/CourseCardOverlay.vue:53
 msgid "Buy this course"
-msgstr ""
+msgstr "Beli kelas ini"
 
 #: lms/templates/emails/lms_message.html:11
 msgid "By"
@@ -1209,7 +1209,7 @@ msgstr ""
 
 #: frontend/src/components/CourseCardOverlay.vue:139
 msgid "Certificate of completion"
-msgstr ""
+msgstr "Sertifikat kelulusan"
 
 #: frontend/src/pages/Courses/CoursePublishSettings.vue:107
 msgid "Certificate price"
@@ -1224,7 +1224,7 @@ msgstr ""
 #: frontend/src/pages/ProfileCertificates.vue:4
 #: lms/workspace_sidebar/learning.json
 msgid "Certificates"
-msgstr ""
+msgstr "Sertifikat"
 
 #: frontend/src/pages/Batches/components/BulkCertificates.vue:119
 msgid "Certificates generated successfully"
@@ -1255,7 +1255,7 @@ msgstr ""
 #: lms/lms/doctype/lms_enrollment/lms_enrollment.json
 #: lms/lms/workspace/learning/learning.json
 msgid "Certification"
-msgstr ""
+msgstr "Sertifikasi"
 
 #. Label of the certification_details (Section Break) field in DocType 'User'
 #: lms/fixtures/custom_field.json
@@ -1312,7 +1312,7 @@ msgstr "Perubahan"
 
 #: frontend/src/components/Assignment.vue:363
 msgid "Changes saved successfully"
-msgstr ""
+msgstr "Perubahan berhasil disimpan"
 
 #. Label of the chapter (Link) field in DocType 'Chapter Reference'
 #. Label of the chapter (Link) field in DocType 'LMS Course Progress'
@@ -1355,7 +1355,7 @@ msgstr ""
 #: frontend/src/pages/Courses/CourseEditor.vue:61
 #: lms/lms/doctype/lms_course/lms_course.json
 msgid "Chapters"
-msgstr ""
+msgstr "Modul"
 
 #: frontend/src/pages/Batches/BatchForm.vue:105
 msgid "Charge a fee for batch enrollment."
@@ -1415,7 +1415,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:922
 msgid "Choose all answers that apply"
-msgstr ""
+msgstr "Pilih semua jawaban yang benar"
 
 #: frontend/src/components/Modals/Question.vue:11
 msgid "Choose an existing question"
@@ -1427,7 +1427,7 @@ msgstr "Pilih ikon"
 
 #: frontend/src/components/Quiz.vue:923
 msgid "Choose one answer"
-msgstr ""
+msgstr "Pilih satu jawaban"
 
 #: frontend/src/components/Settings/EmailAccount/EmailAdd.vue:5
 msgid "Choose the email service provider you want to configure."
@@ -1561,7 +1561,7 @@ msgstr "Komentar"
 
 #: frontend/src/components/Assignment.vue:162
 msgid "Comments by Evaluator"
-msgstr ""
+msgstr "Komentar Penilai"
 
 #. Description of the 'Meta Keywords' (Small Text) field in DocType 'LMS
 #. Settings'
@@ -1657,7 +1657,7 @@ msgstr ""
 #: frontend/src/components/Sidebar/AppSidebar.vue:106
 #: frontend/src/components/Sidebar/AppSidebar.vue:132
 msgid "Complete your profile"
-msgstr ""
+msgstr "Lengkapi profil Anda"
 
 #. Option for the 'Status' (Select) field in DocType 'LMS Certificate Request'
 #: frontend/src/components/StudentLessonSidebar.vue:9
@@ -1793,7 +1793,7 @@ msgstr "Hubungi Administrator untuk mendaftar kursus ini"
 
 #: frontend/src/pages/Lesson.vue:54
 msgid "Contact the Administrator to enroll for this course."
-msgstr ""
+msgstr "Hubungi admin untuk mendaftar di kelas ini."
 
 #. Label of the content (Text) field in DocType 'Course Lesson'
 #. Label of the content (Rating) field in DocType 'LMS Batch Feedback'
@@ -1817,7 +1817,7 @@ msgstr "Konten wajib diisi"
 
 #: frontend/src/components/CourseCardOverlay.vue:32
 msgid "Continue Learning"
-msgstr ""
+msgstr "Lanjutkan Belajar"
 
 #. Option for the 'Type' (Select) field in DocType 'Job Opportunity'
 #. Option in a Select field in the job-opportunity Web Form
@@ -1834,7 +1834,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:224
 msgid "Correct"
-msgstr ""
+msgstr "Benar"
 
 #: frontend/src/components/Modals/Question.vue:88
 msgid "Correct Answer"
@@ -3022,7 +3022,7 @@ msgstr ""
 #: frontend/src/pages/Courses/CourseDetail.vue:82
 #: frontend/src/pages/Courses/CourseEnrollmentModal.vue:41
 msgid "Enroll"
-msgstr ""
+msgstr "Daftar"
 
 #: frontend/src/pages/Programs/ProgramForm.vue:171
 msgid "Enroll Member to Program"
@@ -3031,7 +3031,7 @@ msgstr ""
 #: frontend/src/components/CourseCardOverlay.vue:76
 #: frontend/src/pages/Batches/components/BatchOverlay.vue:101
 msgid "Enroll Now"
-msgstr ""
+msgstr "Daftar Sekarang"
 
 #: frontend/src/components/Modals/StudentModal.vue:4
 msgid "Enroll a Student"
@@ -3039,7 +3039,7 @@ msgstr ""
 
 #: frontend/src/pages/Billing.vue:209
 msgid "Enroll for Free"
-msgstr ""
+msgstr "Daftar Gratis"
 
 #: frontend/src/pages/Batches/components/AdminBatchDashboard.vue:35
 #: frontend/src/pages/Batches/components/AdminBatchDashboard.vue:132
@@ -3115,11 +3115,11 @@ msgstr ""
 
 #: frontend/src/pages/Billing.vue:64
 msgid "Enter a Coupon Code"
-msgstr ""
+msgstr "Masukkan Kode Kupon"
 
 #: frontend/src/components/Assignment.vue:129
 msgid "Enter a URL"
-msgstr ""
+msgstr "Masukkan URL"
 
 #: frontend/src/pages/JobApplications.vue:138
 msgid "Enter email subject"
@@ -3476,7 +3476,7 @@ msgstr "Umpan Balik"
 
 #: frontend/src/components/Assignment.vue:70
 msgid "Feel free to make edits to your submission if needed."
-msgstr ""
+msgstr "Anda masih bisa mengubah jawaban bila perlu."
 
 #. Label of the field_to_check (Select) field in DocType 'LMS Badge'
 #: lms/lms/doctype/lms_badge/lms_badge.json
@@ -3635,11 +3635,11 @@ msgstr "Fungsi"
 
 #: frontend/src/pages/Billing.vue:46
 msgid "GST Amount"
-msgstr ""
+msgstr "Jumlah Pajak"
 
 #: frontend/src/pages/Billing.vue:167
 msgid "GST Number"
-msgstr ""
+msgstr "Nomor Pajak"
 
 #. Label of the gstin (Data) field in DocType 'LMS Payment'
 #: frontend/src/components/Settings/Transactions/TransactionDetails.vue:147
@@ -3666,7 +3666,7 @@ msgstr ""
 
 #: frontend/src/components/CourseCardOverlay.vue:89
 msgid "Get Certificate"
-msgstr ""
+msgstr "Dapatkan Sertifikat"
 
 #: frontend/src/components/CertificationLinks.vue:34
 #: frontend/src/components/CertificationLinks.vue:50
@@ -3693,7 +3693,7 @@ msgstr ""
 
 #: frontend/src/components/Modals/EditProfile.vue:48
 msgid "GitHub ID"
-msgstr ""
+msgstr "ID GitHub"
 
 #. Label of the github (Data) field in DocType 'User'
 #: lms/fixtures/custom_field.json
@@ -3764,7 +3764,7 @@ msgstr "Tautan Google Meet"
 #: frontend/src/components/Assignment.vue:178
 #: lms/lms/doctype/education_detail/education_detail.json
 msgid "Grade"
-msgstr ""
+msgstr "Nilai"
 
 #. Label of the grade_assignment (Check) field in DocType 'LMS Assignment'
 #: lms/lms/doctype/lms_assignment/lms_assignment.json
@@ -3810,7 +3810,7 @@ msgstr "Punya akun? Masuk"
 #: frontend/src/components/Modals/EditProfile.vue:42
 #: lms/fixtures/custom_field.json
 msgid "Headline"
-msgstr ""
+msgstr "Judul Profil"
 
 #: lms/lms/widgets/HelloWorld.html:13
 msgid "Hello"
@@ -3878,7 +3878,7 @@ msgstr ""
 
 #: frontend/src/components/Sidebar/AppSidebar.vue:110
 msgid "Highlight what makes you unique and show your skills."
-msgstr ""
+msgstr "Tunjukkan keunikan dan keahlian Anda."
 
 #. Label of the highlighted_text (Small Text) field in DocType 'LMS Lesson
 #. Note'
@@ -4057,7 +4057,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:231
 msgid "Incorrect"
-msgstr ""
+msgstr "Salah"
 
 #. Option for the 'Collaboration Preference' (Select) field in DocType 'User'
 #: lms/fixtures/custom_field.json
@@ -4255,7 +4255,7 @@ msgstr ""
 #: frontend/src/pages/ProfileCertificates.vue:20
 #: lms/templates/certificates_section.html:11
 msgid "Issued on"
-msgstr ""
+msgstr "Diterbitkan pada"
 
 #. Label of the items_in_sidebar_section (Section Break) field in DocType 'LMS
 #. Settings'
@@ -4675,7 +4675,7 @@ msgstr ""
 
 #: frontend/src/components/Sidebar/AppSidebar.vue:603
 msgid "Learning Paths"
-msgstr ""
+msgstr "Jalur Belajar"
 
 #. Label of the left_at (Datetime) field in DocType 'LMS Live Class
 #. Participant'
@@ -4705,7 +4705,7 @@ msgstr ""
 #: lms/lms/doctype/scheduled_flow/scheduled_flow.json
 #: lms/lms/workspace/learning/learning.json
 msgid "Lesson"
-msgstr ""
+msgstr "Lesson"
 
 #: frontend/src/pages/Courses/CourseDashboard.vue:231
 msgid "Lesson Completion"
@@ -4772,7 +4772,7 @@ msgstr ""
 #: lms/lms/doctype/course_chapter/course_chapter.json
 #: lms/lms/doctype/lms_course/lms_course.json
 msgid "Lessons"
-msgstr ""
+msgstr "Lesson"
 
 #: lms/lms/web_template/lms_statistics/lms_statistics.html:14
 #: lms/templates/statistics.html:36
@@ -4809,7 +4809,7 @@ msgstr ""
 #: frontend/src/components/Modals/EditProfile.vue:46
 #: lms/fixtures/custom_field.json
 msgid "LinkedIn ID"
-msgstr ""
+msgstr "ID LinkedIn"
 
 #. Label of the live_class (Link) field in DocType 'LMS Live Class Participant'
 #. Label of the show_live_class (Check) field in DocType 'LMS Settings'
@@ -4883,7 +4883,7 @@ msgstr ""
 
 #: frontend/src/components/Modals/EditProfile.vue:61
 msgid "Looking for new work or hiring talent?"
-msgstr ""
+msgstr "Sedang mencari kerja atau merekrut talenta?"
 
 #: lms/templates/emails/payment_reminder.html:23
 msgid "Looking forward to seeing you enrolled!"
@@ -4900,7 +4900,7 @@ msgstr ""
 
 #: frontend/src/components/Notes/Notes.vue:7
 msgid "Make notes for quick revision. Press / for menu."
-msgstr ""
+msgstr "Buat catatan untuk mengulang materi. Tekan / untuk menu."
 
 #: frontend/src/components/Modals/Event.vue:125
 msgid "Make this certificate visible to the participant."
@@ -4947,7 +4947,7 @@ msgstr "Tandai semua sebagai dibaca"
 
 #: frontend/src/components/Quiz.vue:251
 msgid "Mark for review"
-msgstr ""
+msgstr "Tandai untuk ditinjau"
 
 #: frontend/src/components/Modals/Question.vue:89
 msgid "Mark this option as a correct answer."
@@ -4962,7 +4962,7 @@ msgstr ""
 #: lms/lms/doctype/lms_quiz_question/lms_quiz_question.json
 #: lms/lms/doctype/lms_quiz_result/lms_quiz_result.json
 msgid "Marks"
-msgstr ""
+msgstr "Nilai"
 
 #. Label of the marks_to_cut (Int) field in DocType 'LMS Quiz'
 #: lms/lms/doctype/lms_quiz/lms_quiz.json
@@ -5381,11 +5381,11 @@ msgstr ""
 
 #: frontend/src/components/Notes/Notes.vue:3
 msgid "My Notes"
-msgstr ""
+msgstr "Catatan Saya"
 
 #: frontend/src/components/Sidebar/AppSidebar.vue:121
 msgid "My Profile"
-msgstr ""
+msgstr "Profil Saya"
 
 #: frontend/src/pages/ProfileEvaluator.vue:4
 msgid "My availability"
@@ -5514,7 +5514,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:408
 msgid "No Quiz submissions found"
-msgstr ""
+msgstr "Belum ada pengerjaan kuis"
 
 #. Option for the 'Auto Recording' (Select) field in DocType 'LMS Live Class'
 #: lms/lms/doctype/lms_live_class/lms_live_class.json
@@ -5551,7 +5551,7 @@ msgstr "Tidak ada perubahan yang dilakukan"
 
 #: frontend/src/pages/Courses/CourseDetail.vue:23
 msgid "No changes to save"
-msgstr ""
+msgstr "Tidak ada perubahan untuk disimpan"
 
 #: frontend/src/components/CourseOutline.vue:29
 msgid "No chapters yet"
@@ -5585,7 +5585,7 @@ msgstr ""
 
 #: frontend/src/pages/ProfileAbout.vue:29
 msgid "No introduction"
-msgstr ""
+msgstr "Belum ada perkenalan"
 
 #: frontend/src/pages/Batches/components/LiveClass.vue:105
 msgid "No live classes scheduled"
@@ -5617,7 +5617,7 @@ msgstr ""
 
 #: frontend/src/components/Notifications/NotificationPanel.vue:127
 msgid "No read notifications"
-msgstr ""
+msgstr "Tidak ada notifikasi yang sudah dibaca"
 
 #: frontend/src/components/Controls/MultiSelect.vue:74
 msgid "No results found"
@@ -5656,7 +5656,7 @@ msgstr ""
 
 #: frontend/src/components/Notifications/NotificationPanel.vue:126
 msgid "No unread notifications"
-msgstr ""
+msgstr "Tidak ada notifikasi baru"
 
 #: lms/templates/course_list.html:13
 msgid "No {0}"
@@ -5692,7 +5692,7 @@ msgstr ""
 #. Submission'
 #: lms/lms/doctype/lms_assignment_submission/lms_assignment_submission.json
 msgid "Not Graded"
-msgstr ""
+msgstr "Belum Dinilai"
 
 #: frontend/src/components/NoPermission.vue:5
 #: frontend/src/components/NoPermission.vue:46
@@ -5741,7 +5741,7 @@ msgstr "Pemberitahuan"
 
 #: frontend/src/components/Notifications/NotificationPanel.vue:133
 msgid "Notifications you have read will appear here."
-msgstr ""
+msgstr "Notifikasi yang sudah dibaca akan muncul di sini."
 
 #: lms/lms/widgets/NoPreviewModal.html:30
 msgid "Notify me when available"
@@ -5778,7 +5778,7 @@ msgstr ""
 
 #: frontend/src/components/CourseCardOverlay.vue:108
 msgid "On demand course video"
-msgstr ""
+msgstr "Video kelas kapan saja"
 
 #: frontend/src/pages/JobForm.vue:293
 msgid "On site"
@@ -5880,13 +5880,13 @@ msgstr ""
 #: frontend/src/components/Modals/EditProfile.vue:60
 #: lms/fixtures/custom_field.json
 msgid "Open to"
-msgstr ""
+msgstr "Terbuka untuk"
 
 #: frontend/src/components/UserAvatar.vue:11
 #: frontend/src/pages/CertifiedParticipants.vue:48
 #: frontend/src/pages/Profile.vue:69
 msgid "Open to Work"
-msgstr ""
+msgstr "Terbuka untuk Bekerja"
 
 #. Label of the option (Data) field in DocType 'LMS Option'
 #: frontend/src/components/Modals/Question.vue:67
@@ -5969,7 +5969,7 @@ msgstr "Organisasi"
 #: frontend/src/pages/Billing.vue:34
 #: lms/lms/doctype/lms_payment/lms_payment.json
 msgid "Original Amount"
-msgstr ""
+msgstr "Harga Normal"
 
 #: frontend/src/pages/PersonaForm.vue:129
 #: frontend/src/pages/PersonaForm.vue:167
@@ -6173,7 +6173,7 @@ msgstr ""
 
 #: frontend/src/pages/Billing.vue:20
 msgid "Payment for "
-msgstr ""
+msgstr "Pembayaran untuk "
 
 #. Label of the payment_for_certificate (Check) field in DocType 'LMS Payment'
 #: frontend/src/components/Settings/Transactions/TransactionList.vue:30
@@ -6223,7 +6223,7 @@ msgstr "Tertunda"
 
 #: frontend/src/pages/Profile.vue:296
 msgid "People"
-msgstr ""
+msgstr "Peserta"
 
 #. Option for the 'Discount Type' (Select) field in DocType 'LMS Coupon'
 #. Label of the percentage (Int) field in DocType 'LMS Quiz Submission'
@@ -6309,7 +6309,7 @@ msgstr ""
 
 #: frontend/src/pages/Billing.vue:371
 msgid "Please enter a coupon code"
-msgstr ""
+msgstr "Masukkan kode kupon"
 
 #: frontend/src/components/Modals/LiveClassModal.vue:200
 msgid "Please enter a title."
@@ -6337,7 +6337,7 @@ msgstr ""
 
 #: frontend/src/components/Modals/EditProfile.vue:148
 msgid "Please fill the mandatory fields: {0}"
-msgstr ""
+msgstr "Lengkapi kolom wajib: {0}"
 
 #: lms/lms/doctype/lms_batch/lms_batch.py:72
 msgid "Please install the Payments App to create a paid batch. Refer to the documentation for more details. {0}"
@@ -6349,7 +6349,7 @@ msgstr ""
 
 #: frontend/src/pages/Billing.vue:350
 msgid "Please let us know where you heard about us from."
-msgstr ""
+msgstr "Beri tahu kami dari mana Anda mengenal kami."
 
 #: frontend/src/components/QuizBlock.vue:5
 msgid "Please login to access the quiz."
@@ -6378,15 +6378,15 @@ msgstr ""
 
 #: frontend/src/components/Assignment.vue:318
 msgid "Please provide an answer or upload a file before submitting."
-msgstr ""
+msgstr "Isi jawaban atau unggah file sebelum mengirim."
 
 #: frontend/src/pages/Billing.vue:198
 msgid "Please provide your consent to proceed with the payment"
-msgstr ""
+msgstr "Berikan persetujuan Anda untuk melanjutkan pembayaran"
 
 #: frontend/src/pages/Billing.vue:354
 msgid "Please provide your consent to proceed with the payment."
-msgstr ""
+msgstr "Berikan persetujuan Anda untuk melanjutkan pembayaran."
 
 #: frontend/src/components/Quiz.vue:14
 msgid "Please read the following instructions carefully before starting the quiz"
@@ -6458,7 +6458,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:791
 msgid "Please select an option"
-msgstr ""
+msgstr "Pilih salah satu opsi"
 
 #: lms/templates/emails/job_report.html:6
 msgid "Please take appropriate action at {0}"
@@ -6634,7 +6634,7 @@ msgstr ""
 
 #: frontend/src/pages/Billing.vue:209
 msgid "Proceed to Payment"
-msgstr ""
+msgstr "Lanjut ke Pembayaran"
 
 #. Label of the profession (Data) field in DocType 'User'
 #: lms/fixtures/custom_field.json
@@ -6644,7 +6644,7 @@ msgstr ""
 #: frontend/src/components/Modals/EditProfile.vue:27
 #: frontend/src/components/Modals/EditProfile.vue:145
 msgid "Profile Image"
-msgstr ""
+msgstr "Foto Profil"
 
 #. Label of the program_courses (Table) field in DocType 'LMS Program'
 #: lms/lms/doctype/lms_program/lms_program.json
@@ -6856,7 +6856,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:143
 msgid "Question {0}"
-msgstr ""
+msgstr "Soal {0}"
 
 #: frontend/src/components/Questionnaire.vue:143
 #: frontend/src/pages/PersonaForm.vue:99
@@ -6874,7 +6874,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:338
 msgid "Questions marked for review"
-msgstr ""
+msgstr "Soal yang ditandai untuk ditinjau"
 
 #. Label of the quiz (Link) field in DocType 'LMS Quiz Submission'
 #. Label of a Link in the Learning Workspace
@@ -6910,7 +6910,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:353
 msgid "Quiz Summary"
-msgstr ""
+msgstr "Ringkasan Kuis"
 
 #. Label of the quiz_title (Data) field in DocType 'LMS Quiz Submission'
 #: lms/lms/doctype/lms_quiz_submission/lms_quiz_submission.json
@@ -6948,7 +6948,7 @@ msgstr ""
 #: frontend/src/pages/Quizzes.vue:308 frontend/src/pages/Quizzes.vue:318
 #: lms/www/_lms.py:276
 msgid "Quizzes"
-msgstr ""
+msgstr "Kuis"
 
 #: frontend/src/pages/Quizzes.vue:256
 msgid "Quizzes deleted successfully"
@@ -7109,7 +7109,7 @@ msgstr "Lanjut"
 #: frontend/src/components/Quiz.vue:108 frontend/src/components/Quiz.vue:129
 #: frontend/src/components/Quiz.vue:389
 msgid "Resume Video"
-msgstr ""
+msgstr "Lanjutkan Video"
 
 #: frontend/src/pages/Home/Home.vue:166
 msgid "Resume where you left off"
@@ -7386,7 +7386,7 @@ msgstr ""
 
 #: frontend/src/components/Discussions.vue:72
 msgid "Select a question to view the thread"
-msgstr ""
+msgstr "Pilih pertanyaan untuk melihat diskusinya"
 
 #: frontend/src/components/AssessmentPlugin.vue:27
 msgid "Select a quiz"
@@ -7541,7 +7541,7 @@ msgstr "Atur Email"
 
 #: frontend/src/pages/ProfileAbout.vue:84
 msgid "Share on"
-msgstr ""
+msgstr "Bagikan ke"
 
 #: frontend/src/pages/Batches/BatchForm.vue:182
 msgid "Short Description"
@@ -7731,7 +7731,7 @@ msgstr ""
 #: frontend/src/pages/Lesson.vue:46 frontend/src/pages/SCORMChapter.vue:31
 #: lms/templates/emails/lms_course_interest.html:9
 msgid "Start Learning"
-msgstr ""
+msgstr "Mulai Belajar"
 
 #. Label of the start_time (Time) field in DocType 'Evaluator Schedule'
 #. Label of the start_time (Time) field in DocType 'LMS Batch'
@@ -7761,7 +7761,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:104
 msgid "Start the Quiz"
-msgstr ""
+msgstr "Mulai Kuis"
 
 #. Option for the 'Company Type' (Select) field in DocType 'User'
 #: lms/fixtures/custom_field.json
@@ -7878,7 +7878,7 @@ msgstr ""
 
 #: frontend/src/components/Assignment.vue:32
 msgid "Submission"
-msgstr ""
+msgstr "Jawaban"
 
 #: frontend/src/components/Modals/AssignmentForm.vue:22
 msgid "Submission Type"
@@ -7887,7 +7887,7 @@ msgstr ""
 #: frontend/src/components/Assignment.vue:13
 #: frontend/src/components/Assignment.vue:16
 msgid "Submission by"
-msgstr ""
+msgstr "Jawaban dari"
 
 #: frontend/src/pages/ProgrammingExercises/ProgrammingExerciseSubmission.vue:368
 msgid "Submission saved!"
@@ -8224,11 +8224,11 @@ msgstr ""
 
 #: frontend/src/components/CourseCardOverlay.vue:94
 msgid "This course includes:"
-msgstr ""
+msgstr "Kelas ini mencakup:"
 
 #: lms/lms/utils.py:1982
 msgid "This course is free."
-msgstr ""
+msgstr "Kelas ini gratis."
 
 #. Description of the 'Meta Description' (Small Text) field in DocType 'LMS
 #. Settings'
@@ -8244,7 +8244,7 @@ msgstr ""
 
 #: frontend/src/pages/Lesson.vue:31
 msgid "This lesson is locked"
-msgstr ""
+msgstr "Lesson ini masih terkunci"
 
 #: frontend/src/pages/Lesson.vue:36
 msgid "This lesson is not available for preview. Please enroll in the course to access it."
@@ -8272,11 +8272,11 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:32
 msgid "This quiz consists of {0} questions."
-msgstr ""
+msgstr "Kuis ini terdiri dari {0} soal."
 
 #: frontend/src/components/Quiz.vue:126
 msgid "This quiz has no questions available yet."
-msgstr ""
+msgstr "Kuis ini belum memiliki soal."
 
 #: frontend/src/components/Sidebar/AppSidebar.vue:91
 #: frontend/src/components/Sidebar/AppSidebar.vue:177
@@ -8467,7 +8467,7 @@ msgstr "Terlalu banyak pengguna yang mendaftar baru-baru ini, sehingga pendaftar
 
 #: frontend/src/pages/Billing.vue:54
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. Label of the total_marks (Int) field in DocType 'LMS Quiz'
 #: frontend/src/pages/QuizForm.vue:180 frontend/src/pages/Quizzes.vue:268
@@ -8477,7 +8477,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:434
 msgid "Total Questions"
-msgstr ""
+msgstr "Jumlah Soal"
 
 #: lms/lms/web_template/lms_statistics/lms_statistics.html:14
 #: lms/templates/statistics.html:12
@@ -8563,7 +8563,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:924
 msgid "Type your answer"
-msgstr ""
+msgstr "Ketik jawaban Anda"
 
 #. Option for the 'Grade Type' (Select) field in DocType 'Education Detail'
 #: lms/lms/doctype/education_detail/education_detail.json
@@ -8596,7 +8596,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:450
 msgid "Unattempted Questions"
-msgstr ""
+msgstr "Soal yang belum dijawab"
 
 #. Label of the unavailability_section (Section Break) field in DocType 'Course
 #. Evaluator'
@@ -8709,11 +8709,11 @@ msgstr "Mengunggah"
 
 #: frontend/src/components/Assignment.vue:74
 msgid "Upload Assignment"
-msgstr ""
+msgstr "Unggah Tugas"
 
 #: frontend/src/components/Assignment.vue:98
 msgid "Upload File"
-msgstr ""
+msgstr "Unggah File"
 
 #: frontend/src/pages/Courses/NewCourseModal.vue:189
 msgid "Upload a 750×422 image (.jpg, .jpeg, .gif, or .png) — shown on the catalog card and lesson hero."
@@ -8748,7 +8748,7 @@ msgstr "Mengunggah"
 #: frontend/src/components/Assignment.vue:97
 #: frontend/src/components/Controls/ImageUploader.vue:12
 msgid "Uploading {0}%"
-msgstr ""
+msgstr "Mengunggah {0}%"
 
 #. Label of the usage_limit (Int) field in DocType 'LMS Coupon'
 #: frontend/src/components/Settings/Coupons/CouponDetails.vue:66
@@ -8984,7 +8984,7 @@ msgstr ""
 
 #: frontend/src/pages/Billing.vue:162
 msgid "Where did you hear about us?"
-msgstr ""
+msgstr "Dari mana Anda mengenal kami?"
 
 #: frontend/src/pages/PersonaForm.vue:108
 msgid "Where will you be using Frappe Learning?"
@@ -9029,7 +9029,7 @@ msgstr ""
 
 #: frontend/src/components/Assignment.vue:139
 msgid "Write your answer here"
-msgstr ""
+msgstr "Tulis jawaban Anda di sini"
 
 #. Option for the 'Color' (Select) field in DocType 'LMS Course'
 #. Option for the 'Color' (Select) field in DocType 'LMS Lesson Note'
@@ -9105,7 +9105,7 @@ msgstr "Anda juga dapat menyalin dan menempel tautan berikut di peramban Anda"
 
 #: frontend/src/components/Quiz.vue:58
 msgid "You can attempt this quiz {0}."
-msgstr ""
+msgstr "Anda dapat mengerjakan kuis ini {0}."
 
 #: frontend/src/pages/Home/Streak.vue:11
 msgid "You can do better,"
@@ -9121,7 +9121,7 @@ msgstr ""
 
 #: frontend/src/components/Assignment.vue:78
 msgid "You can only upload {0} files"
-msgstr ""
+msgstr "Anda hanya dapat mengunggah {0} file"
 
 #: lms/lms/doctype/lms_certificate_request/lms_certificate_request.py:42
 msgid "You cannot book an evaluation for another user."
@@ -9290,7 +9290,7 @@ msgstr ""
 
 #: frontend/src/components/CourseCardOverlay.vue:191
 msgid "You have been enrolled in this course"
-msgstr ""
+msgstr "Anda sudah terdaftar di kelas ini"
 
 #: lms/lms/doctype/lms_quiz_submission/lms_quiz_submission.py:30
 msgid "You have exceeded the maximum number of attempts ({0}) for this quiz"
@@ -9298,7 +9298,7 @@ msgstr ""
 
 #: lms/lms/doctype/lms_quiz_submission/lms_quiz_submission.py:56
 msgid "You have got a score of {0} for the quiz {1}"
-msgstr ""
+msgstr "Anda mendapat nilai {0} untuk kuis {1}"
 
 #: lms/lms/doctype/lms_certificate/lms_certificate.py:220
 msgid "You have not completed the course yet."
@@ -9306,7 +9306,7 @@ msgstr ""
 
 #: frontend/src/pages/ProfileCertificates.vue:26
 msgid "You have not received any certificates yet."
-msgstr ""
+msgstr "Anda belum memiliki sertifikat."
 
 #: lms/lms/widgets/NoPreviewModal.html:12
 msgid "You have opted to be notified for this course. You will receive an email when the course becomes available."
@@ -9342,7 +9342,7 @@ msgstr ""
 
 #: frontend/src/components/CourseCardOverlay.vue:174
 msgid "You need to login first to enroll for this course"
-msgstr ""
+msgstr "Silakan login terlebih dahulu untuk mendaftar kelas ini"
 
 #: frontend/src/pages/Home/Streak.vue:14
 msgid "You rock,"
@@ -9350,7 +9350,7 @@ msgstr ""
 
 #: frontend/src/components/Quiz.vue:21
 msgid "You will have to complete the quiz to continue the video"
-msgstr ""
+msgstr "Selesaikan kuis untuk melanjutkan video"
 
 #: frontend/src/components/Quiz.vue:51
 #, python-format
@@ -9452,7 +9452,7 @@ msgstr ""
 
 #: frontend/src/pages/Lesson.vue:9 frontend/src/pages/Lesson.vue:128
 msgid "Zen Mode"
-msgstr ""
+msgstr "Mode Fokus"
 
 #. Option for the 'Conferencing Provider' (Select) field in DocType 'LMS Batch'
 #. Option for the 'Conferencing Provider' (Select) field in DocType 'LMS Live
@@ -9539,7 +9539,7 @@ msgstr ""
 #: frontend/src/pages/Programs/ProgramDetail.vue:14
 #: frontend/src/pages/Programs/StudentPrograms.vue:44
 msgid "completed"
-msgstr ""
+msgstr "selesai"
 
 #: frontend/src/pages/Programs/StudentPrograms.vue:29
 msgid "course"
@@ -9827,11 +9827,11 @@ msgstr "{0} tidak ditemukan"
 
 #: frontend/src/components/Discussions.vue:52
 msgid "{0} replies"
-msgstr ""
+msgstr "{0} balasan"
 
 #: frontend/src/components/Discussions.vue:51
 msgid "{0} reply"
-msgstr ""
+msgstr "{0} balasan"
 
 #: frontend/src/pages/Jobs.vue:36
 msgid "{0} {1} Jobs"
@@ -9873,3 +9873,39 @@ msgstr ""
 msgid "{} Published"
 msgstr ""
 
+
+#. Tramaverse: tampilan peserta
+msgid "Could not start the payment. Please contact the administrator."
+msgstr "Pembayaran tidak dapat dimulai. Silakan hubungi admin."
+
+#. Tramaverse: tampilan peserta
+msgid "Diskusi"
+msgstr "Diskusi"
+
+#. Tramaverse: tampilan peserta
+msgid "You"
+msgstr "Anda"
+
+#. Tramaverse: tampilan peserta
+msgid "There has been an update on your submission."
+msgstr "Ada pembaruan pada jawaban tugas Anda."
+
+#. Tramaverse: tampilan peserta
+msgid "No payment gateway is configured. Please contact the administrator."
+msgstr "Pembayaran online belum diatur. Silakan hubungi admin."
+
+#. Tramaverse: tampilan peserta
+msgid "Your Course Status"
+msgstr "Status Kelas Anda"
+
+#. Tramaverse: tampilan peserta
+msgid "Online Course"
+msgstr "Kelas Online"
+
+#. Tramaverse: tampilan peserta
+msgid "Lifetime Access"
+msgstr "Akses Selamanya"
+
+#. Tramaverse: tampilan peserta
+msgid "This course is free"
+msgstr "Kelas ini gratis"

@@ -61,7 +61,7 @@ def get_user_info():
 	user = frappe.db.get_value(
 		"User",
 		frappe.session.user,
-		["name", "email", "enabled", "user_image", "full_name", "user_type", "username", "bio", "headline"],
+		["name", "email", "enabled", "user_image", "full_name", "first_name", "last_name", "mobile_no", "time_zone", "language", "user_type", "username", "bio", "headline", "city", "college", "profession", "interest", "linkedin", "github"],
 		as_dict=1,
 	)
 	user["roles"] = frappe.get_roles(user.name)
@@ -71,6 +71,11 @@ def get_user_info():
 	user.is_student = not user.is_instructor and not user.is_moderator and not user.is_evaluator
 	user.is_fc_site = is_fc_site()
 	user.is_system_manager = "System Manager" in user.roles
+	from lms.lms.access import policy, is_staff
+	user.admin_permissions = policy()
+	user.is_lms_admin = is_staff(area="lms")
+	user.is_cms_admin = is_staff(area="cms")
+	user.has_active_batches = bool(frappe.db.exists('LMS Batch',{'published':1}))
 	user.sitename = frappe.local.site
 	user.developer_mode = frappe.conf.developer_mode
 	if user.is_fc_site and user.is_system_manager:
@@ -78,12 +83,21 @@ def get_user_info():
 	return user
 
 
+@frappe.whitelist(methods=['GET'])
+def refresh_request_token(expected_user: str) -> dict:
+	"""Refresh a stale page token without replaying writes as another account."""
+	if frappe.session.user == 'Guest' or frappe.session.user != expected_user:
+		frappe.throw(_('Sesi akun berubah. Muat ulang halaman dan masuk kembali.'), frappe.AuthenticationError)
+	return {'user': frappe.session.user, 'csrf_token': frappe.sessions.get_csrf_token()}
+
+
 @frappe.whitelist(allow_guest=True)
 def get_translations():
+	language = None
 	if frappe.session.user != "Guest":
 		language = frappe.db.get_value("User", frappe.session.user, "language")
-	else:
-		language = frappe.db.get_single_value("System Settings", "language")
+	# New participants have no personal language set: use the site language (Indonesian).
+	language = language or frappe.db.get_single_value("System Settings", "language") or "en"
 	return get_all_translations(language)
 
 
@@ -267,6 +281,8 @@ def get_own_assignment_submission(assignment: str):
 	"""
 	if not isinstance(assignment, str):
 		frappe.throw(_("Assignment must be a string."))
+	from lms.lms.learning_path import require_reference
+	require_reference('task',assignment)
 
 	return frappe.db.get_value(
 		"LMS Assignment Submission",
@@ -558,6 +574,15 @@ def get_all_users():
 		},
 		["name", "full_name", "user_image"],
 	)
+	from lms.lms.access import is_staff, can, record
+	if is_staff() and not can('participants'):
+		_, assignment = record('access/user/'+frappe.session.user)
+		courses = set((assignment.get('assignments') or {}).get('courses',[]))
+		courses.update(frappe.get_all('Course Instructor',{'instructor':frappe.session.user,'parenttype':'LMS Course'},pluck='parent'))
+		allowed = set(frappe.get_all('LMS Enrollment',{'course':['in',list(courses) or ['']]},pluck='member'))|{frappe.session.user}
+		users = [row for row in users if row.name in allowed]
+	elif is_staff():
+		users = [row for row in users if can('participants',member=row.name)]
 
 	return {user.name: user for user in users}
 
@@ -772,6 +797,8 @@ def get_members(start: int = 0, search: str = None, role: str = "All"):
 		["enabled", "=", 1],
 		["name", "not in", ["Administrator", "Guest"]],
 	]
+	from lms.lms.admin_content import get_participants
+	filters.append(['name','in',[row.name for row in get_participants()] or ['']])
 	or_filters = {}
 
 	if role != "All":
@@ -1505,7 +1532,7 @@ def get_week_difference(start_date: str, current_date: str) -> int:
 
 
 @frappe.whitelist()
-def get_notifications(filters: dict = None):
+def get_notifications(filters: dict = None, start: int = 0, limit: int = 50):
 	filters = frappe._dict(filters or {})
 	# Always scoped to the session user — no IDOR surface; only an optional read flag from the client is honoured.
 	query_filters = {"for_user": frappe.session.user}
@@ -1515,9 +1542,10 @@ def get_notifications(filters: dict = None):
 	notifications = frappe.get_all(
 		"Notification Log",
 		filters=query_filters,
-		fields=["name", "subject", "from_user", "link", "read", "creation", "type"],
+		fields=["name", "subject", "email_content", "from_user", "link", "read", "creation", "type"],
 		order_by="creation desc",
-		limit_page_length=50,
+		limit_start=max(0, int(start)),
+		limit_page_length=max(1, min(50, int(limit))),
 	)
 
 	# Batch-fetch sender details in a single query instead of one per row.
@@ -1533,6 +1561,8 @@ def get_notifications(filters: dict = None):
 
 	for notification in notifications:
 		notification["from_user_details"] = senders.get(notification.from_user, {})
+		from lms.lms.participant_notifications import category_for
+		notification["category"] = category_for(notification)
 
 	return notifications
 
@@ -2007,6 +2037,8 @@ def get_profile_details(username: str):
 		],
 		as_dict=True,
 	)
+	if not details:
+		frappe.throw(_("Profil tidak ditemukan."), frappe.DoesNotExistError)
 	roles = frappe.get_roles(details.name)
 	if not has_lms_role():
 		frappe.throw(

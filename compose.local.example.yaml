@@ -1,0 +1,48 @@
+# Template for local Docker development.
+# Copy to compose.local.yaml and create .env from .env.example, then run:
+#   docker compose -f compose.local.yaml up -d
+name: tramaverse-local
+services:
+  mariadb:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+  app:
+    image: frappe/bench:latest
+    user: root
+    command: ["bash", "/workspace/lms/docker/railway-start.sh"]
+    environment:
+      MYSQLHOST: mariadb
+      MYSQLPORT: "3306"
+      MYSQLUSER: root
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      REDIS_URL: redis://redis:6379
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      SITE_NAME: localhost
+    ports:
+      - "127.0.0.1:8000:8000"
+      # Realtime (socket.io): the built frontend connects to port 9000.
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9002:9000"
+    volumes:
+      - .:/workspace/lms:ro
+      - ./docker/local-client.cnf:/home/frappe/.my.cnf:ro
+      - bench-data:/home/frappe/storage
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_started
+volumes:
+  database:
+  bench-data:

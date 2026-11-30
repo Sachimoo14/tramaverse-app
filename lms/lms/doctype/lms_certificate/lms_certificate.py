@@ -6,7 +6,7 @@ from frappe import _
 from frappe.email.doctype.email_template.email_template import get_email_template
 from frappe.model.document import Document
 from frappe.model.naming import make_autoname
-from frappe.utils import nowdate
+from frappe.utils import nowdate, flt, getdate, escape_html
 from frappe.utils.telemetry import capture
 
 
@@ -20,7 +20,20 @@ class LMSCertificate(Document):
 
 	def after_insert(self):
 		capture("certificate_issued", "lms")
+		self.notify_certificate_ready()
 		self.send_certification_email()
+
+	def notify_certificate_ready(self):
+		from urllib.parse import urlencode
+		from lms.lms.utils import get_lms_route
+		if frappe.db.exists("Notification Log", {"for_user": self.member, "document_type": self.doctype, "document_name": self.name}):
+			return
+		frappe.get_doc({
+			"doctype": "Notification Log", "for_user": self.member, "from_user": "Administrator",
+			"type": "Alert", "subject": "Sertifikat baru tersedia: " + escape_html(self.course_title or self.batch_title or "Pencapaian belajar"),
+			"document_type": self.doctype, "document_name": self.name,
+			"link": get_lms_route("sertifikat") + "?" + urlencode({"certificate": self.name}),
+		}).insert(ignore_permissions=True)
 
 	def send_certification_email(self):
 		outgoing_email_account = frappe.get_cached_value(
@@ -164,26 +177,58 @@ def is_certified(course):
 
 @frappe.whitelist()
 def create_certificate(course: str):
-	certificate = is_certified(course)
-	if certificate:
-		return frappe.db.get_value(
-			"LMS Certificate", certificate, ["name", "course", "template"], as_dict=True
-		)
+	existing = is_certified(course)
+	if existing:
+		return frappe.get_doc("LMS Certificate", existing)
+	validate_certification_eligibility(course)
+	certificate = issue_completion_certificate(course, frappe.session.user)
+	if not certificate:
+		frappe.throw(_("Certificate requirements are not met or the certificate template is not configured."))
+	return frappe.get_doc("LMS Certificate", certificate)
 
-	else:
-		validate_certification_eligibility(course)
-		default_certificate_template = get_default_certificate_template()
-		certificate = frappe.get_doc(
-			{
-				"doctype": "LMS Certificate",
-				"member": frappe.session.user,
-				"course": course,
-				"issue_date": nowdate(),
-				"template": default_certificate_template,
-			}
-		)
-		certificate.save(ignore_permissions=True)
-		return certificate
+
+def issue_completion_certificate(course, member):
+	"""Server-side issuance from real completion; serialize awards per enrollment."""
+	from lms.lms.utils import get_course_progress
+	if not member or member == "Guest":
+		return
+	enrollment = frappe.db.get_value("LMS Enrollment", {"course": course, "member": member}, ["name", "progress", "purchased_certificate"], as_dict=True)
+	if not enrollment or flt(enrollment.progress) < 100:
+		return
+	frappe.db.sql("select name from `tabLMS Enrollment` where name=%s for update", enrollment.name)
+	existing = frappe.db.get_value("LMS Certificate", {"course": course, "member": member}, "name")
+	if existing:
+		return existing
+	settings = frappe.db.get_value("LMS Course", course, ["enable_certification", "paid_certificate"], as_dict=True)
+	if not settings or not settings.enable_certification or get_course_progress(course, member) < 100:
+		return
+	chapters = frappe.get_all("Chapter Reference", filters={"parent": course}, pluck="chapter")
+	lessons = set(frappe.get_all("Lesson Reference", filters={"parent": ["in", chapters]}, pluck="lesson")) if chapters else set()
+	completed = set(frappe.get_all("LMS Course Progress", filters={"course": course, "member": member, "status": "Complete"}, pluck="lesson"))
+	if not lessons or not lessons.issubset(completed):
+		return
+	if settings.paid_certificate and not enrollment.purchased_certificate:
+		return
+	from lms.lms.admin_certificates import resolve_course, meets_rules
+	rule = resolve_course(course)
+	if not meets_rules(course, member, rule):
+		return
+	template = rule.get('template')
+	if not template:
+		return
+	completion = frappe.get_all("LMS Course Progress", filters={"course": course, "member": member, "status": "Complete"}, fields=["modified"], order_by="modified desc", limit_page_length=1)
+	completed_at = completion[0].modified if completion else None
+	certificate = frappe.get_doc({
+		"doctype": "LMS Certificate", "member": member,
+		"member_name": frappe.db.get_value("User", member, "full_name"),
+		"course": course, "issue_date": getdate(completed_at) if completed_at else nowdate(), "template": template,
+	})
+	if rule.get('expiry_years'):
+		from frappe.utils import add_years
+		certificate.expiry_date = add_years(certificate.issue_date, rule['expiry_years'])
+	certificate.insert(ignore_permissions=True)
+	frappe.db.set_value("LMS Enrollment", enrollment.name, "certificate", certificate.name, update_modified=False)
+	return certificate.name
 
 
 def get_default_certificate_template():

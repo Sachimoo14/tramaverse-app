@@ -1,3 +1,5 @@
+import re
+
 import frappe
 from frappe import _
 from frappe.model.naming import append_number_if_name_exists
@@ -30,6 +32,9 @@ def sign_up(
 	verify_terms: bool,
 	user_category: str,
 	password: str,
+	first_name: str = "",
+	last_name: str = "",
+	mobile_no: str = "",
 ):
 	if is_signup_disabled():
 		frappe.throw(_("Sign Up is disabled"), _("Not Allowed"))
@@ -38,6 +43,13 @@ def sign_up(
 		frappe.throw(_("Password must contain at least 8 characters."))
 	if not cint(verify_terms):
 		frappe.throw(_("Please accept the terms before creating an account."))
+	first_name = (first_name or full_name).strip()
+	last_name = (last_name or "").strip()
+	mobile_no = (mobile_no or "").strip()
+	if not first_name:
+		frappe.throw(_("First name is required."))
+	if mobile_no and not re.fullmatch(r"\+?[0-9][0-9 ()-]{6,23}", mobile_no):
+		frappe.throw(_("Please enter a valid WhatsApp number."))
 
 	user = frappe.db.get("User", {"email": email})
 	if user:
@@ -61,7 +73,9 @@ def sign_up(
 		{
 			"doctype": "User",
 			"email": email,
-			"first_name": escape_html(full_name),
+			"first_name": escape_html(first_name),
+			"last_name": escape_html(last_name),
+			"mobile_no": mobile_no,
 			"verify_terms": verify_terms,
 			"user_category": user_category,
 			"country": "",
@@ -75,11 +89,7 @@ def sign_up(
 	user.flags.ignore_password_policy = True
 	user.insert()
 
-	# set default signup role as per Portal Settings
-	default_role = frappe.db.get_single_value("Portal Settings", "default_role")
-	if default_role:
-		user.add_roles(default_role)
-
+	# Public registration creates learners only, independent of portal defaults.
 	user.add_roles("LMS Student")
 	set_country_from_ip(None, user.name)
 	return 1, _("Your account has been created. Please login.")

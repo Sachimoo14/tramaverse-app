@@ -22,6 +22,9 @@ from ...utils import (
 
 class LMSCourse(Document):
 	def validate(self):
+		self.lesson_font_size = cint(self.get("lesson_font_size")) or 14
+		if not 12 <= self.lesson_font_size <= 24:
+			frappe.throw(_("Ukuran teks materi harus antara 12 dan 24 px."))
 		self.validate_published()
 		self.validate_instructors()
 		self.validate_video_link()

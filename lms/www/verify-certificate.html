@@ -1,0 +1,12 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<article style="max-width:680px;margin:60px auto;padding:32px;border:1px solid #dfe3ec;border-radius:16px;background:white">
+<h1>Verifikasi Sertifikat TramaVerse</h1>
+{% if award %}
+<p style="color:{{ '#137a4b' if award.valid else '#b42318' }}">{{ 'Sertifikat valid' if award.valid else 'Masa berlaku sertifikat berakhir' }}</p>
+<h2>{{ award.member | e }}</h2><p>{{ award.course | e }}</p>
+<p>Nomor: {{ award.number | e }}</p><p>Terbit: {{ award.issued | e }}</p>
+<p>Berlaku hingga: {{ (award.expiry or 'Selamanya') | e }}</p>
+{% else %}<p>Sertifikat tidak ditemukan atau tautan verifikasi tidak valid.</p>{% endif %}
+</article>
+{% endblock %}

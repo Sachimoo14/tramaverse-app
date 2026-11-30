@@ -43,3 +43,9 @@ tramaverse-home-check.png
 .idea/
 .vscode/
 Thumbs.db
+
+# Local Docker setup (contains local passwords; use compose.local.example.yaml + .env.example)
+compose.local.yaml
+
+# Scratch screenshots and ad-hoc check scripts
+tmp/

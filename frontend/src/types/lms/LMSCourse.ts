@@ -3,6 +3,7 @@ import { CourseInstructor } from './CourseInstructor'
 import { RelatedCourses } from './RelatedCourses'
 
 export interface LMSCourse {
+	lesson_font_size?: number
 	creation: string
 	name: string
 	modified: string

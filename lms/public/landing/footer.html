@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Footer TRAMAVERSE</title></head>
+<body style="margin:0;background:transparent;overflow:hidden"><div class="landing" id="stage"></div>
+<script>
+(async () => {
+  // Reuse the home footer itself, including its current icons, links and styling.
+  const response = await fetch(`index.html?footer=${Date.now()}`);
+  if (!response.ok) throw new Error('Footer could not be loaded');
+  const home = new DOMParser().parseFromString(await response.text(), 'text/html');
+  home.querySelectorAll('head style').forEach(style => document.head.append(style.cloneNode(true)));
+  await Promise.all([...home.querySelectorAll('link[rel="stylesheet"]')].map(link => new Promise(resolve => {
+    const sheet = link.cloneNode(true); sheet.onload = resolve; sheet.onerror = resolve; document.head.append(sheet);
+  })));
+  const stage = document.getElementById('stage');
+  stage.append(home.querySelector('.home-footer'));
+  const footer = stage.querySelector('footer');
+  footer.querySelectorAll('a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href.startsWith('#')) { link.href = '/lms/courses?catalog=1'; link.target = '_top'; }
+  });
+  footer.querySelector('[data-menu="Home"]').href = '/lms/';
+  footer.querySelector('.home-footer-brand a').href = '/lms/';
+  footer.querySelector('[data-menu="Roadmap"]').href = '/lms/roadmap';
+  footer.querySelector('[data-menu="Blog"]').href = '/lms/dashboard#updates';
+  const style = document.createElement('style');
+  style.textContent = 'html,body,#stage{background:transparent!important}#stage{position:relative;height:auto;min-height:0;transform-origin:top left;overflow:visible}.home-footer{margin:0!important;padding:0!important}.footer-reference-layout{position:absolute!important}';
+  document.head.append(style);
+  function resize() {
+    const scale = innerWidth / 1920, ratio = .8, inset = 192;
+    stage.style.width = '1920px'; stage.style.transform = `scale(${scale})`;
+    footer.style.width = '1920px'; footer.style.height = `${1056 * ratio}px`;
+    footer.style.setProperty('--footer-background-offset', `${48 * ratio}px`);
+    const layout = footer.querySelector('.footer-reference-layout');
+    Object.assign(layout.style, {transform:`scale(${ratio})`, top:`${48 * ratio}px`, left:`${inset}px`});
+    footer.querySelector('.footer-calendar').style.left = `${31 - inset / ratio}px`;
+    footer.querySelector('.footer-cap').style.right = `${100 - inset / ratio}px`;
+    // Keep the complete Home footer visible even if the parent misses the first
+    // height message, or an older cached component still supplies its default.
+    const fullHeight = Math.ceil(footer.getBoundingClientRect().bottom) + 2;
+    const host = window.frameElement;
+    if (host) {
+      host.style.height = `${fullHeight}px`;
+      host.style.minHeight = `${fullHeight}px`;
+      host.style.maxHeight = 'none';
+      host.style.flexShrink = '0';
+    }
+    parent.postMessage({type:'tramaverse:footer-height',height:1056 * ratio * scale}, location.origin);
+  }
+  resize(); addEventListener('resize', resize);
+  addEventListener('message', event => {
+    if(event.origin === location.origin && event.source === parent && event.data?.type === 'tramaverse:footer-measure') resize();
+  });
+  Promise.all([...footer.querySelectorAll('img')].map(img => img.decode().catch(() => {}))).then(resize);
+  document.fonts.ready.then(resize);
+  const motion = document.createElement('script'); motion.src = 'footer-motion.js?v=20261104-footer-motion-13'; document.body.append(motion);
+})().catch(() => { document.getElementById('stage').textContent = 'Footer belum dapat dimuat. Silakan muat ulang halaman.'; });
+</script></body></html>

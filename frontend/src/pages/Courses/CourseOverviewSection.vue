@@ -29,6 +29,8 @@
 				/>
 			</div>
 		</div>
+		<FormControl v-model="doc.lesson_font_size" type="number" label="Ukuran Teks Materi (px)" :min="12" :max="24" placeholder="14" @update:modelValue="markDirty()" />
+		<p class="text-sm text-ink-gray-6">Ukuran teks halaman belajar, 12–24 px. Default 14 px.</p>
 		<MultiLink
 			v-model="relatedCourses"
 			doctype="LMS Course"

@@ -10,6 +10,23 @@ import { usersStore } from './stores/user'
 import { initSocket } from './socket'
 import { FrappeUI, setConfig, frappeRequest, pageMetaPlugin } from 'frappe-ui'
 import { telemetryPlugin } from 'frappe-ui/frappe'
+import { installSessionRecovery } from './utils/sessionRecovery'
+
+installSessionRecovery()
+
+// Preview uses the actual learner renderer, with writes rejected by the server.
+if (['studentPreview','cmsPreview'].some(key=>new URLSearchParams(location.search).get(key)==='1')) {
+	const nativeFetch = window.fetch.bind(window)
+	window.fetch = (input, init = {}) => {
+		const request = new Request(input, init)
+		if (new URL(request.url).origin === location.origin && request.url.includes('/api/')) {
+			const headers = new Headers(request.headers)
+			headers.set('X-Tramaverse-Preview', '1')
+			return nativeFetch(new Request(request, { headers }))
+		}
+		return nativeFetch(request)
+	}
+}
 
 let pinia = createPinia()
 let app = createApp(App)
@@ -36,3 +53,5 @@ watch(userResource, () => {
 
 app.config.globalProperties.$user = userResource
 app.config.globalProperties.$dialog = createDialog
+
+import './participant-theme.css'
